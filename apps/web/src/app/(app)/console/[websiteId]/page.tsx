@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { use, useEffect, useState } from "react";
-import { Button } from "@pulse/ui";
+import { Button } from "@velvetrace/ui";
 import { api, Website } from "@/lib/api";
 import { PageHead, Notice } from "@/components/pulse-shared";
 import { LoadError } from "@/components/Reports";
@@ -34,7 +34,7 @@ export default function ConsolePage({ params }: { params: Promise<{ websiteId: s
             hostname: site?.domain || window.location.hostname,
             language: navigator.language,
             screen: `${window.screen.width}x${window.screen.height}`,
-            title: "Pulse test console",
+            title: "Velvetrace test console",
             ...payload,
           },
         }),

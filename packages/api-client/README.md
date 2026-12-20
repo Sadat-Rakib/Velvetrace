@@ -1,24 +1,24 @@
-# Pulse API client
+# Velvetrace API client
 
-A typed client for the Pulse analytics API. It works in Node and in browsers, and in any other runtime that provides a global `fetch`. If yours does not, pass your own fetch implementation in the options.
+A typed client for the Velvetrace analytics API. It works in Node and in browsers, and in any other runtime that provides a global `fetch`. If yours does not, pass your own fetch implementation in the options.
 
 ## Install
 
 The package is not published to npm. Use it from this repo as a workspace, or build it and install the folder:
 
 ```bash
-npm run build --workspace=@pulse/api-client
+npm run build --workspace=@velvetrace/api-client
 npm install ./packages/api-client
 ```
 
 ## Use
 
 ```ts
-import { PulseClient } from "@pulse/api-client";
+import { VelvetraceClient } from "@velvetrace/api-client";
 
-const client = new PulseClient({
+const client = new VelvetraceClient({
   baseUrl: "https://analytics.example.com/api",
-  apiKey: process.env.PULSE_API_KEY,
+  apiKey: process.env.VELVETRACE_API_KEY,
 });
 
 const websites = await client.listWebsites({ includeTeams: true });
@@ -42,7 +42,7 @@ const events = await client.getWebsiteEvents(
 ```
 
 Engagement and retention read the same reports the dashboard shows:
-`getPulseWebsitesWebsiteIdEngagement` returns time on page per page
+`getVelvetraceWebsitesWebsiteIdEngagement` returns time on page per page
 (visible time only), and `getWebsiteRetention` counts identified
 users once across sessions and devices.
 
@@ -50,12 +50,12 @@ If you do not know an operation name at compile time, `client.call("getWebsiteSt
 
 ## Credentials
 
-Pass `token` for a login token, or `apiKey` for an API key created in Pulse settings. An API key is sent in the `x-pulse-api-key` header and also as the bearer credential when no token is given, so either option works on its own. When both are given, the token is the bearer credential and the key still goes in its own header. Extra `headers` are sent on every request and win over the credential headers on a name clash.
+Pass `token` for a login token, or `apiKey` for an API key created in Velvetrace settings. An API key is sent in the `x-velvetrace-api-key` header and also as the bearer credential when no token is given, so either option works on its own. When both are given, the token is the bearer credential and the key still goes in its own header. Extra `headers` are sent on every request and win over the credential headers on a name clash.
 
 `client.withToken(token)` returns a new client with the bearer credential replaced and any API key dropped, keeping the base URL, headers, fetch and timeout. That is handy right after a login:
 
 ```ts
-const anonymous = new PulseClient({ baseUrl });
+const anonymous = new VelvetraceClient({ baseUrl });
 const { token } = await anonymous.login({ username, password });
 const client = anonymous.withToken(token);
 ```
@@ -64,15 +64,15 @@ Nothing is stored or refreshed for you. When a login token expires, calls fail w
 
 ## Errors
 
-A failed call throws `PulseApiError`. It carries the HTTP `status`, a short `code` such as `unauthorized` or `rate-limited`, the server `message` when there is one, the request `method` and `url`, and the parsed response `body`. The getters `isUnauthorized`, `isForbidden`, `isNotFound`, `isRateLimited` and `isServerError` cover the common branches, and `isPulseApiError(error)` narrows an unknown error:
+A failed call throws `VelvetraceApiError`. It carries the HTTP `status`, a short `code` such as `unauthorized` or `rate-limited`, the server `message` when there is one, the request `method` and `url`, and the parsed response `body`. The getters `isUnauthorized`, `isForbidden`, `isNotFound`, `isRateLimited` and `isServerError` cover the common branches, and `isVelvetraceApiError(error)` narrows an unknown error:
 
 ```ts
-import { isPulseApiError } from "@pulse/api-client";
+import { isVelvetraceApiError } from "@velvetrace/api-client";
 
 try {
   await client.getWebsite({ websiteId });
 } catch (error) {
-  if (isPulseApiError(error) && error.isNotFound) {
+  if (isVelvetraceApiError(error) && error.isNotFound) {
     // No such website, or this credential cannot see it.
   }
   throw error;

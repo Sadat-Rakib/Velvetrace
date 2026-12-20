@@ -1,10 +1,10 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { CustomSelect } from "@pulse/ui";
+import { CustomSelect } from "@velvetrace/ui";
 import { api, formatNumber } from "@/lib/api";
 
 // GA4 import panel. Real OAuth connection to Google, property choice,
-// date range import into Pulse events, import history, forget and
+// date range import into Velvetrace events, import history, forget and
 // disconnect. When the install has no Google credentials the panel
 // names the exact setup step instead of showing dead controls.
 
@@ -137,7 +137,7 @@ export function GoogleImportPanel({ websiteId }: { websiteId: string }) {
           Google is not configured on this install yet. An admin creates an
           OAuth client in Google Cloud Console, sets GOOGLE_CLIENT_ID and
           GOOGLE_CLIENT_SECRET, registers the callback address from
-          docs/google-and-sso.md, and restarts Pulse. Then this panel
+          docs/google-and-sso.md, and restarts Velvetrace. Then this panel
           connects a Google account and imports GA4 history.
         </p>
       )}
@@ -145,7 +145,7 @@ export function GoogleImportPanel({ websiteId }: { websiteId: string }) {
         <>
           <p className="muted small">
             Connect the Google account that can read this site in GA4 and
-            Search Console. Pulse asks for read-only access and stores the
+            Search Console. Velvetrace asks for read-only access and stores the
             tokens encrypted on this server.
           </p>
           <a className="btn primary" href={`/api/google/connect?websiteId=${websiteId}`}>
@@ -159,7 +159,7 @@ export function GoogleImportPanel({ websiteId }: { websiteId: string }) {
             Connected{status.email ? ` as ${status.email}` : ""}
             {status.connectedAt
               ? ` on ${new Date(status.connectedAt).toLocaleDateString()}` : ""}.
-            {" "}{formatNumber(status.importedEvents)} imported pageviews are in Pulse.
+            {" "}{formatNumber(status.importedEvents)} imported pageviews are in Velvetrace.
           </p>
           {propertiesError && <p className="error-text" role="alert">{propertiesError}</p>}
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "end" }}>

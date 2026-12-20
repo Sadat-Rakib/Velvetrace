@@ -1,4 +1,4 @@
-# Pulse Java SDK
+# Velvetrace Java SDK
 
 Java 17 and later, JDK only, no dependencies. The artifact lives in
 this repo under `sdks/java` and is not published to Maven Central yet,
@@ -12,22 +12,22 @@ cd sdks/java && mvn package
 ## Usage
 
 ```java
-import com.pulseanalytics.Pulse;
+import com.velvetrace.Velvetrace;
 import java.util.Map;
 
-Pulse.Config config = new Pulse.Config("your-website-id");
-config.baseUrl = "https://pulse.example.com";
-// config.apiKey = System.getenv("PULSE_API_KEY"); // optional
+Velvetrace.Config config = new Velvetrace.Config("your-website-id");
+config.baseUrl = "https://velvetrace.example.com";
+// config.apiKey = System.getenv("VELVETRACE_API_KEY"); // optional
 
-try (Pulse pulse = new Pulse(config)) {
-    pulse.pageview("https://shop.example.com/pricing", "Pricing", null);
-    pulse.track("signup", Map.of("plan", "pro"));
-    pulse.identify("user-123", Map.of("plan", "pro"));
-    pulse.group("company", "acme", Map.of("seats", 12));
-    pulse.revenue(49.0, "USD", null);
-    pulse.aiGeneration("model-name", null, 120L, 40L, null, null, null);
+try (Velvetrace velvetrace = new Velvetrace(config)) {
+    velvetrace.pageview("https://shop.example.com/pricing", "Pricing", null);
+    velvetrace.track("signup", Map.of("plan", "pro"));
+    velvetrace.identify("user-123", Map.of("plan", "pro"));
+    velvetrace.group("company", "acme", Map.of("seats", 12));
+    velvetrace.revenue(49.0, "USD", null);
+    velvetrace.aiGeneration("model-name", null, 120L, 40L, null, null, null);
 
-    String variant = pulse.evaluateFlag("checkout", "user-123");
+    String variant = velvetrace.evaluateFlag("checkout", "user-123");
 } // close() flushes the queue
 ```
 
@@ -35,9 +35,9 @@ try (Pulse pulse = new Pulse(config)) {
 
 | Option | Default | Notes |
 | --- | --- | --- |
-| `websiteId` | required | The website id from your Pulse dashboard. |
-| `baseUrl` | `http://localhost:3000` | Your Pulse instance. Set this to its public address in production. |
-| `apiKey` | none | Optional. Sent as `x-pulse-api-key` and a bearer token when set. Ingestion does not require it; set it only if your instance expects one. |
+| `websiteId` | required | The website id from your Velvetrace dashboard. |
+| `baseUrl` | `http://localhost:3000` | Your Velvetrace instance. Set this to its public address in production. |
+| `apiKey` | none | Optional. Sent as `x-velvetrace-api-key` and a bearer token when set. Ingestion does not require it; set it only if your instance expects one. |
 | `optOut` | `false` | Start opted out. `optOut()` and `optIn()` switch at runtime and drop anything queued. |
 | `flushAt` | `20` | Queue size that triggers a send. |
 | `flushInterval` | 5 seconds | Timer send. Set to zero to send only on `flush()`. |
@@ -63,7 +63,7 @@ Python and Ruby, `websiteId` elsewhere.
   counts, latency and cost. Prompt and response text are not sent unless
   you put them in the data yourself.
 - Flag evaluation: reads the running experiments for the website from
-  `GET /api/pulse/experiments/config`, assigns a variant by a
+  `GET /api/velvetrace/experiments/config`, assigns a variant by a
   deterministic weighted hash of website, key and visitor, and records
   one exposure event. The same visitor keeps the same variant.
 

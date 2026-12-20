@@ -1,6 +1,6 @@
 "use client";
 import { use, useCallback, useEffect, useState } from "react";
-import { CustomSelect, DateRangePicker } from "@pulse/ui";
+import { CustomSelect, DateRangePicker } from "@velvetrace/ui";
 import { api, formatDuration, formatNumber } from "@/lib/api";
 import { filterQuery, rangeQuery } from "@/lib/filters";
 import { FilterBar, useRangeFilters } from "@/components/AnalyticsControls";

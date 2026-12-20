@@ -13,7 +13,7 @@ const nextConfig = {
   output: "standalone",
   outputFileTracingRoot: join(here, "..", ".."),
   compress: true,
-  transpilePackages: ["@pulse/ui"],
+  transpilePackages: ["@velvetrace/ui"],
   experimental: { cpus: 1 },
   async headers() {
     return [
@@ -30,7 +30,7 @@ const nextConfig = {
         // site. An hour of freshness plus a day of
         // stale-while-revalidate keeps repeat views off the network
         // while updates still reach sites the same day.
-        source: "/:file(script.js|recorder.js|pulse-vitals.js|pulse-ab.js)",
+        source: "/:file(script.js|recorder.js|velvetrace-vitals.js|velvetrace-ab.js)",
         headers: [
           {
             key: "Cache-Control",

@@ -1,6 +1,6 @@
 # Google connections and single sign-on
 
-Pulse can connect a Google account per website for GA4 import, Search
+Velvetrace can connect a Google account per website for GA4 import, Search
 Console reads and Google Ads campaign reporting. It can also sign
 people in with Google or an OIDC identity provider. SAML configuration
 and metadata are in place, with one named gap below. Everything here
@@ -17,18 +17,18 @@ derived from APP_SECRET, the same pattern two-factor secrets use.
    Analytics Admin API, the Search Console API and the Google Ads API
    for the project.
 2. Register these redirect addresses on the client, replacing the
-   origin with your Pulse origin:
+   origin with your Velvetrace origin:
    - `<origin>/api/google/callback` for the per-website connection
    - `<origin>/api/auth/google/callback` for Google sign-in
-3. Set the environment and restart Pulse:
+3. Set the environment and restart Velvetrace:
 
 ```
 GOOGLE_CLIENT_ID=...
 GOOGLE_CLIENT_SECRET=...
 # Optional, only when the request origin cannot be trusted:
-APP_URL=https://pulse.example.com
-GOOGLE_REDIRECT_URI=https://pulse.example.com/api/google/callback
-GOOGLE_SIGNIN_REDIRECT_URI=https://pulse.example.com/api/auth/google/callback
+APP_URL=https://velvetrace.example.com
+GOOGLE_REDIRECT_URI=https://velvetrace.example.com/api/google/callback
+GOOGLE_SIGNIN_REDIRECT_URI=https://velvetrace.example.com/api/auth/google/callback
 ```
 
 Without GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET the import, Search
@@ -46,9 +46,9 @@ basis and deletes the stored tokens.
 ## GA4 import
 
 On a website import screen, connect Google, pick a GA4 property and a
-date range, and import. Pulse reads daily rows by date, page, session
+date range, and import. Velvetrace reads daily rows by date, page, session
 source and session medium from the Analytics Data API, with pageviews,
-sessions and users, and writes them as Pulse sessions and pageview
+sessions and users, and writes them as Velvetrace sessions and pageview
 events tagged imported-ga4, the same shape the CSV importer writes.
 
 What aggregates cannot give back is stated in the panel: event times
@@ -93,14 +93,14 @@ Create the token in the manager account under Tools, API Center.
 Google approves production access levels separately; a test token
 only reads test accounts. Until the token is set, the ads screen
 names this step. Costs arrive in micros and are shown in the account
-currency units; Pulse does not convert currencies.
+currency units; Velvetrace does not convert currencies.
 
 ## Google sign-in
 
 Off unless enabled:
 
 ```
-PULSE_GOOGLE_SIGNIN=true
+VELVETRACE_GOOGLE_SIGNIN=true
 # Optional, restrict to one Google Workspace domain:
 GOOGLE_SIGNIN_ALLOWED_DOMAIN=example.com
 ```
@@ -108,7 +108,7 @@ GOOGLE_SIGNIN_ALLOWED_DOMAIN=example.com
 The login screen then offers Sign in with Google. Only identity
 scopes are requested. The ID token signature, issuer, audience and
 nonce are verified, the email must be verified by Google, and it must
-match an existing Pulse username. No account is created and there is
+match an existing Velvetrace username. No account is created and there is
 no public signup. Accounts with two-factor sign-in still enter their
 code, and accounts that must enrol get the restricted setup session,
 exactly like password sign-in.
@@ -124,19 +124,19 @@ OIDC_CLIENT_ID=...
 OIDC_CLIENT_SECRET=...
 OIDC_LABEL=Sign in with Example IdP
 OIDC_ALLOWED_DOMAIN=example.com
-OIDC_REDIRECT_URI=https://pulse.example.com/api/auth/oidc/callback
+OIDC_REDIRECT_URI=https://velvetrace.example.com/api/auth/oidc/callback
 ```
 
-Register `<origin>/api/auth/oidc/callback` at the provider. Pulse
+Register `<origin>/api/auth/oidc/callback` at the provider. Velvetrace
 reads the discovery document, checks its issuer matches the configured
 one, runs the authorization code flow with PKCE, state and nonce,
 verifies the ID token against the provider keys with issuer, audience
 and nonce checks, and falls back to userinfo for the email only when
-the subject matches. The verified email must match an existing Pulse
+the subject matches. The verified email must match an existing Velvetrace
 username, with the same two-factor handling as Google sign-in.
 Provider URLs pass the same outbound guard as other delivery
 channels, so private addresses are refused unless the operator sets
-PULSE_ALLOW_LOCAL_SINKS=true for local testing.
+VELVETRACE_ALLOW_LOCAL_SINKS=true for local testing.
 
 Stored settings keep the client secret encrypted and write-only: the
 admin screen shows that a secret exists, never its value.
@@ -150,7 +150,7 @@ environment:
 SAML_IDP_ENTITY_ID=...
 SAML_IDP_SSO_URL=https://idp.example.com/sso/saml
 SAML_IDP_CERTIFICATE=-----BEGIN CERTIFICATE-----...
-SAML_SP_ENTITY_ID=https://pulse.example.com/api/auth/saml/metadata
+SAML_SP_ENTITY_ID=https://velvetrace.example.com/api/auth/saml/metadata
 SAML_LABEL=SAML single sign-on
 ```
 
@@ -161,7 +161,7 @@ consumer address `<origin>/api/auth/saml/acs`. Sign-in starts at
 an AuthnRequest. The assertion signature is verified with xml-crypto
 against the configured certificate, only signed content is read, and
 issuer, audience, validity window and recipient are checked. The
-email NameID must match an existing Pulse account; sign-in never
+email NameID must match an existing Velvetrace account; sign-in never
 creates accounts. The older shared-secret token exchange at
 /api/auth/sso is unchanged.
 

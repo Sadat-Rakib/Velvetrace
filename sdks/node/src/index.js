@@ -1,6 +1,6 @@
-// Pulse Node SDK. Original implementation against the Pulse ingestion
+// Velvetrace Node SDK. Original implementation against the Velvetrace ingestion
 // API: POST /api/send for one payload, POST /api/batch for many, and
-// GET /api/pulse/experiments/config for flag and experiment variants.
+// GET /api/velvetrace/experiments/config for flag and experiment variants.
 // No cookies are read, set, or sent. The session cache token returned
 // by the server is kept in memory only.
 
@@ -44,18 +44,18 @@ function dropUndefined(obj) {
   return out;
 }
 
-export class Pulse {
+export class Velvetrace {
   constructor(config = {}) {
-    if (!config.websiteId) throw new Error("Pulse: websiteId is required");
+    if (!config.websiteId) throw new Error("Velvetrace: websiteId is required");
     this.baseUrl = cleanBaseUrl(config.baseUrl);
     this.websiteId = String(config.websiteId);
     this.apiKey = config.apiKey || undefined;
-    this.userAgent = config.userAgent || `pulse-node-sdk/${SDK_VERSION}`;
+    this.userAgent = config.userAgent || `velvetrace-node-sdk/${SDK_VERSION}`;
     this.language = config.language || undefined;
     this.hostname = config.hostname || undefined;
     this.fetchImpl = config.fetchImpl || globalThis.fetch;
     if (typeof this.fetchImpl !== "function") {
-      throw new Error("Pulse: no fetch implementation available, pass fetchImpl");
+      throw new Error("Velvetrace: no fetch implementation available, pass fetchImpl");
     }
     this.flushAt = Math.max(1, Math.min(100, config.flushAt ?? 20));
     this.flushIntervalMs = config.flushIntervalMs ?? 5000;
@@ -153,7 +153,7 @@ export class Pulse {
 
   track(name, data, options = {}) {
     if (!name || typeof name !== "string") {
-      throw new Error("Pulse: track(name, data) needs an event name");
+      throw new Error("Velvetrace: track(name, data) needs an event name");
     }
     return this.enqueue("event", dropUndefined({
       name,
@@ -165,13 +165,13 @@ export class Pulse {
     }));
   }
 
-  // Alias matching the wording used in the Pulse docs.
+  // Alias matching the wording used in the Velvetrace docs.
   event(name, data, options) {
     return this.track(name, data, options);
   }
 
   identify(distinctId, properties) {
-    if (!distinctId) throw new Error("Pulse: identify(distinctId) needs an id");
+    if (!distinctId) throw new Error("Velvetrace: identify(distinctId) needs an id");
     this.distinctId = String(distinctId);
     return this.enqueue("identify", {
       id: this.distinctId,
@@ -189,7 +189,7 @@ export class Pulse {
 
   group(groupType, groupId, properties) {
     if (!groupType || !groupId) {
-      throw new Error("Pulse: group(groupType, groupId) needs both values");
+      throw new Error("Velvetrace: group(groupType, groupId) needs both values");
     }
     this.groupContext = {
       groupType: String(groupType),
@@ -203,7 +203,7 @@ export class Pulse {
 
   revenue(amount, options = {}) {
     if (typeof amount !== "number" || !Number.isFinite(amount)) {
-      throw new Error("Pulse: revenue(amount) needs a finite number");
+      throw new Error("Velvetrace: revenue(amount) needs a finite number");
     }
     const { name, currency, data, ...rest } = options;
     return this.track(name || "revenue", {
@@ -244,7 +244,7 @@ export class Pulse {
     if (!force && this.flagCache && now - this.flagCache.at < this.flagCacheTtlMs) {
       return this.flagCache.experiments;
     }
-    const url = `${this.baseUrl}/api/pulse/experiments/config?websiteId=${encodeURIComponent(this.websiteId)}`;
+    const url = `${this.baseUrl}/api/velvetrace/experiments/config?websiteId=${encodeURIComponent(this.websiteId)}`;
     const res = await this.request(url, { method: "GET" });
     const body = await res.json().catch(() => ({}));
     const experiments = Array.isArray(body.experiments) ? body.experiments : [];
@@ -297,7 +297,7 @@ export class Pulse {
       "user-agent": this.userAgent,
     };
     if (this.apiKey) {
-      headers["x-pulse-api-key"] = this.apiKey;
+      headers["x-velvetrace-api-key"] = this.apiKey;
       headers.authorization = `Bearer ${this.apiKey}`;
     }
     return headers;
@@ -321,25 +321,25 @@ export class Pulse {
           credentials: "omit",
         });
         if (res.status === 429 || res.status >= 500) {
-          lastError = new Error(`Pulse: request failed with ${res.status}`);
+          lastError = new Error(`Velvetrace: request failed with ${res.status}`);
           continue;
         }
         if (!res.ok) {
-          throw new Error(`Pulse: request failed with ${res.status}`);
+          throw new Error(`Velvetrace: request failed with ${res.status}`);
         }
         return res;
       } catch (error) {
         lastError = error;
         const retryable = error.name === "AbortError"
-          || error.message.startsWith("Pulse: request failed with 429")
-          || /Pulse: request failed with 5/.test(error.message)
+          || error.message.startsWith("Velvetrace: request failed with 429")
+          || /Velvetrace: request failed with 5/.test(error.message)
           || error instanceof TypeError;
         if (!retryable) throw error;
       } finally {
         clearTimeout(timer);
       }
     }
-    throw lastError || new Error("Pulse: request failed");
+    throw lastError || new Error("Velvetrace: request failed");
   }
 
   async sendBatch(items) {
@@ -407,8 +407,8 @@ export class Pulse {
   }
 }
 
-export function createPulse(config) {
-  return new Pulse(config);
+export function createVelvetrace(config) {
+  return new Velvetrace(config);
 }
 
-export default Pulse;
+export default Velvetrace;

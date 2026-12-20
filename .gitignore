@@ -9,3 +9,8 @@ coverage/
 *.tsbuildinfo
 /exports/
 apps/web/exports/
+sdks/rust/target/
+sdks/java/target/
+__pycache__/
+.pytest_cache/
+sdks/rust/Cargo.lock

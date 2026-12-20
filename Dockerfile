@@ -14,7 +14,7 @@ RUN npm ci
 COPY apps apps
 COPY packages packages
 COPY scripts scripts
-ENV DATABASE_URL=postgresql://pulse:pulse@localhost:5432/pulse
+ENV DATABASE_URL=postgresql://velvetrace:velvetrace@localhost:5432/velvetrace
 ENV APP_SECRET=build-only-not-a-real-secret
 RUN npm run build
 # The entrypoint runs prisma migrate deploy, and the Prisma CLI is not

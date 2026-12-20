@@ -763,7 +763,7 @@ export type NetworkFields = {
 // Network fields from headers a trusted proxy or geo database sets.
 // The caller decides whether headers may be believed at all, and may
 // name its own headers through the environment, for example
-// PULSE_ASN_HEADER=x-my-asn. Values are cleaned and capped here.
+// VELVETRACE_ASN_HEADER=x-my-asn. Values are cleaned and capped here.
 export function networkFromHeaders(
   header: (name: string) => string | null,
   env: Record<string, string | undefined> = {},
@@ -783,28 +783,28 @@ export function networkFromHeaders(
       .replace(/\s+/g, " ").trim().slice(0, 200);
     return clean || null;
   };
-  const asnText = pick("PULSE_ASN_HEADER", [
-    "x-pulse-asn", "x-asn", "cf-asn", "x-vercel-ip-as-number",
+  const asnText = pick("VELVETRACE_ASN_HEADER", [
+    "x-velvetrace-asn", "x-asn", "cf-asn", "x-vercel-ip-as-number",
     "x-vercel-as-number", "x-geo-asn",
   ]);
   const asnNumber = asnText
     ? Number(asnText.replace(/^as/i, "").split(/[\s,]/)[0]) : NaN;
   return {
     asn: Number.isInteger(asnNumber) && asnNumber > 0 ? asnNumber : null,
-    isp: text(pick("PULSE_ISP_HEADER", [
-      "x-pulse-isp", "x-isp", "cf-isp", "x-vercel-ip-isp", "x-geo-isp",
+    isp: text(pick("VELVETRACE_ISP_HEADER", [
+      "x-velvetrace-isp", "x-isp", "cf-isp", "x-vercel-ip-isp", "x-geo-isp",
     ])),
-    organization: text(pick("PULSE_ORG_HEADER", [
-      "x-pulse-organization", "x-pulse-organisation", "x-organization",
+    organization: text(pick("VELVETRACE_ORG_HEADER", [
+      "x-velvetrace-organization", "x-velvetrace-organisation", "x-organization",
       "x-organisation", "cf-organization", "x-vercel-ip-organization",
       "x-geo-organization", "x-as-org", "x-as-name",
     ])),
-    usageType: text(pick("PULSE_USAGE_HEADER", [
-      "x-pulse-usage-type", "x-usage-type", "cf-usage-type",
+    usageType: text(pick("VELVETRACE_USAGE_HEADER", [
+      "x-velvetrace-usage-type", "x-usage-type", "cf-usage-type",
       "x-vercel-ip-usage-type", "x-geo-usage-type",
     ])),
-    connectionType: text(pick("PULSE_CONNECTION_HEADER", [
-      "x-pulse-connection-type", "x-connection-type", "cf-connection-type",
+    connectionType: text(pick("VELVETRACE_CONNECTION_HEADER", [
+      "x-velvetrace-connection-type", "x-connection-type", "cf-connection-type",
       "x-vercel-ip-connection-type", "x-geo-connection-type",
     ])),
   };

@@ -1,8 +1,8 @@
 name: Scheduler
 
-# Calls a Pulse server's scheduler every 10 minutes, for hosts such as
+# Calls a Velvetrace server's scheduler every 10 minutes, for hosts such as
 # Vercel where the server cannot keep its own timer. To turn it on, add
-# a repository variable PULSE_URL and a repository secret CRON_SECRET.
+# a repository variable VELVETRACE_URL and a repository secret CRON_SECRET.
 # Without the variable the job is skipped and uses no runner time.
 on:
   schedule:
@@ -14,14 +14,14 @@ permissions:
 
 jobs:
   tick:
-    if: vars.PULSE_URL != ''
+    if: vars.VELVETRACE_URL != ''
     runs-on: ubuntu-latest
     env:
-      PULSE_URL: ${{ vars.PULSE_URL }}
+      VELVETRACE_URL: ${{ vars.VELVETRACE_URL }}
       CRON_SECRET: ${{ secrets.CRON_SECRET }}
     steps:
       - name: Run due jobs
         run: |
           curl --fail --silent --show-error --max-time 60 \
             -H "x-cron-secret: $CRON_SECRET" \
-            "${PULSE_URL%/}/api/pulse/cron/run"
+            "${VELVETRACE_URL%/}/api/velvetrace/cron/run"

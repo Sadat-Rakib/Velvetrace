@@ -1,7 +1,7 @@
 "use client";
 import { use, useCallback, useEffect, useState } from "react";
 import { Plus, SlidersHorizontal, X } from "lucide-react";
-import { Button, Dialog } from "@pulse/ui";
+import { Button, Dialog } from "@velvetrace/ui";
 import { api, formatNumber } from "@/lib/api";
 import { FIELD_OPTIONS, fieldLabel } from "@/lib/filters";
 import { LoadError, ReportHeader, useReportQuery } from "@/components/Reports";

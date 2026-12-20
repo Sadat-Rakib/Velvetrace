@@ -3,7 +3,7 @@ plugins {
     `maven-publish`
 }
 
-group = "com.pulseanalytics"
+group = "com.velvetrace"
 version = "0.1.0"
 
 repositories {

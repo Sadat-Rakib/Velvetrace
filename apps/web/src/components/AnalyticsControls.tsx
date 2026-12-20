@@ -2,7 +2,7 @@
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { ChevronLeft, ChevronRight, Filter, Plus, Trash2, X } from "lucide-react";
-import { Button, CustomSelect, DateRange, Dialog, presetRange } from "@pulse/ui";
+import { Button, CustomSelect, DateRange, Dialog, presetRange } from "@velvetrace/ui";
 import { api } from "@/lib/api";
 import {
   emptyFilters, FIELD_OPTIONS, fieldLabel, FieldFilter, FilterState,

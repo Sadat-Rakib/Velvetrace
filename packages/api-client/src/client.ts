@@ -1,4 +1,4 @@
-import { PulseApiError } from "./errors.js";
+import { VelvetraceApiError } from "./errors.js";
 import {
   operations,
   type OperationDefinition,
@@ -6,18 +6,18 @@ import {
   type OperationInput,
   type OperationOutput,
 } from "./operations.js";
-import type { PulseOperationMethods } from "./methods.js";
+import type { VelvetraceOperationMethods } from "./methods.js";
 
 export const API_VERSION = "3.5.0";
 export const DEFAULT_BASE_URL = "http://localhost:3000";
-export const API_KEY_HEADER = "x-pulse-api-key";
+export const API_KEY_HEADER = "x-velvetrace-api-key";
 
 export type FetchLike = (
   input: string | URL,
   init?: RequestInit,
 ) => Promise<Response>;
 
-export interface PulseClientOptions {
+export interface VelvetraceClientOptions {
   baseUrl?: string;
   token?: string;
   apiKey?: string;
@@ -40,7 +40,7 @@ function resolveBaseUrl(baseUrl?: string): string {
   return trimmed || DEFAULT_BASE_URL;
 }
 
-function resolveHeaders(options: PulseClientOptions): Record<string, string> {
+function resolveHeaders(options: VelvetraceClientOptions): Record<string, string> {
   const headers: Record<string, string> = {};
   if (options.apiKey) {
     headers[API_KEY_HEADER] = options.apiKey;
@@ -60,20 +60,20 @@ function serialiseQueryValue(value: unknown): string {
   return String(value);
 }
 
-export class PulseClient {
+export class VelvetraceClient {
   readonly baseUrl: string;
   readonly headers: Record<string, string>;
   readonly timeout?: number;
   private readonly fetchFn: FetchLike;
 
-  constructor(options: PulseClientOptions = {}) {
+  constructor(options: VelvetraceClientOptions = {}) {
     this.baseUrl = resolveBaseUrl(options.baseUrl);
     this.headers = resolveHeaders(options);
     this.timeout = options.timeout;
     const fetchFn = options.fetch ?? (globalThis.fetch as FetchLike | undefined);
     if (!fetchFn) {
       throw new Error(
-        "PulseClient needs a fetch implementation. Pass one in the fetch option, or run on a platform with a global fetch.",
+        "VelvetraceClient needs a fetch implementation. Pass one in the fetch option, or run on a platform with a global fetch.",
       );
     }
     this.fetchFn = fetchFn;
@@ -84,11 +84,11 @@ export class PulseClient {
     }
   }
 
-  withToken(token: string): PulseClient {
+  withToken(token: string): VelvetraceClient {
     const headers = { ...this.headers };
     delete headers[API_KEY_HEADER];
     delete headers.authorization;
-    return new PulseClient({
+    return new VelvetraceClient({
       baseUrl: this.baseUrl,
       token,
       headers,
@@ -194,7 +194,7 @@ export class PulseClient {
         parsed = JSON.parse(text);
       } catch {
         if (response.ok) {
-          throw new PulseApiError({
+          throw new VelvetraceApiError({
             status: response.status,
             code: "invalid-json",
             message: "The server returned a response that was not valid JSON",
@@ -210,7 +210,7 @@ export class PulseClient {
     }
 
     if (!response.ok) {
-      throw new PulseApiError({
+      throw new VelvetraceApiError({
         status: response.status,
         method,
         url,
@@ -296,4 +296,4 @@ export class PulseClient {
   }
 }
 
-export interface PulseClient extends PulseOperationMethods {}
+export interface VelvetraceClient extends VelvetraceOperationMethods {}

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Globe, Languages, Menu, Settings2 } from "lucide-react";
-import { Button, CustomSelect, DateRangePicker, Dialog, Logo, presetRange } from "@pulse/ui";
+import { Button, CustomSelect, DateRangePicker, Dialog, Logo, presetRange } from "@velvetrace/ui";
 import { api, BoardLayout, ShareLink } from "@/lib/api";
 import dynamic from "next/dynamic";
 import { OverviewView } from "@/components/website/OverviewView";
@@ -218,7 +218,7 @@ export default function SharePage({ slug, path, embed = false }: {
               ? "This link has expired. Ask whoever sent it for a new one."
               : "It may have been deleted, or the address may be wrong."}
           </p>
-          <Link prefetch={false} className="btn primary" href="/login">Sign in to Pulse</Link>
+          <Link prefetch={false} className="btn primary" href="/login">Sign in to Velvetrace</Link>
         </div>
       </div>
     );
@@ -354,7 +354,7 @@ export default function SharePage({ slug, path, embed = false }: {
             </>
           )}
           <footer className="muted small" style={{ padding: "24px 0", borderTop: "1px solid var(--border)", marginTop: 24 }}>
-            Shared with Pulse, privacy-first analytics. No cookies are set for visitors.
+            Shared with Velvetrace, privacy-first analytics. No cookies are set for visitors.
           </footer>
         </main>
       </div>

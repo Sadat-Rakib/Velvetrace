@@ -1,10 +1,10 @@
-import type { PulseClientOptions } from "@pulse/api-client";
+import type { VelvetraceClientOptions } from "@velvetrace/api-client";
 
 export interface StdioEnvironment {
-  PULSE_API_URL?: string;
-  PULSE_URL?: string;
-  PULSE_API_TOKEN?: string;
-  PULSE_API_KEY?: string;
+  VELVETRACE_API_URL?: string;
+  VELVETRACE_URL?: string;
+  VELVETRACE_API_TOKEN?: string;
+  VELVETRACE_API_KEY?: string;
   [key: string]: string | undefined;
 }
 
@@ -15,23 +15,23 @@ function clean(value?: string): string | undefined {
 
 export function resolveClientOptions(
   env: StdioEnvironment = process.env,
-): PulseClientOptions {
-  const apiUrl = clean(env.PULSE_API_URL);
-  const pulseUrl = clean(env.PULSE_URL);
-  const token = clean(env.PULSE_API_TOKEN);
-  const apiKey = clean(env.PULSE_API_KEY);
+): VelvetraceClientOptions {
+  const apiUrl = clean(env.VELVETRACE_API_URL);
+  const velvetraceUrl = clean(env.VELVETRACE_URL);
+  const token = clean(env.VELVETRACE_API_TOKEN);
+  const apiKey = clean(env.VELVETRACE_API_KEY);
 
   if (!token && !apiKey) {
     throw new Error(
-      "Set PULSE_API_TOKEN or PULSE_API_KEY so the Pulse MCP server can call the API.",
+      "Set VELVETRACE_API_TOKEN or VELVETRACE_API_KEY so the Velvetrace MCP server can call the API.",
     );
   }
 
   let baseUrl: string | undefined;
   if (apiUrl) {
     baseUrl = apiUrl.replace(/\/+$/, "");
-  } else if (pulseUrl) {
-    const host = pulseUrl.replace(/\/+$/, "");
+  } else if (velvetraceUrl) {
+    const host = velvetraceUrl.replace(/\/+$/, "");
     baseUrl = host.endsWith("/api") ? host : `${host}/api`;
   }
 

@@ -2,15 +2,16 @@
   "engines": {
     "node": ">=20"
   },
-  "name": "pulse-analytics",
+  "name": "velvetrace",
   "license": "MIT",
   "private": true,
   "scripts": {
-    "build": "npm run build --workspace=@pulse/api-client && npm run build --workspace=@pulse/mcp && npm run build --workspace=@pulse/web",
-    "db:migrate": "npm run db:migrate --workspace=@pulse/web",
-    "dev": "npm run dev --workspace=@pulse/web",
-    "seed": "npm run seed --workspace=@pulse/web",
-    "start": "npm run start --workspace=@pulse/web"
+    "build": "npm run build --workspace=@velvetrace/api-client && npm run build --workspace=@velvetrace/mcp && npm run build --workspace=@velvetrace/web",
+    "db:migrate": "npm run db:migrate --workspace=@velvetrace/web",
+    "dev": "npm run dev --workspace=@velvetrace/web",
+    "seed": "npm run seed --workspace=@velvetrace/web",
+    "start": "npm run start --workspace=@velvetrace/web",
+    "db:deploy": "npm run db:deploy --workspace=@velvetrace/web"
   },
   "version": "0.1.0",
   "workspaces": [
@@ -22,6 +23,7 @@
   "author": "Mir Sadat Bin Rakib",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Sadat-Rakib/pulse-analytics"
-  }
+    "url": "https://github.com/Sadat-Rakib/velvetrace"
+  },
+  "description": "Open-source, self-hosted web analytics that also tracks AI agents."
 }

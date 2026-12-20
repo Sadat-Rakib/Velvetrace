@@ -1,9 +1,9 @@
 {
   "dependencies": {
     "@prisma/client": "6.19.0",
-    "@pulse/ui": "*",
-    "@pulse/api-client": "*",
-    "@pulse/mcp": "*",
+    "@velvetrace/ui": "*",
+    "@velvetrace/api-client": "*",
+    "@velvetrace/mcp": "*",
     "@xmldom/xmldom": "^0.9.12",
     "jose": "6.1.0",
     "lucide-react": "0.544.0",
@@ -21,7 +21,7 @@
     "tsx": "4.20.6",
     "typescript": "5.9.3"
   },
-  "name": "@pulse/web",
+  "name": "@velvetrace/web",
   "private": true,
   "scripts": {
     "build": "prisma generate && next build",

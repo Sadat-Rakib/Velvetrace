@@ -1,6 +1,6 @@
 "use client";
 import { use, useCallback, useEffect, useState } from "react";
-import { CustomSelect, MetricList } from "@pulse/ui";
+import { CustomSelect, MetricList } from "@velvetrace/ui";
 import { api, formatNumber } from "@/lib/api";
 import { StatCells } from "@/components/AnalyticsControls";
 import { formatMoney, LoadError, ReportHeader, useReportQuery } from "@/components/Reports";

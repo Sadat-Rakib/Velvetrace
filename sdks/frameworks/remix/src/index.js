@@ -1,21 +1,21 @@
-// Pulse for Remix. trackLocationChange covers client transitions,
+// Velvetrace for Remix. trackLocationChange covers client transitions,
 // pageviewFromRequest covers loaders and actions, and
-// createPulseResourceRoute returns a resource route action that
+// createVelvetraceResourceRoute returns a resource route action that
 // forwards tracker payloads from your own domain. No cookies are read,
 // set, or forwarded.
 
-import { Pulse } from "@pulse/node";
+import { Velvetrace } from "@velvetrace/node";
 
-export function createPulseClient(config) {
-  return new Pulse({ userAgent: "pulse-remix-sdk/0.1.0", ...config });
+export function createVelvetraceClient(config) {
+  return new Velvetrace({ userAgent: "velvetrace-remix-sdk/0.1.0", ...config });
 }
 
 // Call from a useEffect on location change in the root route.
-export function trackLocationChange(pulse, location, options = {}) {
+export function trackLocationChange(velvetrace, location, options = {}) {
   const path = typeof location === "string"
     ? location
     : `${location.pathname || "/"}${location.search || ""}`;
-  return pulse.pageview({
+  return velvetrace.pageview({
     url: path,
     title: options.title
       || (typeof document !== "undefined" ? document.title : undefined),
@@ -27,11 +27,11 @@ export function trackLocationChange(pulse, location, options = {}) {
   });
 }
 
-export function pageviewFromRequest(pulse, request, options = {}) {
+export function pageviewFromRequest(velvetrace, request, options = {}) {
   const headers = request && request.headers;
   const get = (name) => (headers && typeof headers.get === "function"
     ? headers.get(name) || undefined : undefined);
-  return pulse.pageview({
+  return velvetrace.pageview({
     url: options.url || (request && request.url) || "/",
     title: options.title,
     referrer: get("referer"),
@@ -41,8 +41,8 @@ export function pageviewFromRequest(pulse, request, options = {}) {
   });
 }
 
-// Resource route: export const action = createPulseResourceRoute(cfg).
-export function createPulseResourceRoute(config = {}) {
+// Resource route: export const action = createVelvetraceResourceRoute(cfg).
+export function createVelvetraceResourceRoute(config = {}) {
   const baseUrl = String(config.baseUrl || "http://localhost:3000").replace(/\/+$/, "");
   const fetchImpl = config.fetchImpl || globalThis.fetch;
   return async function action({ request }) {
@@ -51,8 +51,8 @@ export function createPulseResourceRoute(config = {}) {
       method: "POST",
       headers: {
         "content-type": "application/json",
-        "user-agent": request.headers.get("user-agent") || "pulse-remix-sdk/0.1.0",
-        ...(config.apiKey ? { "x-pulse-api-key": config.apiKey } : {}),
+        "user-agent": request.headers.get("user-agent") || "velvetrace-remix-sdk/0.1.0",
+        ...(config.apiKey ? { "x-velvetrace-api-key": config.apiKey } : {}),
       },
       body,
       credentials: "omit",
@@ -64,5 +64,5 @@ export function createPulseResourceRoute(config = {}) {
   };
 }
 
-export { Pulse };
-export default createPulseClient;
+export { Velvetrace };
+export default createVelvetraceClient;

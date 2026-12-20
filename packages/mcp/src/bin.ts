@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-import { servePulseStdio } from "./server.js";
+import { serveVelvetraceStdio } from "./server.js";
 
-servePulseStdio().catch((error: unknown) => {
+serveVelvetraceStdio().catch((error: unknown) => {
   const message = error instanceof Error ? error.message : String(error);
   process.stderr.write(`${message}\n`);
   process.exit(1);

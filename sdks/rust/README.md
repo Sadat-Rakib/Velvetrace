@@ -1,40 +1,40 @@
-# Pulse Rust SDK
+# Velvetrace Rust SDK
 
 The crate lives in this repo under `sdks/rust` and is not published to
 crates.io yet, so depend on it by path:
 
 ```toml
 [dependencies]
-pulse-analytics = { path = "sdks/rust" }
+velvetrace = { path = "sdks/rust" }
 ```
 
 ## Usage
 
 ```rust
-use pulse_analytics::{AiGeneration, Config, Pulse};
+use velvetrace::{AiGeneration, Config, Velvetrace};
 use serde_json::json;
 
 fn main() {
     let mut config = Config::new("your-website-id");
-    config.base_url = "https://pulse.example.com".to_string();
-    // config.api_key = std::env::var("PULSE_API_KEY").ok(); // optional
-    let pulse = Pulse::new(config);
+    config.base_url = "https://velvetrace.example.com".to_string();
+    // config.api_key = std::env::var("VELVETRACE_API_KEY").ok(); // optional
+    let velvetrace = Velvetrace::new(config);
 
-    pulse.pageview("https://shop.example.com/pricing", Some("Pricing"), None);
-    pulse.track("signup", Some(json!({ "plan": "pro" })));
-    pulse.identify("user-123", Some(json!({ "plan": "pro" })));
-    pulse.group("company", "acme", Some(json!({ "seats": 12 })));
-    pulse.revenue(49.0, "USD", None);
-    pulse.ai_generation(AiGeneration {
+    velvetrace.pageview("https://shop.example.com/pricing", Some("Pricing"), None);
+    velvetrace.track("signup", Some(json!({ "plan": "pro" })));
+    velvetrace.identify("user-123", Some(json!({ "plan": "pro" })));
+    velvetrace.group("company", "acme", Some(json!({ "seats": 12 })));
+    velvetrace.revenue(49.0, "USD", None);
+    velvetrace.ai_generation(AiGeneration {
         model: Some("model-name".to_string()),
         prompt_tokens: Some(120),
         completion_tokens: Some(40),
         ..Default::default()
     });
 
-    let variant = pulse.evaluate_flag("checkout", Some("user-123"));
+    let variant = velvetrace.evaluate_flag("checkout", Some("user-123"));
 
-    pulse.shutdown(); // flushes the queue
+    velvetrace.shutdown(); // flushes the queue
 }
 ```
 
@@ -44,9 +44,9 @@ The client is cloneable and safe to share between threads.
 
 | Option | Default | Notes |
 | --- | --- | --- |
-| `websiteId` | required | The website id from your Pulse dashboard. |
-| `baseUrl` | `http://localhost:3000` | Your Pulse instance. Set this to its public address in production. |
-| `apiKey` | none | Optional. Sent as `x-pulse-api-key` and a bearer token when set. Ingestion does not require it; set it only if your instance expects one. |
+| `websiteId` | required | The website id from your Velvetrace dashboard. |
+| `baseUrl` | `http://localhost:3000` | Your Velvetrace instance. Set this to its public address in production. |
+| `apiKey` | none | Optional. Sent as `x-velvetrace-api-key` and a bearer token when set. Ingestion does not require it; set it only if your instance expects one. |
 | `optOut` | `false` | Start opted out. `optOut()` and `optIn()` switch at runtime and drop anything queued. |
 | `flushAt` | `20` | Queue size that triggers a send. |
 | `flushInterval` | 5 seconds | Timer send. Set to zero to send only on `flush()`. |
@@ -72,7 +72,7 @@ Python and Ruby, `websiteId` elsewhere.
   counts, latency and cost. Prompt and response text are not sent unless
   you put them in the data yourself.
 - Flag evaluation: reads the running experiments for the website from
-  `GET /api/pulse/experiments/config`, assigns a variant by a
+  `GET /api/velvetrace/experiments/config`, assigns a variant by a
   deterministic weighted hash of website, key and visitor, and records
   one exposure event. The same visitor keeps the same variant.
 

@@ -3,7 +3,7 @@
 // privacy and retention, the public status page, uptime, broken pages,
 // slowest pages by LCP, the campaign link builder, comparing two
 // websites, the monthly PDF report schedule, the bot filter, deploy
-// annotations, insights, Ask Pulse, API key scopes and the roll-up.
+// annotations, insights, Ask Velvetrace, API key scopes and the roll-up.
 // Frames come from Chrome
 // screencast; ffmpeg encodes them. Usage:
 //   node tests/record-walkthrough.mjs [output.webm]
@@ -12,7 +12,7 @@ import { mkdirSync, writeFileSync, rmSync } from "fs";
 import os from "os";
 import path from "path";
 
-const base = process.env.PULSE_BASE || "http://127.0.0.1:3000";
+const base = process.env.VELVETRACE_BASE || "http://127.0.0.1:3000";
 const output = process.argv[2] || path.resolve("docs/pulse-walkthrough.webm");
 const framesDir = "/tmp/pulse-walkthrough-frames";
 rmSync(framesDir, { recursive: true, force: true });

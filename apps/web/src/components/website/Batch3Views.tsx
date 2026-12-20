@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { CustomSelect } from "@pulse/ui";
+import { CustomSelect } from "@velvetrace/ui";
 import { api, formatDuration, formatNumber } from "@/lib/api";
 import { StatCells } from "@/components/AnalyticsControls";
 import { LoadError } from "@/components/Reports";
@@ -37,7 +37,7 @@ export function SearchKeywordsView({ websiteId }: { websiteId: string }) {
   const [error, setError] = useState("");
   const load = useCallback(async () => {
     try {
-      setData(await api(`/api/pulse/websites/${websiteId}/search-keywords?days=${days}`));
+      setData(await api(`/api/velvetrace/websites/${websiteId}/search-keywords?days=${days}`));
       setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load search keywords");
@@ -133,7 +133,7 @@ export function SearchKeywordsView({ websiteId }: { websiteId: string }) {
                 </div>
               ) : <div className="empty">No search engine referrers in this period.</div>}
               <p className="muted small" style={{ marginBottom: 0 }}>
-                This report uses only referrer data Pulse already collected.
+                This report uses only referrer data Velvetrace already collected.
                 Impressions, positions and clicks that did not become a
                 visit are in the Search Console panel below.
               </p>
@@ -195,7 +195,7 @@ export function EngagementView({ websiteId }: { websiteId: string }) {
   const [error, setError] = useState("");
   const load = useCallback(async () => {
     try {
-      setData(await api(`/api/pulse/websites/${websiteId}/engagement?days=${days}`));
+      setData(await api(`/api/velvetrace/websites/${websiteId}/engagement?days=${days}`));
       setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load engagement");
@@ -417,7 +417,7 @@ export function EngagementView({ websiteId }: { websiteId: string }) {
                 </div>
               ) : <div className="empty">No form submissions recorded yet.</div>}
               <p className="muted small" style={{ marginBottom: 0 }}>
-                Name a form with <code>data-pulse-form=&quot;newsletter&quot;</code>, or Pulse
+                Name a form with <code>data-velvetrace-form=&quot;newsletter&quot;</code>, or Velvetrace
                 uses its id or name. Field names and values are never sent.
                 Switch it off with <code>data-forms=&quot;false&quot;</code>.
               </p>
@@ -453,7 +453,7 @@ export function MonthlyCohortsView({ websiteId }: { websiteId: string }) {
   const [error, setError] = useState("");
   const load = useCallback(async () => {
     try {
-      setData(await api(`/api/pulse/websites/${websiteId}/monthly-cohorts?months=${months}`));
+      setData(await api(`/api/velvetrace/websites/${websiteId}/monthly-cohorts?months=${months}`));
       setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load monthly cohorts");

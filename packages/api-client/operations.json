@@ -2813,9 +2813,9 @@
   "hasBody": true
  },
  {
-  "operationId": "deletePulseDashboardsDashboardId",
+  "operationId": "deleteVelvetraceDashboardsDashboardId",
   "method": "delete",
-  "path": "/api/pulse/dashboards/{dashboardId}",
+  "path": "/api/velvetrace/dashboards/{dashboardId}",
   "pathParams": [
    "dashboardId"
   ],
@@ -2823,9 +2823,9 @@
   "hasBody": false
  },
  {
-  "operationId": "deletePulseWebsitesWebsiteIdAlertsRuleId",
+  "operationId": "deleteVelvetraceWebsitesWebsiteIdAlertsRuleId",
   "method": "delete",
-  "path": "/api/pulse/websites/{websiteId}/alerts/{ruleId}",
+  "path": "/api/velvetrace/websites/{websiteId}/alerts/{ruleId}",
   "pathParams": [
    "websiteId",
    "ruleId"
@@ -2834,9 +2834,9 @@
   "hasBody": false
  },
  {
-  "operationId": "deletePulseWebsitesWebsiteIdExperimentsExperimentId",
+  "operationId": "deleteVelvetraceWebsitesWebsiteIdExperimentsExperimentId",
   "method": "delete",
-  "path": "/api/pulse/websites/{websiteId}/experiments/{experimentId}",
+  "path": "/api/velvetrace/websites/{websiteId}/experiments/{experimentId}",
   "pathParams": [
    "websiteId",
    "experimentId"
@@ -2845,9 +2845,9 @@
   "hasBody": false
  },
  {
-  "operationId": "deletePulseWebsitesWebsiteIdExportsJobId",
+  "operationId": "deleteVelvetraceWebsitesWebsiteIdExportsJobId",
   "method": "delete",
-  "path": "/api/pulse/websites/{websiteId}/exports/{jobId}",
+  "path": "/api/velvetrace/websites/{websiteId}/exports/{jobId}",
   "pathParams": [
    "websiteId",
    "jobId"
@@ -2856,9 +2856,9 @@
   "hasBody": false
  },
  {
-  "operationId": "deletePulseWebsitesWebsiteIdPrivacyVisitor",
+  "operationId": "deleteVelvetraceWebsitesWebsiteIdPrivacyVisitor",
   "method": "delete",
-  "path": "/api/pulse/websites/{websiteId}/privacy/visitor",
+  "path": "/api/velvetrace/websites/{websiteId}/privacy/visitor",
   "pathParams": [
    "websiteId"
   ],
@@ -2866,9 +2866,9 @@
   "hasBody": false
  },
  {
-  "operationId": "deletePulseWebsitesWebsiteIdReports",
+  "operationId": "deleteVelvetraceWebsitesWebsiteIdReports",
   "method": "delete",
-  "path": "/api/pulse/websites/{websiteId}/reports",
+  "path": "/api/velvetrace/websites/{websiteId}/reports",
   "pathParams": [
    "websiteId"
   ],
@@ -2876,9 +2876,9 @@
   "hasBody": true
  },
  {
-  "operationId": "deletePulseWebsitesWebsiteIdWebhooks",
+  "operationId": "deleteVelvetraceWebsitesWebsiteIdWebhooks",
   "method": "delete",
-  "path": "/api/pulse/websites/{websiteId}/webhooks",
+  "path": "/api/velvetrace/websites/{websiteId}/webhooks",
   "pathParams": [
    "websiteId"
   ],
@@ -2886,17 +2886,17 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseAudit",
+  "operationId": "getVelvetraceAudit",
   "method": "get",
-  "path": "/api/pulse/audit",
+  "path": "/api/velvetrace/audit",
   "pathParams": [],
   "queryParams": [],
   "hasBody": false
  },
  {
-  "operationId": "getPulseBadgeWebsiteId",
+  "operationId": "getVelvetraceBadgeWebsiteId",
   "method": "get",
-  "path": "/api/pulse/badge/{websiteId}",
+  "path": "/api/velvetrace/badge/{websiteId}",
   "pathParams": [
    "websiteId"
   ],
@@ -2904,17 +2904,17 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseDashboards",
+  "operationId": "getVelvetraceDashboards",
   "method": "get",
-  "path": "/api/pulse/dashboards",
+  "path": "/api/velvetrace/dashboards",
   "pathParams": [],
   "queryParams": [],
   "hasBody": false
  },
  {
-  "operationId": "getPulseDashboardsDashboardId",
+  "operationId": "getVelvetraceDashboardsDashboardId",
   "method": "get",
-  "path": "/api/pulse/dashboards/{dashboardId}",
+  "path": "/api/velvetrace/dashboards/{dashboardId}",
   "pathParams": [
    "dashboardId"
   ],
@@ -2922,9 +2922,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseDashboardsDashboardIdData",
+  "operationId": "getVelvetraceDashboardsDashboardIdData",
   "method": "get",
-  "path": "/api/pulse/dashboards/{dashboardId}/data",
+  "path": "/api/velvetrace/dashboards/{dashboardId}/data",
   "pathParams": [
    "dashboardId"
   ],
@@ -2932,49 +2932,49 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseExperimentsConfig",
+  "operationId": "getVelvetraceExperimentsConfig",
   "method": "get",
-  "path": "/api/pulse/experiments/config",
+  "path": "/api/velvetrace/experiments/config",
   "pathParams": [],
   "queryParams": [],
   "hasBody": false
  },
  {
-  "operationId": "getPulseOnboarding",
+  "operationId": "getVelvetraceOnboarding",
   "method": "get",
-  "path": "/api/pulse/onboarding",
+  "path": "/api/velvetrace/onboarding",
   "pathParams": [],
   "queryParams": [],
   "hasBody": false
  },
  {
-  "operationId": "getPulseRollup",
+  "operationId": "getVelvetraceRollup",
   "method": "get",
-  "path": "/api/pulse/rollup",
+  "path": "/api/velvetrace/rollup",
   "pathParams": [],
   "queryParams": [],
   "hasBody": false
  },
  {
-  "operationId": "getPulseScheduler",
+  "operationId": "getVelvetraceScheduler",
   "method": "get",
-  "path": "/api/pulse/scheduler",
+  "path": "/api/velvetrace/scheduler",
   "pathParams": [],
   "queryParams": [],
   "hasBody": false
  },
  {
-  "operationId": "getPulseSettings",
+  "operationId": "getVelvetraceSettings",
   "method": "get",
-  "path": "/api/pulse/settings",
+  "path": "/api/velvetrace/settings",
   "pathParams": [],
   "queryParams": [],
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdAlerts",
+  "operationId": "getVelvetraceWebsitesWebsiteIdAlerts",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/alerts",
+  "path": "/api/velvetrace/websites/{websiteId}/alerts",
   "pathParams": [
    "websiteId"
   ],
@@ -2982,9 +2982,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdAsk",
+  "operationId": "getVelvetraceWebsitesWebsiteIdAsk",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/ask",
+  "path": "/api/velvetrace/websites/{websiteId}/ask",
   "pathParams": [
    "websiteId"
   ],
@@ -2992,9 +2992,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdEventsLive",
+  "operationId": "getVelvetraceWebsitesWebsiteIdEventsLive",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/events/live",
+  "path": "/api/velvetrace/websites/{websiteId}/events/live",
   "pathParams": [
    "websiteId"
   ],
@@ -3002,9 +3002,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdExperiments",
+  "operationId": "getVelvetraceWebsitesWebsiteIdExperiments",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/experiments",
+  "path": "/api/velvetrace/websites/{websiteId}/experiments",
   "pathParams": [
    "websiteId"
   ],
@@ -3012,9 +3012,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdExperimentsExperimentId",
+  "operationId": "getVelvetraceWebsitesWebsiteIdExperimentsExperimentId",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/experiments/{experimentId}",
+  "path": "/api/velvetrace/websites/{websiteId}/experiments/{experimentId}",
   "pathParams": [
    "websiteId",
    "experimentId"
@@ -3023,9 +3023,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdExports",
+  "operationId": "getVelvetraceWebsitesWebsiteIdExports",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/exports",
+  "path": "/api/velvetrace/websites/{websiteId}/exports",
   "pathParams": [
    "websiteId"
   ],
@@ -3033,9 +3033,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdImport",
+  "operationId": "getVelvetraceWebsitesWebsiteIdImport",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/import",
+  "path": "/api/velvetrace/websites/{websiteId}/import",
   "pathParams": [
    "websiteId"
   ],
@@ -3043,9 +3043,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdInsights",
+  "operationId": "getVelvetraceWebsitesWebsiteIdInsights",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/insights",
+  "path": "/api/velvetrace/websites/{websiteId}/insights",
   "pathParams": [
    "websiteId"
   ],
@@ -3053,9 +3053,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdPrivacy",
+  "operationId": "getVelvetraceWebsitesWebsiteIdPrivacy",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/privacy",
+  "path": "/api/velvetrace/websites/{websiteId}/privacy",
   "pathParams": [
    "websiteId"
   ],
@@ -3063,9 +3063,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdPrivacyAudit",
+  "operationId": "getVelvetraceWebsitesWebsiteIdPrivacyAudit",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/privacy/audit",
+  "path": "/api/velvetrace/websites/{websiteId}/privacy/audit",
   "pathParams": [
    "websiteId"
   ],
@@ -3073,9 +3073,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdPrivacyExport",
+  "operationId": "getVelvetraceWebsitesWebsiteIdPrivacyExport",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/privacy/export",
+  "path": "/api/velvetrace/websites/{websiteId}/privacy/export",
   "pathParams": [
    "websiteId"
   ],
@@ -3083,9 +3083,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdPrivacyVisitor",
+  "operationId": "getVelvetraceWebsitesWebsiteIdPrivacyVisitor",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/privacy/visitor",
+  "path": "/api/velvetrace/websites/{websiteId}/privacy/visitor",
   "pathParams": [
    "websiteId"
   ],
@@ -3093,9 +3093,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdQuality",
+  "operationId": "getVelvetraceWebsitesWebsiteIdQuality",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/quality",
+  "path": "/api/velvetrace/websites/{websiteId}/quality",
   "pathParams": [
    "websiteId"
   ],
@@ -3103,9 +3103,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdReports",
+  "operationId": "getVelvetraceWebsitesWebsiteIdReports",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/reports",
+  "path": "/api/velvetrace/websites/{websiteId}/reports",
   "pathParams": [
    "websiteId"
   ],
@@ -3113,9 +3113,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdRevenue",
+  "operationId": "getVelvetraceWebsitesWebsiteIdRevenue",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/revenue",
+  "path": "/api/velvetrace/websites/{websiteId}/revenue",
   "pathParams": [
    "websiteId"
   ],
@@ -3123,9 +3123,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdUptime",
+  "operationId": "getVelvetraceWebsitesWebsiteIdUptime",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/uptime",
+  "path": "/api/velvetrace/websites/{websiteId}/uptime",
   "pathParams": [
    "websiteId"
   ],
@@ -3133,9 +3133,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdVitals",
+  "operationId": "getVelvetraceWebsitesWebsiteIdVitals",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/vitals",
+  "path": "/api/velvetrace/websites/{websiteId}/vitals",
   "pathParams": [
    "websiteId"
   ],
@@ -3143,9 +3143,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdWebhooks",
+  "operationId": "getVelvetraceWebsitesWebsiteIdWebhooks",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/webhooks",
+  "path": "/api/velvetrace/websites/{websiteId}/webhooks",
   "pathParams": [
    "websiteId"
   ],
@@ -3153,57 +3153,57 @@
   "hasBody": false
  },
  {
-  "operationId": "postPulseCronAlerts",
+  "operationId": "postVelvetraceCronAlerts",
   "method": "post",
-  "path": "/api/pulse/cron/alerts",
+  "path": "/api/velvetrace/cron/alerts",
   "pathParams": [],
   "queryParams": [],
   "hasBody": true
  },
  {
-  "operationId": "postPulseCronReports",
+  "operationId": "postVelvetraceCronReports",
   "method": "post",
-  "path": "/api/pulse/cron/reports",
+  "path": "/api/velvetrace/cron/reports",
   "pathParams": [],
   "queryParams": [],
   "hasBody": true
  },
  {
-  "operationId": "postPulseCronUptime",
+  "operationId": "postVelvetraceCronUptime",
   "method": "post",
-  "path": "/api/pulse/cron/uptime",
+  "path": "/api/velvetrace/cron/uptime",
   "pathParams": [],
   "queryParams": [],
   "hasBody": true
  },
  {
-  "operationId": "postPulseDashboards",
+  "operationId": "postVelvetraceDashboards",
   "method": "post",
-  "path": "/api/pulse/dashboards",
+  "path": "/api/velvetrace/dashboards",
   "pathParams": [],
   "queryParams": [],
   "hasBody": true
  },
  {
-  "operationId": "postPulseScheduler",
+  "operationId": "postVelvetraceScheduler",
   "method": "post",
-  "path": "/api/pulse/scheduler",
+  "path": "/api/velvetrace/scheduler",
   "pathParams": [],
   "queryParams": [],
   "hasBody": true
  },
  {
-  "operationId": "postPulseSettingsTestEmail",
+  "operationId": "postVelvetraceSettingsTestEmail",
   "method": "post",
-  "path": "/api/pulse/settings/test-email",
+  "path": "/api/velvetrace/settings/test-email",
   "pathParams": [],
   "queryParams": [],
   "hasBody": true
  },
  {
-  "operationId": "postPulseWebsitesWebsiteIdAlerts",
+  "operationId": "postVelvetraceWebsitesWebsiteIdAlerts",
   "method": "post",
-  "path": "/api/pulse/websites/{websiteId}/alerts",
+  "path": "/api/velvetrace/websites/{websiteId}/alerts",
   "pathParams": [
    "websiteId"
   ],
@@ -3211,9 +3211,9 @@
   "hasBody": true
  },
  {
-  "operationId": "postPulseWebsitesWebsiteIdAsk",
+  "operationId": "postVelvetraceWebsitesWebsiteIdAsk",
   "method": "post",
-  "path": "/api/pulse/websites/{websiteId}/ask",
+  "path": "/api/velvetrace/websites/{websiteId}/ask",
   "pathParams": [
    "websiteId"
   ],
@@ -3221,9 +3221,9 @@
   "hasBody": true
  },
  {
-  "operationId": "postPulseWebsitesWebsiteIdExperiments",
+  "operationId": "postVelvetraceWebsitesWebsiteIdExperiments",
   "method": "post",
-  "path": "/api/pulse/websites/{websiteId}/experiments",
+  "path": "/api/velvetrace/websites/{websiteId}/experiments",
   "pathParams": [
    "websiteId"
   ],
@@ -3231,9 +3231,9 @@
   "hasBody": true
  },
  {
-  "operationId": "postPulseWebsitesWebsiteIdExports",
+  "operationId": "postVelvetraceWebsitesWebsiteIdExports",
   "method": "post",
-  "path": "/api/pulse/websites/{websiteId}/exports",
+  "path": "/api/velvetrace/websites/{websiteId}/exports",
   "pathParams": [
    "websiteId"
   ],
@@ -3241,9 +3241,9 @@
   "hasBody": true
  },
  {
-  "operationId": "postPulseWebsitesWebsiteIdExportsJobIdRun",
+  "operationId": "postVelvetraceWebsitesWebsiteIdExportsJobIdRun",
   "method": "post",
-  "path": "/api/pulse/websites/{websiteId}/exports/{jobId}/run",
+  "path": "/api/velvetrace/websites/{websiteId}/exports/{jobId}/run",
   "pathParams": [
    "websiteId",
    "jobId"
@@ -3252,9 +3252,9 @@
   "hasBody": false
  },
  {
-  "operationId": "postPulseWebsitesWebsiteIdImport",
+  "operationId": "postVelvetraceWebsitesWebsiteIdImport",
   "method": "post",
-  "path": "/api/pulse/websites/{websiteId}/import",
+  "path": "/api/velvetrace/websites/{websiteId}/import",
   "pathParams": [
    "websiteId"
   ],
@@ -3262,9 +3262,9 @@
   "hasBody": true
  },
  {
-  "operationId": "postPulseWebsitesWebsiteIdPrivacyCleanup",
+  "operationId": "postVelvetraceWebsitesWebsiteIdPrivacyCleanup",
   "method": "post",
-  "path": "/api/pulse/websites/{websiteId}/privacy/cleanup",
+  "path": "/api/velvetrace/websites/{websiteId}/privacy/cleanup",
   "pathParams": [
    "websiteId"
   ],
@@ -3272,9 +3272,9 @@
   "hasBody": false
  },
  {
-  "operationId": "postPulseWebsitesWebsiteIdReports",
+  "operationId": "postVelvetraceWebsitesWebsiteIdReports",
   "method": "post",
-  "path": "/api/pulse/websites/{websiteId}/reports",
+  "path": "/api/velvetrace/websites/{websiteId}/reports",
   "pathParams": [
    "websiteId"
   ],
@@ -3282,9 +3282,9 @@
   "hasBody": true
  },
  {
-  "operationId": "postPulseWebsitesWebsiteIdReportsScheduleIdSend",
+  "operationId": "postVelvetraceWebsitesWebsiteIdReportsScheduleIdSend",
   "method": "post",
-  "path": "/api/pulse/websites/{websiteId}/reports/{scheduleId}/send",
+  "path": "/api/velvetrace/websites/{websiteId}/reports/{scheduleId}/send",
   "pathParams": [
    "websiteId",
    "scheduleId"
@@ -3293,9 +3293,9 @@
   "hasBody": false
  },
  {
-  "operationId": "putPulseDashboardsDashboardId",
+  "operationId": "putVelvetraceDashboardsDashboardId",
   "method": "put",
-  "path": "/api/pulse/dashboards/{dashboardId}",
+  "path": "/api/velvetrace/dashboards/{dashboardId}",
   "pathParams": [
    "dashboardId"
   ],
@@ -3303,33 +3303,33 @@
   "hasBody": true
  },
  {
-  "operationId": "putPulseOnboarding",
+  "operationId": "putVelvetraceOnboarding",
   "method": "put",
-  "path": "/api/pulse/onboarding",
+  "path": "/api/velvetrace/onboarding",
   "pathParams": [],
   "queryParams": [],
   "hasBody": true
  },
  {
-  "operationId": "putPulseScheduler",
+  "operationId": "putVelvetraceScheduler",
   "method": "put",
-  "path": "/api/pulse/scheduler",
+  "path": "/api/velvetrace/scheduler",
   "pathParams": [],
   "queryParams": [],
   "hasBody": true
  },
  {
-  "operationId": "putPulseSettings",
+  "operationId": "putVelvetraceSettings",
   "method": "put",
-  "path": "/api/pulse/settings",
+  "path": "/api/velvetrace/settings",
   "pathParams": [],
   "queryParams": [],
   "hasBody": true
  },
  {
-  "operationId": "putPulseWebsitesWebsiteIdAlerts",
+  "operationId": "putVelvetraceWebsitesWebsiteIdAlerts",
   "method": "put",
-  "path": "/api/pulse/websites/{websiteId}/alerts",
+  "path": "/api/velvetrace/websites/{websiteId}/alerts",
   "pathParams": [
    "websiteId"
   ],
@@ -3337,9 +3337,9 @@
   "hasBody": true
  },
  {
-  "operationId": "putPulseWebsitesWebsiteIdExperimentsExperimentId",
+  "operationId": "putVelvetraceWebsitesWebsiteIdExperimentsExperimentId",
   "method": "put",
-  "path": "/api/pulse/websites/{websiteId}/experiments/{experimentId}",
+  "path": "/api/velvetrace/websites/{websiteId}/experiments/{experimentId}",
   "pathParams": [
    "websiteId",
    "experimentId"
@@ -3348,9 +3348,9 @@
   "hasBody": true
  },
  {
-  "operationId": "putPulseWebsitesWebsiteIdExportsJobId",
+  "operationId": "putVelvetraceWebsitesWebsiteIdExportsJobId",
   "method": "put",
-  "path": "/api/pulse/websites/{websiteId}/exports/{jobId}",
+  "path": "/api/velvetrace/websites/{websiteId}/exports/{jobId}",
   "pathParams": [
    "websiteId",
    "jobId"
@@ -3359,9 +3359,9 @@
   "hasBody": true
  },
  {
-  "operationId": "putPulseWebsitesWebsiteIdPrivacy",
+  "operationId": "putVelvetraceWebsitesWebsiteIdPrivacy",
   "method": "put",
-  "path": "/api/pulse/websites/{websiteId}/privacy",
+  "path": "/api/velvetrace/websites/{websiteId}/privacy",
   "pathParams": [
    "websiteId"
   ],
@@ -3369,9 +3369,9 @@
   "hasBody": true
  },
  {
-  "operationId": "putPulseWebsitesWebsiteIdRevenue",
+  "operationId": "putVelvetraceWebsitesWebsiteIdRevenue",
   "method": "put",
-  "path": "/api/pulse/websites/{websiteId}/revenue",
+  "path": "/api/velvetrace/websites/{websiteId}/revenue",
   "pathParams": [
    "websiteId"
   ],
@@ -3379,9 +3379,9 @@
   "hasBody": true
  },
  {
-  "operationId": "putPulseWebsitesWebsiteIdUptime",
+  "operationId": "putVelvetraceWebsitesWebsiteIdUptime",
   "method": "put",
-  "path": "/api/pulse/websites/{websiteId}/uptime",
+  "path": "/api/velvetrace/websites/{websiteId}/uptime",
   "pathParams": [
    "websiteId"
   ],
@@ -3389,9 +3389,9 @@
   "hasBody": true
  },
  {
-  "operationId": "putPulseWebsitesWebsiteIdWebhooks",
+  "operationId": "putVelvetraceWebsitesWebsiteIdWebhooks",
   "method": "put",
-  "path": "/api/pulse/websites/{websiteId}/webhooks",
+  "path": "/api/velvetrace/websites/{websiteId}/webhooks",
   "pathParams": [
    "websiteId"
   ],
@@ -4270,9 +4270,9 @@
   "hasBody": true
  },
  {
-  "operationId": "putPulseWebsitesWebsiteIdReports",
+  "operationId": "putVelvetraceWebsitesWebsiteIdReports",
   "method": "put",
-  "path": "/api/pulse/websites/{websiteId}/reports",
+  "path": "/api/velvetrace/websites/{websiteId}/reports",
   "pathParams": [
    "websiteId"
   ],
@@ -4280,9 +4280,9 @@
   "hasBody": true
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdReportsScheduleIdPreview",
+  "operationId": "getVelvetraceWebsitesWebsiteIdReportsScheduleIdPreview",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/reports/{scheduleId}/preview",
+  "path": "/api/velvetrace/websites/{websiteId}/reports/{scheduleId}/preview",
   "pathParams": [
    "websiteId",
    "scheduleId"
@@ -4291,9 +4291,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdAnomaly",
+  "operationId": "getVelvetraceWebsitesWebsiteIdAnomaly",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/anomaly",
+  "path": "/api/velvetrace/websites/{websiteId}/anomaly",
   "pathParams": [
    "websiteId"
   ],
@@ -4301,9 +4301,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdExportsJobIdDownload",
+  "operationId": "getVelvetraceWebsitesWebsiteIdExportsJobIdDownload",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/exports/{jobId}/download",
+  "path": "/api/velvetrace/websites/{websiteId}/exports/{jobId}/download",
   "pathParams": [
    "websiteId",
    "jobId"
@@ -4314,17 +4314,17 @@
   "hasBody": false
  },
  {
-  "operationId": "postPulseCronExports",
+  "operationId": "postVelvetraceCronExports",
   "method": "post",
-  "path": "/api/pulse/cron/exports",
+  "path": "/api/velvetrace/cron/exports",
   "pathParams": [],
   "queryParams": [],
   "hasBody": true
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdBrokenPages",
+  "operationId": "getVelvetraceWebsitesWebsiteIdBrokenPages",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/broken-pages",
+  "path": "/api/velvetrace/websites/{websiteId}/broken-pages",
   "pathParams": [
    "websiteId"
   ],
@@ -4334,9 +4334,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdCampaignLinks",
+  "operationId": "getVelvetraceWebsitesWebsiteIdCampaignLinks",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/campaign-links",
+  "path": "/api/velvetrace/websites/{websiteId}/campaign-links",
   "pathParams": [
    "websiteId"
   ],
@@ -4344,9 +4344,9 @@
   "hasBody": false
  },
  {
-  "operationId": "postPulseWebsitesWebsiteIdCampaignLinks",
+  "operationId": "postVelvetraceWebsitesWebsiteIdCampaignLinks",
   "method": "post",
-  "path": "/api/pulse/websites/{websiteId}/campaign-links",
+  "path": "/api/velvetrace/websites/{websiteId}/campaign-links",
   "pathParams": [
    "websiteId"
   ],
@@ -4354,9 +4354,9 @@
   "hasBody": true
  },
  {
-  "operationId": "deletePulseWebsitesWebsiteIdCampaignLinksLinkId",
+  "operationId": "deleteVelvetraceWebsitesWebsiteIdCampaignLinksLinkId",
   "method": "delete",
-  "path": "/api/pulse/websites/{websiteId}/campaign-links/{linkId}",
+  "path": "/api/velvetrace/websites/{websiteId}/campaign-links/{linkId}",
   "pathParams": [
    "websiteId",
    "linkId"
@@ -4365,9 +4365,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseCompareWebsites",
+  "operationId": "getVelvetraceCompareWebsites",
   "method": "get",
-  "path": "/api/pulse/compare-websites",
+  "path": "/api/velvetrace/compare-websites",
   "pathParams": [],
   "queryParams": [
    "a",
@@ -4377,9 +4377,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdBotFilter",
+  "operationId": "getVelvetraceWebsitesWebsiteIdBotFilter",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/bot-filter",
+  "path": "/api/velvetrace/websites/{websiteId}/bot-filter",
   "pathParams": [
    "websiteId"
   ],
@@ -4387,9 +4387,9 @@
   "hasBody": false
  },
  {
-  "operationId": "putPulseWebsitesWebsiteIdBotFilter",
+  "operationId": "putVelvetraceWebsitesWebsiteIdBotFilter",
   "method": "put",
-  "path": "/api/pulse/websites/{websiteId}/bot-filter",
+  "path": "/api/velvetrace/websites/{websiteId}/bot-filter",
   "pathParams": [
    "websiteId"
   ],
@@ -4397,9 +4397,9 @@
   "hasBody": true
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdDeployToken",
+  "operationId": "getVelvetraceWebsitesWebsiteIdDeployToken",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/deploy-token",
+  "path": "/api/velvetrace/websites/{websiteId}/deploy-token",
   "pathParams": [
    "websiteId"
   ],
@@ -4407,9 +4407,9 @@
   "hasBody": false
  },
  {
-  "operationId": "postPulseWebsitesWebsiteIdDeployToken",
+  "operationId": "postVelvetraceWebsitesWebsiteIdDeployToken",
   "method": "post",
-  "path": "/api/pulse/websites/{websiteId}/deploy-token",
+  "path": "/api/velvetrace/websites/{websiteId}/deploy-token",
   "pathParams": [
    "websiteId"
   ],
@@ -4417,9 +4417,9 @@
   "hasBody": true
  },
  {
-  "operationId": "deletePulseWebsitesWebsiteIdDeployToken",
+  "operationId": "deleteVelvetraceWebsitesWebsiteIdDeployToken",
   "method": "delete",
-  "path": "/api/pulse/websites/{websiteId}/deploy-token",
+  "path": "/api/velvetrace/websites/{websiteId}/deploy-token",
   "pathParams": [
    "websiteId"
   ],
@@ -4427,9 +4427,9 @@
   "hasBody": false
  },
  {
-  "operationId": "postPulseWebsitesWebsiteIdDeployAnnotation",
+  "operationId": "postVelvetraceWebsitesWebsiteIdDeployAnnotation",
   "method": "post",
-  "path": "/api/pulse/websites/{websiteId}/deploy-annotation",
+  "path": "/api/velvetrace/websites/{websiteId}/deploy-annotation",
   "pathParams": [
    "websiteId"
   ],
@@ -4437,9 +4437,9 @@
   "hasBody": true
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdReportsScheduleIdPdf",
+  "operationId": "getVelvetraceWebsitesWebsiteIdReportsScheduleIdPdf",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/reports/{scheduleId}/pdf",
+  "path": "/api/velvetrace/websites/{websiteId}/reports/{scheduleId}/pdf",
   "pathParams": [
    "websiteId",
    "scheduleId"
@@ -4448,9 +4448,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdSearchKeywords",
+  "operationId": "getVelvetraceWebsitesWebsiteIdSearchKeywords",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/search-keywords",
+  "path": "/api/velvetrace/websites/{websiteId}/search-keywords",
   "pathParams": [
    "websiteId"
   ],
@@ -4460,9 +4460,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdEngagement",
+  "operationId": "getVelvetraceWebsitesWebsiteIdEngagement",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/engagement",
+  "path": "/api/velvetrace/websites/{websiteId}/engagement",
   "pathParams": [
    "websiteId"
   ],
@@ -4472,9 +4472,9 @@
   "hasBody": false
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdMonthlyCohorts",
+  "operationId": "getVelvetraceWebsitesWebsiteIdMonthlyCohorts",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/monthly-cohorts",
+  "path": "/api/velvetrace/websites/{websiteId}/monthly-cohorts",
   "pathParams": [
    "websiteId"
   ],
@@ -4494,9 +4494,9 @@
   "hasBody": true
  },
  {
-  "operationId": "getPulseWebsitesWebsiteIdStatusPage",
+  "operationId": "getVelvetraceWebsitesWebsiteIdStatusPage",
   "method": "get",
-  "path": "/api/pulse/websites/{websiteId}/status-page",
+  "path": "/api/velvetrace/websites/{websiteId}/status-page",
   "pathParams": [
    "websiteId"
   ],
@@ -4504,9 +4504,9 @@
   "hasBody": false
  },
  {
-  "operationId": "putPulseWebsitesWebsiteIdStatusPage",
+  "operationId": "putVelvetraceWebsitesWebsiteIdStatusPage",
   "method": "put",
-  "path": "/api/pulse/websites/{websiteId}/status-page",
+  "path": "/api/velvetrace/websites/{websiteId}/status-page",
   "pathParams": [
    "websiteId"
   ],

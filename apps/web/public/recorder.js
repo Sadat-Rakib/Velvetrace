@@ -33,9 +33,9 @@
       if (!rect.width || !rect.height) return;
       var kind = node.tagName.toLowerCase();
       var isField = kind === "input" || kind === "textarea" || kind === "select";
-      if (node.closest("[data-pulse-block]") !== null
+      if (node.closest("[data-velvetrace-block]") !== null
         || matchesAny(node, blockSelectors)) return;
-      var masked = isField || node.closest("[data-pulse-mask]") !== null
+      var masked = isField || node.closest("[data-velvetrace-mask]") !== null
         || matchesAny(node, maskSelectors);
       elements.push({
         kind: isField ? "input" : kind === "button" || kind === "a" ? "button"

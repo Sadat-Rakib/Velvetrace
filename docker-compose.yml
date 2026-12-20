@@ -2,29 +2,29 @@ services:
   db:
     image: postgres:16
     environment:
-      POSTGRES_DB: pulse
-      POSTGRES_USER: pulse
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pulse}
+      POSTGRES_DB: velvetrace
+      POSTGRES_USER: velvetrace
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-velvetrace}
     volumes:
-      - pulse-db:/var/lib/postgresql/data
+      - velvetrace-db:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U pulse -d pulse"]
+      test: ["CMD-SHELL", "pg_isready -U velvetrace -d velvetrace"]
       interval: 5s
       timeout: 3s
       retries: 12
 
   app:
     build: .
-    image: ghcr.io/sadat-rakib/pulse-analytics:latest
+    image: ghcr.io/sadat-rakib/velvetrace:latest
     depends_on:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://pulse:${POSTGRES_PASSWORD:-pulse}@db:5432/pulse
+      DATABASE_URL: postgresql://velvetrace:${POSTGRES_PASSWORD:-velvetrace}@db:5432/velvetrace
       APP_SECRET: ${APP_SECRET:?Set APP_SECRET to a long random value}
       PORT: 3000
     ports:
       - "${PORT:-3000}:3000"
 
 volumes:
-  pulse-db:
+  velvetrace-db:

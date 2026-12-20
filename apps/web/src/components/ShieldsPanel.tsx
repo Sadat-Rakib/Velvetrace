@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { Plus, Shield, Trash2 } from "lucide-react";
-import { Button, CustomSelect } from "@pulse/ui";
+import { Button, CustomSelect } from "@velvetrace/ui";
 import { api } from "@/lib/api";
 
 type ShieldRule = {
@@ -20,7 +20,7 @@ const KIND_OPTIONS = [
 ];
 
 const KIND_HELP: Record<ShieldRule["kind"], string> = {
-  ip: "One address, like 203.0.113.7, or a range in CIDR form, like 203.0.113.0/24. This only matches when Pulse sits behind a trusted proxy that passes the real visitor address.",
+  ip: "One address, like 203.0.113.7, or a range in CIDR form, like 203.0.113.0/24. This only matches when Velvetrace sits behind a trusted proxy that passes the real visitor address.",
   hostname: "A hostname like staging.example.com, or *.example.com to cover every subdomain.",
   country: "The two letter country code, like IN or DE. Country comes from your proxy headers, so it needs a trusted proxy too.",
   page: "A path like /admin. That page and everything under it stops counting.",

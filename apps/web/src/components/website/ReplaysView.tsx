@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Bookmark, ChevronLeft, ChevronRight, Copy, Pause, Play, RotateCcw, RotateCw, Search, Trash2,
 } from "lucide-react";
-import { Button, CustomSelect, Dialog } from "@pulse/ui";
+import { Button, CustomSelect, Dialog } from "@velvetrace/ui";
 import { api, formatDuration, formatNumber } from "@/lib/api";
 import { Pagination, StatCells } from "@/components/AnalyticsControls";
 import { LoadError, ReportHeader, useReportQuery } from "@/components/Reports";
@@ -123,7 +123,7 @@ export function ReplaysView({ websiteId }: { websiteId: string }) {
           </div>
           <p className="muted small" style={{ marginBottom: 6 }}>
             Add this after the tracker script on pages you want recorded. Inputs marked
-            with data-pulse-mask, and every field value, stay out of the recording.
+            with data-velvetrace-mask, and every field value, stay out of the recording.
           </p>
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
             <code className="small" style={{

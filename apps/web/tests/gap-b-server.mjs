@@ -1,14 +1,14 @@
-// Gap stream B API checks against a running Pulse with seeded demo data:
+// Gap stream B API checks against a running Velvetrace with seeded demo data:
 // feature flags and rollout, groups and counters, importers, event and
 // funnel notification rules, AI generations, proof-of-work CAPTCHA,
 // organisation keys, usage projection, team segments and preferences.
 // Usage: node tests/gap-b-server.mjs
-// Server needs PULSE_ALLOW_LOCAL_SINKS=true so the webhook rule can
+// Server needs VELVETRACE_ALLOW_LOCAL_SINKS=true so the webhook rule can
 // deliver to the local sink below.
 import { createHash } from "crypto";
 import { createServer } from "http";
 
-const base = process.env.PULSE_BASE || "http://127.0.0.1:3000";
+const base = process.env.VELVETRACE_BASE || "http://127.0.0.1:3000";
 let passed = 0;
 const failures = [];
 const stamp = Date.now().toString(36);
@@ -75,7 +75,7 @@ try {
   const store = sites.find((site) => site.name === "Northwind Store");
   check("seeded store present", Boolean(store));
   const id = store.id;
-  const gaps = `/api/pulse/websites/${id}/gaps`;
+  const gaps = `/api/velvetrace/websites/${id}/gaps`;
 
   const overview = await call(gaps, { token: demo });
   check("overview answers", overview.status === 200 && "flags" in overview.data,
@@ -288,7 +288,7 @@ try {
   check("webhook transform and custom header applied",
     deliveredBody.text === `signup-${stamp} happened` && deliveredBody.who === `member-${stamp}`
       && deliveredBody.fixed === "pulse" && delivery.headers["x-team"] === "growth"
-      && String(delivery.headers["x-pulse-signature"] || "").startsWith("sha256="),
+      && String(delivery.headers["x-velvetrace-signature"] || "").startsWith("sha256="),
     delivery.body);
 
   const badHeader = await call(`${gaps}/notifications`, {

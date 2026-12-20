@@ -40,7 +40,7 @@ const SITES = [
     events: ["newsletter-signup", "share-click"],
   },
   {
-    key: "docs", name: "Pulse Docs", domain: "docs.example.com", scale: 0.35,
+    key: "docs", name: "Velvetrace Docs", domain: "docs.example.com", scale: 0.35,
     paths: ["/", "/getting-started", "/install", "/tracker", "/api", "/faq"],
     events: ["copy-snippet", "search"],
   },
@@ -622,7 +622,7 @@ async function main() {
       parameters: { rows: [
         { id: "r1", columns: [
           widget("c1", "website-metrics", "Field Notes", "website", blogId),
-          widget("c2", "website-metrics", "Pulse Docs", "website", docsId),
+          widget("c2", "website-metrics", "Velvetrace Docs", "website", docsId),
         ] },
         { id: "r2", columns: [widget("c3", "traffic-chart", "Field Notes traffic", "website", blogId)] },
       ] },
@@ -895,7 +895,7 @@ async function main() {
   console.log("Replays, heatmaps, errors, export, import and privacy data seeded.");
 
 
-  // Pulse extras: alerts, digests, experiments, uptime, badge, webhooks,
+  // Velvetrace extras: alerts, digests, experiments, uptime, badge, webhooks,
   // custom dashboards, scheduler and mail settings. Delivery targets point
   // at a local sink so the demo never sends anything to a real service.
   const sinkUrl = "http://127.0.0.1:4010/hook";
@@ -1194,7 +1194,7 @@ async function main() {
         layout: { columns: 3, widgets: [
           { id: "w1", type: "visitors", websiteId: storeId, title: "Northwind Store" },
           { id: "w2", type: "visitors", websiteId: blogId, title: "Field Notes" },
-          { id: "w3", type: "visitors", websiteId: docsId, title: "Pulse Docs" },
+          { id: "w3", type: "visitors", websiteId: docsId, title: "Velvetrace Docs" },
           { id: "w4", type: "top-referrers", websiteId: blogId, title: "Blog referrers" },
           { id: "w5", type: "top-countries", websiteId: storeId, title: "Store countries" },
           { id: "w6", type: "bounce", websiteId: storeId, title: "Store bounce rate" },
@@ -1210,7 +1210,7 @@ async function main() {
   });
   await prisma.pulseSettings.upsert({
     where: { id: 1 },
-    create: { id: 1, smtpHost: "127.0.0.1", smtpPort: 4025, smtpSecure: false, fromName: "Pulse", fromEmail: "pulse@example.com" },
+    create: { id: 1, smtpHost: "127.0.0.1", smtpPort: 4025, smtpSecure: false, fromName: "Velvetrace", fromEmail: "velvetrace@example.com" },
     update: {},
   });
   await prisma.pulseSchedulerConfig.upsert({
@@ -1231,7 +1231,7 @@ async function main() {
       { id: uuidFrom("scheduler-log:reports"), job: "reports", ok: true, items: 0, detail: "0 digests due, 0 delivered", createdAt: new Date(now - 40 * 60000) },
     ],
   });
-  console.log("Pulse extras seeded: alerts, digests, experiments, uptime, badge, webhooks and dashboards.");
+  console.log("Velvetrace extras seeded: alerts, digests, experiments, uptime, badge, webhooks and dashboards.");
 
 
   // Batch three demo data: search referrers with and without keywords,
@@ -1428,7 +1428,7 @@ async function main() {
   });
   await prisma.twoFactorOtpUsed.deleteMany({ where: { userId: extraUsers.maya.id } });
   await prisma.twoFactorRateLimit.deleteMany({ where: { userId: extraUsers.maya.id } });
-  const demoKeyPlain = `pulse_${createHash("sha256")
+  const demoKeyPlain = `velvetrace_${createHash("sha256")
     .update(`demo-api-key:${process.env.APP_SECRET || "pulse-development-secret"}`)
     .digest("hex").slice(0, 48)}`;
   await prisma.apiKey.upsert({

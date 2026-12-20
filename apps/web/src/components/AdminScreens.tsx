@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Plus, ShieldCheck, Trash2 } from "lucide-react";
-import { Button, CustomSelect, Dialog } from "@pulse/ui";
+import { Button, CustomSelect, Dialog } from "@velvetrace/ui";
 import { api } from "@/lib/api";
 import { PageHead, Notice, fmtDate } from "./pulse-shared";
 import { LoadError } from "./Reports";
@@ -149,7 +149,7 @@ export function AdminUsersView() {
       )}
       {deleting && (
         <Dialog title="Delete this user?"
-          description={`${deleting.username} will no longer be able to sign in. Their API keys and two-factor setup are removed. Websites they own stay in Pulse for an admin to transfer.`}
+          description={`${deleting.username} will no longer be able to sign in. Their API keys and two-factor setup are removed. Websites they own stay in Velvetrace for an admin to transfer.`}
           onClose={() => setDeleting(null)}>
           <div style={{ display: "flex", gap: 8 }}>
             <Button variant="danger" onClick={async () => {
@@ -489,7 +489,7 @@ export function AdminWebsitesView() {
       </section>
       {deleting && (
         <Dialog title="Delete this website?"
-          description={`${deleting.name} will be removed from Pulse for everyone. This cannot be undone from the app.`}
+          description={`${deleting.name} will be removed from Velvetrace for everyone. This cannot be undone from the app.`}
           onClose={() => setDeleting(null)}>
           <div style={{ display: "flex", gap: 8 }}>
             <Button variant="danger" onClick={async () => {
@@ -604,7 +604,7 @@ export function AdminTeamsView() {
       )}
       {deleting && (
         <Dialog title="Delete this team?"
-          description={`${deleting.name} and its memberships will be removed. Team websites stay in Pulse for an admin to transfer.`}
+          description={`${deleting.name} and its memberships will be removed. Team websites stay in Velvetrace for an admin to transfer.`}
           onClose={() => setDeleting(null)}>
           <div style={{ display: "flex", gap: 8 }}>
             <Button variant="danger" onClick={async () => {

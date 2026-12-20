@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Copy, ExternalLink, LayoutGrid, List, Pencil, Plus, Search, Trash2 } from "lucide-react";
-import { Button, CustomSelect, DateRangePicker, Dialog, MetricList, presetRange } from "@pulse/ui";
+import { Button, CustomSelect, DateRangePicker, Dialog, MetricList, presetRange } from "@velvetrace/ui";
 import { api, formatNumber, Team, TrackedLink, TrackedPixel, shareBasePath } from "@/lib/api";
 import { rangeQuery } from "@/lib/filters";
 import TrafficChart, { SeriesPoint, Sparkline } from "@/components/TrafficChart";
@@ -319,7 +319,7 @@ export function TrackedDetail({ kind, id, shareToken, entity }: {
     Object.fromEntries(PANELS.map((p) => [p.title, p.tabs[0].type])),
   );
   const [error, setError] = useState("");
-  const headers = shareToken ? { "x-pulse-share-token": shareToken } : undefined;
+  const headers = shareToken ? { "x-velvetrace-share-token": shareToken } : undefined;
 
   const load = useCallback(async () => {
     try {

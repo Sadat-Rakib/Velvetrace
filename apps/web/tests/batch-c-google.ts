@@ -128,7 +128,7 @@ async function main() {
   check("ga4 report rows parsed, bad dates dropped",
     rows.length === 2 && rows[0].pageviews === 120 && rows[0].sessions === 90);
 
-  // Mapping into Pulse sessions and events.
+  // Mapping into Velvetrace sessions and events.
   const mapped = mapGa4RowsToImport({
     websiteId: "11111111-1111-4111-a111-111111111111",
     propertyId: "123456", hostname: "example.com", rows,

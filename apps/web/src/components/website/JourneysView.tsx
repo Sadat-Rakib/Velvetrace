@@ -1,7 +1,7 @@
 "use client";
 import { use, useCallback, useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { CustomSelect } from "@pulse/ui";
+import { CustomSelect } from "@velvetrace/ui";
 import { api, formatNumber } from "@/lib/api";
 import { LoadError, ReportHeader, useReportQuery } from "@/components/Reports";
 

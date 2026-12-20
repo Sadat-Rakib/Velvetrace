@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
-import { Button, CustomSelect, Dialog } from "@pulse/ui";
+import { Button, CustomSelect, Dialog } from "@velvetrace/ui";
 import { api } from "@/lib/api";
 import {
   FIELD_OPTIONS, fieldLabel, FieldFilter, OPERATOR_OPTIONS, operatorLabel,

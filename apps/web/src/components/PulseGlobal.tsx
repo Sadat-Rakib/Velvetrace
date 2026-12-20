@@ -4,7 +4,7 @@ import Link from "next/link";
 import {
   CheckCircle2, Circle, LayoutGrid, Pencil, Plus, RefreshCw, Send, Trash2,
 } from "lucide-react";
-import { Button, CustomSelect, Dialog, MetricList } from "@pulse/ui";
+import { Button, CustomSelect, Dialog, MetricList } from "@velvetrace/ui";
 import { api, formatNumber, Website } from "@/lib/api";
 import { BarSeries, StatCells } from "@/components/AnalyticsControls";
 import { formatMoney, LoadError } from "@/components/Reports";
@@ -33,7 +33,7 @@ export function RollupView() {
   const [error, setError] = useState("");
   const load = useCallback(async () => {
     try {
-      setData(await api(`/api/pulse/rollup?days=${days}`));
+      setData(await api(`/api/velvetrace/rollup?days=${days}`));
       setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load the roll-up");
@@ -192,7 +192,7 @@ export function CustomDashboardsView() {
     if (!dashboardId) { setWidgets([]); return; }
     try {
       const data = await api<{ widgets: WidgetData[] }>(
-        `/api/pulse/dashboards/${dashboardId}/data?days=30`);
+        `/api/velvetrace/dashboards/${dashboardId}/data?days=30`);
       setWidgets(data.widgets);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load widget data");
@@ -202,7 +202,7 @@ export function CustomDashboardsView() {
   const load = useCallback(async (keepId?: string) => {
     try {
       const [rows, sites] = await Promise.all([
-        api<CustomDashboard[]>("/api/pulse/dashboards"),
+        api<CustomDashboard[]>("/api/velvetrace/dashboards"),
         api<Website[]>("/api/websites"),
       ]);
       setDashboards(rows);
@@ -220,7 +220,7 @@ export function CustomDashboardsView() {
 
   const create = async () => {
     try {
-      const row = await api<CustomDashboard>("/api/pulse/dashboards", {
+      const row = await api<CustomDashboard>("/api/velvetrace/dashboards", {
         method: "POST",
         body: JSON.stringify({ name: newName, layout: { columns: 2, widgets: [] } }),
       });
@@ -235,7 +235,7 @@ export function CustomDashboardsView() {
   const saveLayout = async (layout: CustomDashboard["layout"], message: string) => {
     if (!selected) return;
     try {
-      await api(`/api/pulse/dashboards/${selected.id}`, {
+      await api(`/api/velvetrace/dashboards/${selected.id}`, {
         method: "PUT", body: JSON.stringify({ layout }),
       });
       setNotice(message);
@@ -264,7 +264,7 @@ export function CustomDashboardsView() {
   const remove = async () => {
     if (!confirmDelete) return;
     try {
-      await api(`/api/pulse/dashboards/${confirmDelete.id}`, { method: "DELETE" });
+      await api(`/api/velvetrace/dashboards/${confirmDelete.id}`, { method: "DELETE" });
       setNotice(`${confirmDelete.name} deleted.`);
       setConfirmDelete(null);
       load();
@@ -421,7 +421,7 @@ export function CustomDashboardsView() {
             <Button variant="outline" onClick={() => setRenaming(false)}>Cancel</Button>
             <Button variant="primary" disabled={!renameValue.trim()} onClick={async () => {
               try {
-                await api(`/api/pulse/dashboards/${selected.id}`, {
+                await api(`/api/velvetrace/dashboards/${selected.id}`, {
                   method: "PUT", body: JSON.stringify({ name: renameValue }),
                 });
                 setRenaming(false);
@@ -459,7 +459,7 @@ export function GettingStartedView() {
   const [notice, setNotice] = useState("");
   const load = useCallback(async () => {
     try {
-      setData(await api("/api/pulse/onboarding"));
+      setData(await api("/api/velvetrace/onboarding"));
       setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load the checklist");
@@ -468,7 +468,7 @@ export function GettingStartedView() {
   useEffect(() => { load(); }, [load]);
   const update = async (payload: Record<string, boolean>, message: string) => {
     try {
-      setData(await api("/api/pulse/onboarding", {
+      setData(await api("/api/velvetrace/onboarding", {
         method: "PUT", body: JSON.stringify(payload),
       }));
       setNotice(message);
@@ -479,7 +479,7 @@ export function GettingStartedView() {
   return (
     <>
       <PageHead title="Getting started"
-        description="The short path from a fresh install to real numbers. Steps tick themselves off as Pulse detects them." />
+        description="The short path from a fresh install to real numbers. Steps tick themselves off as Velvetrace detects them." />
       <LoadError error={error} onRetry={load} />
       <Notice text={notice} />
       {!data && !error && <div className="card empty">Checking your setup</div>}
@@ -578,9 +578,9 @@ export function OperationsView({ section = "all" }: { section?: "all" | "schedul
   const load = useCallback(async () => {
     try {
       const [schedulerData, mailData, rows] = await Promise.all([
-        api<SchedulerData>("/api/pulse/scheduler"),
-        api<MailData>("/api/pulse/settings"),
-        api<AuditRow[]>("/api/pulse/audit?limit=60"),
+        api<SchedulerData>("/api/velvetrace/scheduler"),
+        api<MailData>("/api/velvetrace/settings"),
+        api<AuditRow[]>("/api/velvetrace/audit?limit=60"),
       ]);
       setScheduler(schedulerData);
       setMail(mailData);
@@ -600,7 +600,7 @@ export function OperationsView({ section = "all" }: { section?: "all" | "schedul
 
   const saveScheduler = async (payload: Record<string, unknown>, message: string) => {
     try {
-      setScheduler(await api("/api/pulse/scheduler", {
+      setScheduler(await api("/api/velvetrace/scheduler", {
         method: "PUT", body: JSON.stringify(payload),
       }));
       setNotice(message);
@@ -613,7 +613,7 @@ export function OperationsView({ section = "all" }: { section?: "all" | "schedul
     setBusy(job);
     try {
       const result = await api<{ result: { detail: string }; state: SchedulerData }>(
-        "/api/pulse/scheduler", { method: "POST", body: JSON.stringify({ job }) });
+        "/api/velvetrace/scheduler", { method: "POST", body: JSON.stringify({ job }) });
       setScheduler(result.state);
       setNotice(`${JOB_LABELS[job] || job}: ${result.result.detail}.`);
       load();
@@ -625,7 +625,7 @@ export function OperationsView({ section = "all" }: { section?: "all" | "schedul
   const saveMail = async () => {
     setBusy("mail");
     try {
-      const result = await api<MailData>("/api/pulse/settings", {
+      const result = await api<MailData>("/api/velvetrace/settings", {
         method: "PUT",
         body: JSON.stringify({
           smtpHost: mailForm.smtpHost || null,
@@ -648,7 +648,7 @@ export function OperationsView({ section = "all" }: { section?: "all" | "schedul
   const sendTest = async () => {
     setBusy("test");
     try {
-      await api("/api/pulse/settings/test-email", {
+      await api("/api/velvetrace/settings/test-email", {
         method: "POST", body: JSON.stringify({ to: testTo }),
       });
       setNotice(`Test email sent to ${testTo}.`);
@@ -661,7 +661,7 @@ export function OperationsView({ section = "all" }: { section?: "all" | "schedul
   const filterAudit = async (value: string) => {
     setAuditFilter(value);
     try {
-      setAuditRows(await api(`/api/pulse/audit?limit=60${value ? `&action=${encodeURIComponent(value)}` : ""}`));
+      setAuditRows(await api(`/api/velvetrace/audit?limit=60${value ? `&action=${encodeURIComponent(value)}` : ""}`));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not filter the audit log");
     }
@@ -807,13 +807,13 @@ export function OperationsView({ section = "all" }: { section?: "all" | "schedul
             <div className="field">
               <label htmlFor="from-name">From name</label>
               <input id="from-name" className="input" value={mailForm.fromName}
-                placeholder="Pulse"
+                placeholder="Velvetrace"
                 onChange={(e) => setMailForm({ ...mailForm, fromName: e.target.value })} />
             </div>
             <div className="field">
               <label htmlFor="from-email">From address</label>
               <input id="from-email" className="input" value={mailForm.fromEmail}
-                placeholder="pulse@example.com"
+                placeholder="velvetrace@example.com"
                 onChange={(e) => setMailForm({ ...mailForm, fromEmail: e.target.value })} />
             </div>
           </div>

@@ -6,7 +6,7 @@ import {
   type McpRequestContext,
 } from "@modelcontextprotocol/server";
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
-import { PulseClient } from "@pulse/api-client";
+import { VelvetraceClient } from "@velvetrace/api-client";
 import { resolveClientOptions, type StdioEnvironment } from "./env.js";
 import { describeError } from "./errors.js";
 import {
@@ -18,10 +18,10 @@ import type { AnyToolDefinition, ToolContext } from "./shared.js";
 import { coreTools } from "./tools-core.js";
 import { reportTools } from "./tools-report.js";
 
-export const SERVER_NAME = "pulse";
+export const SERVER_NAME = "velvetrace";
 export const SERVER_VERSION = "0.1.0";
 export const SERVER_INSTRUCTIONS = [
-  "Pulse answers questions about website analytics through read-only tools.",
+  "Velvetrace answers questions about website analytics through read-only tools.",
   "Start with list_websites to find the website ID, unless the user already gave one.",
   "If a range returns nothing and you are unsure the site has data then, check get_website_daterange.",
   "Then pick the tool that fits the question: get_website_stats for totals, get_website_traffic for trends, get_website_metrics for ranked breakdowns, get_realtime for visitors right now, get_events, get_event_stats, get_event_series and get_event_properties for custom events, get_sessions, get_session_stats and get_session for visitors, get_annotations for dated notes, list_segments for saved segments and cohorts, and the report tools for funnels, goals, journeys, retention, attribution, revenue and performance.",
@@ -32,8 +32,8 @@ export const SERVER_INSTRUCTIONS = [
 
 export const allTools: AnyToolDefinition[] = [...coreTools, ...reportTools];
 
-export interface CreatePulseMcpServerOptions {
-  client: PulseClient;
+export interface CreateVelvetraceMcpServerOptions {
+  client: VelvetraceClient;
   logger?: McpLogger;
   identity?: { userId?: string; clientId?: string; requestId?: string };
   tools?: AnyToolDefinition[];
@@ -46,8 +46,8 @@ const DEFAULT_ANNOTATIONS = {
   openWorldHint: false,
 };
 
-export function createPulseMcpServer(
-  options: CreatePulseMcpServerOptions,
+export function createVelvetraceMcpServer(
+  options: CreateVelvetraceMcpServerOptions,
 ): McpServer {
   const logger = options.logger ?? silentLogger;
   const server = new McpServer(
@@ -119,29 +119,29 @@ export function createPulseMcpServer(
   return server;
 }
 
-export interface CreatePulseMcpHttpHandlerOptions {
+export interface CreateVelvetraceMcpHttpHandlerOptions {
   createClient: (
     authInfo: AuthInfo,
     ctx: McpRequestContext,
-  ) => PulseClient | Promise<PulseClient>;
+  ) => VelvetraceClient | Promise<VelvetraceClient>;
   logger?: McpLogger;
   tools?: AnyToolDefinition[];
   onerror?: (error: Error) => void;
 }
 
-export function createPulseMcpHttpHandler(
-  options: CreatePulseMcpHttpHandlerOptions,
+export function createVelvetraceMcpHttpHandler(
+  options: CreateVelvetraceMcpHttpHandlerOptions,
 ): McpHttpHandler {
   const handler = createMcpHandler(
     async (ctx) => {
       if (!ctx.authInfo) {
         throw new Error(
-          "No verified credential reached the Pulse MCP handler. The host must verify the bearer credential and pass authInfo in before calling fetch.",
+          "No verified credential reached the Velvetrace MCP handler. The host must verify the bearer credential and pass authInfo in before calling fetch.",
         );
       }
       const client = await options.createClient(ctx.authInfo, ctx);
       const extra = (ctx.authInfo.extra ?? {}) as Record<string, unknown>;
-      return createPulseMcpServer({
+      return createVelvetraceMcpServer({
         client,
         logger: options.logger,
         tools: options.tools,
@@ -162,7 +162,7 @@ export function createPulseMcpHttpHandler(
     fetch: async (request, requestOptions) => {
       if (!requestOptions?.authInfo) {
         throw new Error(
-          "No verified credential reached the Pulse MCP handler. The host must verify the bearer credential and pass authInfo in before calling fetch.",
+          "No verified credential reached the Velvetrace MCP handler. The host must verify the bearer credential and pass authInfo in before calling fetch.",
         );
       }
       return handler.fetch(request, requestOptions);
@@ -170,13 +170,13 @@ export function createPulseMcpHttpHandler(
   };
 }
 
-export interface ServePulseStdioOptions {
+export interface ServeVelvetraceStdioOptions {
   env?: StdioEnvironment;
   logger?: McpLogger;
 }
 
-export async function servePulseStdio(options: ServePulseStdioOptions = {}) {
-  const client = new PulseClient(resolveClientOptions(options.env));
+export async function serveVelvetraceStdio(options: ServeVelvetraceStdioOptions = {}) {
+  const client = new VelvetraceClient(resolveClientOptions(options.env));
   const logger = options.logger ?? stderrLogger;
-  return serveStdio(() => createPulseMcpServer({ client, logger }));
+  return serveStdio(() => createVelvetraceMcpServer({ client, logger }));
 }

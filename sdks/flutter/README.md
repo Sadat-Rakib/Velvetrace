@@ -1,35 +1,35 @@
-# Pulse Flutter SDK
+# Velvetrace Flutter SDK
 
 The package lives in this repo under `sdks/flutter` and is not
 published to pub.dev yet, so depend on it by path:
 
 ```yaml
 dependencies:
-  pulse_analytics:
+  velvetrace:
     path: sdks/flutter
 ```
 
 ## Usage
 
 ```dart
-import 'package:pulse_analytics/pulse_analytics.dart';
+import 'package:velvetrace/velvetrace.dart';
 
-final pulse = Pulse(const PulseConfig(
+final velvetrace = Velvetrace(const VelvetraceConfig(
   websiteId: 'your-website-id',
-  baseUrl: 'https://pulse.example.com',
+  baseUrl: 'https://velvetrace.example.com',
   // apiKey: '...', // optional
 ));
 
-pulse.screen('Pricing');
-pulse.track('signup', {'plan': 'pro'});
-pulse.identify('user-123', {'plan': 'pro'});
-pulse.group('company', 'acme', {'seats': 12});
-pulse.revenue(49, currency: 'USD');
-pulse.aiGeneration(model: 'model-name', promptTokens: 120, completionTokens: 40);
+velvetrace.screen('Pricing');
+velvetrace.track('signup', {'plan': 'pro'});
+velvetrace.identify('user-123', {'plan': 'pro'});
+velvetrace.group('company', 'acme', {'seats': 12});
+velvetrace.revenue(49, currency: 'USD');
+velvetrace.aiGeneration(model: 'model-name', promptTokens: 120, completionTokens: 40);
 
-final variant = await pulse.evaluateFlag('checkout', distinctId: 'user-123');
+final variant = await velvetrace.evaluateFlag('checkout', distinctId: 'user-123');
 
-await pulse.shutdown(); // flushes the queue
+await velvetrace.shutdown(); // flushes the queue
 ```
 
 `screen` records a pageview with a screen path and skips repeats of the
@@ -40,9 +40,9 @@ the app is paused.
 
 | Option | Default | Notes |
 | --- | --- | --- |
-| `websiteId` | required | The website id from your Pulse dashboard. |
-| `baseUrl` | `http://localhost:3000` | Your Pulse instance. Set this to its public address in production. |
-| `apiKey` | none | Optional. Sent as `x-pulse-api-key` and a bearer token when set. Ingestion does not require it; set it only if your instance expects one. |
+| `websiteId` | required | The website id from your Velvetrace dashboard. |
+| `baseUrl` | `http://localhost:3000` | Your Velvetrace instance. Set this to its public address in production. |
+| `apiKey` | none | Optional. Sent as `x-velvetrace-api-key` and a bearer token when set. Ingestion does not require it; set it only if your instance expects one. |
 | `optOut` | `false` | Start opted out. `optOut()` and `optIn()` switch at runtime and drop anything queued. |
 | `flushAt` | `20` | Queue size that triggers a send. |
 | `flushInterval` | 5 seconds | Timer send. Set to zero to send only on `flush()`. |
@@ -68,7 +68,7 @@ Python and Ruby, `websiteId` elsewhere.
   counts, latency and cost. Prompt and response text are not sent unless
   you put them in the data yourself.
 - Flag evaluation: reads the running experiments for the website from
-  `GET /api/pulse/experiments/config`, assigns a variant by a
+  `GET /api/velvetrace/experiments/config`, assigns a variant by a
   deterministic weighted hash of website, key and visitor, and records
   one exposure event. The same visitor keeps the same variant.
 

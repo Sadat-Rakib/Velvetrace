@@ -224,7 +224,7 @@ check("network fields from headers with env override", () => {
     "x-connection-type": "broadband",
   };
   const network = networkFromHeaders(
-    (name) => headers[name] || null, { PULSE_ASN_HEADER: "x-my-asn" });
+    (name) => headers[name] || null, { VELVETRACE_ASN_HEADER: "x-my-asn" });
   assert.equal(network.asn, 64500);
   assert.equal(network.isp, "Example ISP");
   assert.equal(network.organization, "Example Org");
@@ -471,9 +471,9 @@ await checkAsync("namespace instances stay apart and opt out alone", async () =>
     "data-namespace": "shopPulse",
   });
   assert.ok(window.shopPulse);
-  assert.equal(window.pulse, undefined);
+  assert.equal(window.velvetrace, undefined);
   window.shopPulse.optOut();
-  assert.equal(storage.get("pulse-opt-out:shopPulse"), "1");
+  assert.equal(storage.get("velvetrace-opt-out:shopPulse"), "1");
   const before = sends.length;
   window.shopPulse.track("after-opt-out");
   assert.equal(sends.length, before);
@@ -518,14 +518,14 @@ await checkAsync("autocapture buttons scrub labels, honour mask and block", asyn
   assert.equal(clicks.length, 1);
   assert.ok(!JSON.stringify(clicks).includes("a@b.example.com"));
 
-  const maskedParent = new FakeElement("div", { "data-pulse-mask": "" });
+  const maskedParent = new FakeElement("div", { "data-velvetrace-mask": "" });
   const masked = new FakeElement("button", {}, "Secret label", maskedParent);
   fire("document", "click", { target: masked, pageX: 10, pageY: 10 });
   const second = named(sends, "button-click")[1];
   assert.equal(second.body.payload.data.label, undefined);
   assert.equal(second.body.payload.data.masked, true);
 
-  const blockedParent = new FakeElement("div", { "data-pulse-block": "" });
+  const blockedParent = new FakeElement("div", { "data-velvetrace-block": "" });
   const blocked = new FakeElement("button", {}, "Nope", blockedParent);
   fire("document", "click", { target: blocked, pageX: 10, pageY: 10 });
   assert.equal(named(sends, "button-click").length, 2);
@@ -570,7 +570,7 @@ await checkAsync("form interaction and input change send no values", async () =>
 await checkAsync("declarative events and rage clicks", async () => {
   const { sends, fire } = loadTracker({ "data-autocapture": "rage" });
   const cta = new FakeElement("div", {
-    "data-pulse-event": "signup", "data-pulse-event-plan": "pro",
+    "data-velvetrace-event": "signup", "data-velvetrace-event-plan": "pro",
   }, "Start");
   for (let i = 0; i < 3; i++) {
     fire("document", "click", { target: cta, pageX: 123, pageY: 456 });

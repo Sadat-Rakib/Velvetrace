@@ -1,6 +1,6 @@
-//! Pulse Rust SDK. Original implementation against the Pulse ingestion
+//! Velvetrace Rust SDK. Original implementation against the Velvetrace ingestion
 //! API: POST /api/send, POST /api/batch, and
-//! GET /api/pulse/experiments/config for flag and experiment variants.
+//! GET /api/velvetrace/experiments/config for flag and experiment variants.
 //! No cookies are read, set, or sent; the session cache token returned
 //! by the server is kept in memory only.
 
@@ -74,7 +74,7 @@ struct State {
 }
 
 #[derive(Clone)]
-pub struct Pulse {
+pub struct Velvetrace {
     config: Config,
     state: Arc<Mutex<State>>,
     opted_out: Arc<AtomicBool>,
@@ -105,10 +105,10 @@ fn clean(mut map: Map<String, Value>) -> Map<String, Value> {
     map
 }
 
-impl Pulse {
+impl Velvetrace {
     pub fn new(config: Config) -> Self {
-        assert!(!config.website_id.is_empty(), "Pulse: website_id is required");
-        let pulse = Pulse {
+        assert!(!config.website_id.is_empty(), "Velvetrace: website_id is required");
+        let velvetrace = Velvetrace {
             opted_out: Arc::new(AtomicBool::new(config.opt_out)),
             closed: Arc::new(AtomicBool::new(false)),
             state: Arc::new(Mutex::new(State {
@@ -122,8 +122,8 @@ impl Pulse {
             })),
             config,
         };
-        if !pulse.config.flush_interval.is_zero() {
-            let background = pulse.clone();
+        if !velvetrace.config.flush_interval.is_zero() {
+            let background = velvetrace.clone();
             std::thread::spawn(move || loop {
                 std::thread::sleep(background.config.flush_interval);
                 if background.closed.load(Ordering::SeqCst) {
@@ -132,7 +132,7 @@ impl Pulse {
                 background.flush();
             });
         }
-        pulse
+        velvetrace
     }
 
     pub fn set_opt_out(&self, value: bool) -> bool {
@@ -233,7 +233,7 @@ impl Pulse {
     }
 
     pub fn track(&self, name: &str, data: Option<Value>) -> bool {
-        assert!(!name.is_empty(), "Pulse: track(name, data) needs a name");
+        assert!(!name.is_empty(), "Velvetrace: track(name, data) needs a name");
         let mut payload = Map::new();
         payload.insert("name".into(), json!(name));
         payload.insert("data".into(), self.with_group(data));
@@ -242,7 +242,7 @@ impl Pulse {
     }
 
     pub fn identify(&self, distinct_id: &str, properties: Option<Value>) -> bool {
-        assert!(!distinct_id.is_empty(), "Pulse: identify(id) needs an id");
+        assert!(!distinct_id.is_empty(), "Velvetrace: identify(id) needs an id");
         self.state.lock().unwrap().distinct_id = Some(distinct_id.to_string());
         let mut payload = Map::new();
         payload.insert("id".into(), json!(distinct_id));
@@ -255,7 +255,7 @@ impl Pulse {
     pub fn group(&self, group_type: &str, group_id: &str, properties: Option<Value>) -> bool {
         assert!(
             !group_type.is_empty() && !group_id.is_empty(),
-            "Pulse: group(type, id) needs both values"
+            "Velvetrace: group(type, id) needs both values"
         );
         let mut group = Map::new();
         group.insert("groupType".into(), json!(group_type));
@@ -265,7 +265,7 @@ impl Pulse {
     }
 
     pub fn revenue(&self, amount: f64, currency: &str, name: Option<&str>) -> bool {
-        assert!(amount.is_finite(), "Pulse: revenue(amount) needs a finite number");
+        assert!(amount.is_finite(), "Velvetrace: revenue(amount) needs a finite number");
         self.track(
             name.unwrap_or("revenue"),
             Some(json!({ "revenue": amount, "currency": currency })),
@@ -313,7 +313,7 @@ impl Pulse {
             }
         }
         let url = format!(
-            "{}/api/pulse/experiments/config?websiteId={}",
+            "{}/api/velvetrace/experiments/config?websiteId={}",
             self.base_url(),
             url_encode(&self.config.website_id)
         );
@@ -387,7 +387,7 @@ impl Pulse {
 
     fn request(&self, method: &str, url: &str, payload: Option<&Value>) -> Result<(u16, String), String> {
         let agent = ureq::AgentBuilder::new().timeout(self.config.timeout).build();
-        let mut last_error = String::from("Pulse: request failed");
+        let mut last_error = String::from("Velvetrace: request failed");
         for attempt in 0..=self.config.max_retries {
             if attempt > 0 {
                 std::thread::sleep(self.config.retry_base * 2u32.pow(attempt - 1));
@@ -403,11 +403,11 @@ impl Pulse {
                     self.config
                         .user_agent
                         .as_deref()
-                        .unwrap_or(concat!("pulse-rust-sdk/", env!("CARGO_PKG_VERSION"))),
+                        .unwrap_or(concat!("velvetrace-rust-sdk/", env!("CARGO_PKG_VERSION"))),
                 );
             if let Some(api_key) = &self.config.api_key {
                 request = request
-                    .set("x-pulse-api-key", api_key)
+                    .set("x-velvetrace-api-key", api_key)
                     .set("authorization", &format!("Bearer {}", api_key));
             }
             let result = match payload {
@@ -422,11 +422,11 @@ impl Pulse {
                 }
                 Err(ureq::Error::Status(status, response)) => {
                     if status == 429 || status >= 500 {
-                        last_error = format!("Pulse: request failed with {}", status);
+                        last_error = format!("Velvetrace: request failed with {}", status);
                         continue;
                     }
                     let _ = response.into_string();
-                    return Err(format!("Pulse: request failed with {}", status));
+                    return Err(format!("Velvetrace: request failed with {}", status));
                 }
                 Err(error) => {
                     last_error = error.to_string();
@@ -529,10 +529,10 @@ mod tests {
     fn opt_out_queues_nothing() {
         let mut config = Config::new("site-1");
         config.flush_interval = Duration::ZERO;
-        let pulse = Pulse::new(config);
-        pulse.opt_out();
-        assert!(!pulse.track("signup", None));
-        assert_eq!(pulse.flush(), (0, 0));
-        assert_eq!(pulse.evaluate_flag("checkout", None), None);
+        let velvetrace = Velvetrace::new(config);
+        velvetrace.opt_out();
+        assert!(!velvetrace.track("signup", None));
+        assert_eq!(velvetrace.flush(), (0, 0));
+        assert_eq!(velvetrace.evaluate_flag("checkout", None), None);
     }
 }

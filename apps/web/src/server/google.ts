@@ -17,10 +17,10 @@ import { uuidFromString } from "./wave5";
 //                          Register the exact value in Google Cloud Console.
 //   APP_URL                Optional public origin used when a request origin
 //                          cannot be trusted (behind a proxy, for example).
-//   APP_SECRET             Existing Pulse secret. OAuth tokens are encrypted
+//   APP_SECRET             Existing Velvetrace secret. OAuth tokens are encrypted
 //                          at rest with a key derived from it, the same
 //                          pattern two-factor secrets already use.
-//   PULSE_GOOGLE_SIGNIN    Set to "true" to offer Google sign-in on the
+//   VELVETRACE_GOOGLE_SIGNIN    Set to "true" to offer Google sign-in on the
 //                          login screen. Off unless set.
 //   GOOGLE_SIGNIN_ALLOWED_DOMAIN  Optional. Restricts Google sign-in to one
 //                          Google Workspace domain.
@@ -61,7 +61,7 @@ export function googleConfig() {
     configured: Boolean(clientId && clientSecret),
     clientId,
     clientSecret,
-    signinEnabled: process.env.PULSE_GOOGLE_SIGNIN === "true"
+    signinEnabled: process.env.VELVETRACE_GOOGLE_SIGNIN === "true"
       && Boolean(clientId && clientSecret),
     signinAllowedDomain: (process.env.GOOGLE_SIGNIN_ALLOWED_DOMAIN || "")
       .trim().toLowerCase() || null,
@@ -77,7 +77,7 @@ export function requireGoogleConfig() {
   const config = googleConfig();
   if (!config.configured) {
     throw new ApiError(503, "config-required",
-      "Google is not configured on this install. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, then restart Pulse.");
+      "Google is not configured on this install. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, then restart Velvetrace.");
   }
   return config;
 }
@@ -195,19 +195,19 @@ export async function readOAuthState(
     if (name === OAUTH_STATE_COOKIE) raw = decodeURIComponent(rest.join("="));
   }
   if (!raw || !presentedState) {
-    throw badRequest("This sign-in link has expired. Start again from Pulse.");
+    throw badRequest("This sign-in link has expired. Start again from Velvetrace.");
   }
   let payload: Record<string, unknown>;
   try {
     payload = (await jwtVerify(raw, stateSecret(), { algorithms: ["HS256"] })).payload;
   } catch {
-    throw badRequest("This sign-in link has expired. Start again from Pulse.");
+    throw badRequest("This sign-in link has expired. Start again from Velvetrace.");
   }
   const expected = Buffer.from(String(payload.state || ""));
   const presented = Buffer.from(presentedState);
   if (payload.purpose !== purpose || expected.length !== presented.length
     || !timingSafeEqual(expected, presented)) {
-    throw badRequest("This sign-in link does not match the one Pulse started. Start again from Pulse.");
+    throw badRequest("This sign-in link does not match the one Velvetrace started. Start again from Velvetrace.");
   }
   return payload as unknown as OAuthStatePayload;
 }
@@ -699,7 +699,7 @@ function adsHeaders(token: string) {
   const config = googleConfig();
   if (!config.adsDeveloperToken) {
     throw new ApiError(503, "config-required",
-      "Google Ads needs a developer token. Set GOOGLE_ADS_DEVELOPER_TOKEN from your Google Ads manager account, then restart Pulse.");
+      "Google Ads needs a developer token. Set GOOGLE_ADS_DEVELOPER_TOKEN from your Google Ads manager account, then restart Velvetrace.");
   }
   const headers: Record<string, string> = {
     authorization: `Bearer ${token}`,

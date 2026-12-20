@@ -1,7 +1,7 @@
 "use client";
 import { use, useCallback, useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Pencil, Plus, Trash2, Waypoints, X } from "lucide-react";
-import { Button, CustomSelect, Dialog } from "@pulse/ui";
+import { Button, CustomSelect, Dialog } from "@velvetrace/ui";
 import { api, formatNumber } from "@/lib/api";
 import { PROPERTY_OPERATOR_OPTIONS } from "@/lib/filters";
 import { LoadError, ProgressBar, ReportHeader, useReportQuery } from "@/components/Reports";

@@ -1,7 +1,7 @@
-name: pulse_analytics
-description: Flutter SDK for Pulse analytics.
+name: velvetrace
+description: Flutter SDK for Velvetrace analytics.
 version: 0.1.0
-homepage: https://github.com/Sadat-Rakib/pulse-analytics
+homepage: https://github.com/Sadat-Rakib/velvetrace
 
 environment:
   sdk: ">=3.0.0 <4.0.0"

@@ -54,7 +54,7 @@ async function fetchPage(rawUrl: string) {
         method: "GET",
         redirect: "manual",
         signal: controller.signal,
-        headers: { "user-agent": "Pulse install check", accept: "text/html" },
+        headers: { "user-agent": "Velvetrace install check", accept: "text/html" },
       });
     } finally {
       clearTimeout(timer);
@@ -160,18 +160,18 @@ export function gtmSnippet(origin: string, websiteId: string, options: { hashRou
   const cleanOrigin = origin.replace(/\/+$/, "");
   const hashAttr = options.hashRouting ? ' data-hash-routing="true"' : "";
   const tag = [
-    "<!-- Pulse analytics, added through Google Tag Manager -->",
+    "<!-- Velvetrace analytics, added through Google Tag Manager -->",
     `<script defer src="${cleanOrigin}/script.js" data-website-id="${websiteId}"${hashAttr}></script>`,
   ].join("\n");
   return {
     tag,
     steps: [
       "In Google Tag Manager, open Tags and choose New.",
-      "Name it Pulse analytics, then pick Custom HTML as the tag type.",
+      "Name it Velvetrace analytics, then pick Custom HTML as the tag type.",
       "Paste the tag text below into the HTML box.",
       "Set the trigger to All Pages, or Initialization - All Pages if you want it to start earlier.",
       "Save, then use Preview to visit your site once and check the tag fired.",
-      "Publish the container. Pageviews should show in Pulse within a minute of a real visit.",
+      "Publish the container. Pageviews should show in Velvetrace within a minute of a real visit.",
     ],
     notes: [
       "A tag loaded through GTM starts after GTM itself, so very short visits can be missed. Putting the plain snippet in your page head avoids that.",

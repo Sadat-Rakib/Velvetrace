@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Copy, LayoutGrid, List, Pencil, Plus, Search, Trash2 } from "lucide-react";
-import { Button, CustomSelect, DateRangePicker, Dialog, presetRange } from "@pulse/ui";
+import { Button, CustomSelect, DateRangePicker, Dialog, presetRange } from "@velvetrace/ui";
 import { api, Board, BoardLayout, Team } from "@/lib/api";
 import { BoardEditor, BoardGrid, EntityOption, loadEntities } from "@/components/Boards";
 import { ShareButton, ShareManager } from "@/components/Shares";

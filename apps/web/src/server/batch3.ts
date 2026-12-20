@@ -156,7 +156,7 @@ export async function searchKeywordsReport(websiteId: string, query: URLSearchPa
       .slice(0, 100),
     limits: [
       "Most large search engines do not send the typed words in the referrer, so those visits count as not provided.",
-      "Only visits whose referrer reached Pulse can appear here. Apps, privacy settings and referrer policies can remove it.",
+      "Only visits whose referrer reached Velvetrace can appear here. Apps, privacy settings and referrer policies can remove it.",
       "This is not a Search Console connection. It shows no impressions, positions or clicks that did not become a visit.",
       "Campaign term tags are not mixed in. Those live on the UTM screen.",
     ],

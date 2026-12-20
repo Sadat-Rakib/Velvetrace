@@ -43,7 +43,7 @@ export async function POST(req: Request) {
     if (!body.success) throw badRequest("Give the key a name and choose read-only or read and write");
     const count = await prisma.apiKey.count({ where: { userId: user.id } });
     if (count >= 20) throw badRequest("You already have 20 keys. Revoke one you no longer use first.");
-    const plain = `pulse_${randomBytes(24).toString("hex")}`;
+    const plain = `velvetrace_${randomBytes(24).toString("hex")}`;
     const key = await prisma.apiKey.create({
       data: {
         userId: user.id, name: body.data.name, scope: body.data.scope,

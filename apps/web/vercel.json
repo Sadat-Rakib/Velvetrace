@@ -4,6 +4,6 @@
   "installCommand": "cd ../.. && npm ci",
   "buildCommand": "cd ../.. && npm run build",
   "crons": [
-    { "path": "/api/pulse/cron/run", "schedule": "0 6 * * *" }
+    { "path": "/api/velvetrace/cron/run", "schedule": "0 6 * * *" }
   ]
 }

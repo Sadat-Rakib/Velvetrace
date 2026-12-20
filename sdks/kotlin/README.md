@@ -1,4 +1,4 @@
-# Pulse Kotlin SDK
+# Velvetrace Kotlin SDK
 
 Kotlin on the JVM, JDK only, no dependencies. The artifact lives in
 this repo under `sdks/kotlin` and is not published to Maven Central yet,
@@ -7,26 +7,26 @@ so include it as a local project or copy the two source files.
 ## Usage
 
 ```kotlin
-import com.pulseanalytics.Pulse
+import com.velvetrace.Velvetrace
 
-val pulse = Pulse(
-    Pulse.Config(
+val velvetrace = Velvetrace(
+    Velvetrace.Config(
         websiteId = "your-website-id",
-        baseUrl = "https://pulse.example.com",
-        // apiKey = System.getenv("PULSE_API_KEY"), // optional
+        baseUrl = "https://velvetrace.example.com",
+        // apiKey = System.getenv("VELVETRACE_API_KEY"), // optional
     )
 )
 
-pulse.screen("Pricing")
-pulse.track("signup", mapOf("plan" to "pro"))
-pulse.identify("user-123", mapOf("plan" to "pro"))
-pulse.group("company", "acme", mapOf("seats" to 12))
-pulse.revenue(49.0, currency = "USD")
-pulse.aiGeneration(model = "model-name", promptTokens = 120, completionTokens = 40)
+velvetrace.screen("Pricing")
+velvetrace.track("signup", mapOf("plan" to "pro"))
+velvetrace.identify("user-123", mapOf("plan" to "pro"))
+velvetrace.group("company", "acme", mapOf("seats" to 12))
+velvetrace.revenue(49.0, currency = "USD")
+velvetrace.aiGeneration(model = "model-name", promptTokens = 120, completionTokens = 40)
 
-val variant = pulse.evaluateFlag("checkout", visitorId = "user-123")
+val variant = velvetrace.evaluateFlag("checkout", visitorId = "user-123")
 
-pulse.shutdown() // flushes the queue
+velvetrace.shutdown() // flushes the queue
 ```
 
 `screen` records a pageview with a screen path, so app screens land in
@@ -37,9 +37,9 @@ activity or application background callback.
 
 | Option | Default | Notes |
 | --- | --- | --- |
-| `websiteId` | required | The website id from your Pulse dashboard. |
-| `baseUrl` | `http://localhost:3000` | Your Pulse instance. Set this to its public address in production. |
-| `apiKey` | none | Optional. Sent as `x-pulse-api-key` and a bearer token when set. Ingestion does not require it; set it only if your instance expects one. |
+| `websiteId` | required | The website id from your Velvetrace dashboard. |
+| `baseUrl` | `http://localhost:3000` | Your Velvetrace instance. Set this to its public address in production. |
+| `apiKey` | none | Optional. Sent as `x-velvetrace-api-key` and a bearer token when set. Ingestion does not require it; set it only if your instance expects one. |
 | `optOut` | `false` | Start opted out. `optOut()` and `optIn()` switch at runtime and drop anything queued. |
 | `flushAt` | `20` | Queue size that triggers a send. |
 | `flushInterval` | 5 seconds | Timer send. Set to zero to send only on `flush()`. |
@@ -65,7 +65,7 @@ Python and Ruby, `websiteId` elsewhere.
   counts, latency and cost. Prompt and response text are not sent unless
   you put them in the data yourself.
 - Flag evaluation: reads the running experiments for the website from
-  `GET /api/pulse/experiments/config`, assigns a variant by a
+  `GET /api/velvetrace/experiments/config`, assigns a variant by a
   deterministic weighted hash of website, key and visitor, and records
   one exposure event. The same visitor keeps the same variant.
 

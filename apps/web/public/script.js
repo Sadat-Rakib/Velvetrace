@@ -6,18 +6,18 @@
 
   // Namespace: several trackers can share a page, each with its own
   // global name, opt-out key and instance guard. The default keeps
-  // the long standing window.pulse name.
-  var namespace = (script.getAttribute("data-namespace") || "pulse")
-    .replace(/[^\w$]/g, "") || "pulse";
-  var instanceKey = "__pulse_" + namespace + "_" + website;
+  // the long standing window.velvetrace name.
+  var namespace = (script.getAttribute("data-namespace") || "velvetrace")
+    .replace(/[^\w$]/g, "") || "velvetrace";
+  var instanceKey = "__velvetrace_" + namespace + "_" + website;
   if (window[instanceKey]) return;
   window[instanceKey] = true;
 
   // Endpoint. A first-party proxy is the usual reason to change it:
-  // the site serves this script and forwards /pulse/api/send to the
-  // Pulse host, so tracking stays on the site's own domain. Use
-  // data-proxy-path="/pulse" for that, data-api-url for a full
-  // endpoint, or data-host-url for another Pulse host.
+  // the site serves this script and forwards /velvetrace/api/send to the
+  // Velvetrace host, so tracking stays on the site's own domain. Use
+  // data-proxy-path="/velvetrace" for that, data-api-url for a full
+  // endpoint, or data-host-url for another Velvetrace host.
   function endpoint() {
     var apiUrl = script.getAttribute("data-api-url");
     if (apiUrl) {
@@ -48,7 +48,7 @@
 
   // Settings. Tag attributes set them, and a site that turns on
   // data-remote-config="true" can serve the same settings from its
-  // Pulse host at /api/websites/<id>/tracker-config. The server
+  // Velvetrace host at /api/websites/<id>/tracker-config. The server
   // enforces skip, mask and query rules again at ingestion, so these
   // client copies are about not sending in the first place.
   function listAttribute(name) {
@@ -91,7 +91,7 @@
 
   // Visitor opt-out. Stored per namespace so opting out of one
   // tracker on a shared page leaves the others alone.
-  var optOutKey = "pulse-opt-out" + (namespace === "pulse" ? "" : ":" + namespace);
+  var optOutKey = "velvetrace-opt-out" + (namespace === "velvetrace" ? "" : ":" + namespace);
   function storageGet(key) {
     try { return window.localStorage.getItem(key); } catch (err) { return null; }
   }
@@ -102,14 +102,14 @@
     } catch (err) { /* private mode, the window flag still works */ }
   }
   function optedOut() {
-    if (window.pulseOptOut === true) return true;
-    if (window["pulseOptOut_" + namespace] === true) return true;
+    if (window.velvetraceOptOut === true) return true;
+    if (window["velvetraceOptOut_" + namespace] === true) return true;
     return storageGet(optOutKey) === "1";
   }
   function disabled() {
     if (optedOut()) return true;
-    if (window.name && window.name.indexOf("pulse-disable") !== -1) return true;
-    if (window.name && window.name.indexOf("pulse-disable-" + namespace) !== -1) return true;
+    if (window.name && window.name.indexOf("velvetrace-disable") !== -1) return true;
+    if (window.name && window.name.indexOf("velvetrace-disable-" + namespace) !== -1) return true;
     if (respectDnt && navigator.doNotTrack === "1") return true;
     return false;
   }
@@ -349,12 +349,12 @@
     },
     optOut: function () {
       storageSet(optOutKey, "1");
-      window["pulseOptOut_" + namespace] = true;
+      window["velvetraceOptOut_" + namespace] = true;
     },
     optIn: function () {
       storageSet(optOutKey, null);
-      window["pulseOptOut_" + namespace] = false;
-      if (namespace === "pulse") window.pulseOptOut = false;
+      window["velvetraceOptOut_" + namespace] = false;
+      if (namespace === "velvetrace") window.velvetraceOptOut = false;
     },
     isOptedOut: function () { return optedOut(); },
     pageview: function (url) { return pageview(url); },
@@ -608,12 +608,12 @@
     }
     function isBlocked(el) {
       if (!el || !el.closest) return false;
-      if (el.closest("[data-pulse-block],[data-pulse-ignore]")) return true;
+      if (el.closest("[data-velvetrace-block],[data-velvetrace-ignore]")) return true;
       return matchesSelector(el, config.blockSelectors);
     }
     function isMasked(el) {
       if (!el || !el.closest) return false;
-      if (el.closest("[data-pulse-mask]")) return true;
+      if (el.closest("[data-velvetrace-mask]")) return true;
       return matchesSelector(el, config.maskSelectors);
     }
     // Labels are button text a person can read, capped and scrubbed
@@ -627,7 +627,7 @@
     function elementLabel(el) {
       if (isMasked(el)) return undefined;
       return cleanLabel(el.getAttribute("aria-label")
-        || el.getAttribute("data-pulse-label")
+        || el.getAttribute("data-velvetrace-label")
         || el.innerText || el.textContent || el.tagName) || undefined;
     }
 
@@ -686,19 +686,19 @@
           }
         } catch (err) { /* a bad href must never break the page */ }
       }
-      // Declarative events: data-pulse-event="signup" with optional
-      // data-pulse-event-plan="pro" properties beside it.
+      // Declarative events: data-velvetrace-event="signup" with optional
+      // data-velvetrace-event-plan="pro" properties beside it.
       var declarative = target.closest
-        ? target.closest("[data-pulse-event]") : null;
+        ? target.closest("[data-velvetrace-event]") : null;
       if (declarative && !isBlocked(declarative)) {
         var data = {};
         for (var i = 0; i < declarative.attributes.length; i++) {
           var attr = declarative.attributes[i];
-          if (attr.name.indexOf("data-pulse-event-") === 0) {
-            data[attr.name.slice("data-pulse-event-".length)] = attr.value;
+          if (attr.name.indexOf("data-velvetrace-event-") === 0) {
+            data[attr.name.slice("data-velvetrace-event-".length)] = attr.value;
           }
         }
-        api.track(declarative.getAttribute("data-pulse-event"), data);
+        api.track(declarative.getAttribute("data-velvetrace-event"), data);
         noteRageClick(event, declarative);
         return;
       }
@@ -724,7 +724,7 @@
 
     function formName(form) {
       if (!form) return "Form";
-      return form.getAttribute("data-pulse-form")
+      return form.getAttribute("data-velvetrace-form")
         || form.id || form.getAttribute("name") || "Form";
     }
     function fieldKind(field) {
@@ -748,7 +748,7 @@
     }
     function fieldData(field) {
       // Type and form only. A field name is sent solely when the
-      // site marked it with data-pulse-field on purpose. Values,
+      // site marked it with data-velvetrace-field on purpose. Values,
       // lengths and chosen options are never read.
       var form = field.closest ? field.closest("form") : null;
       var data = {
@@ -756,7 +756,7 @@
         formName: form ? formName(form) : undefined,
         masked: isMasked(field) || undefined,
       };
-      var named = field.getAttribute("data-pulse-field");
+      var named = field.getAttribute("data-velvetrace-field");
       if (named) data.fieldName = String(named).slice(0, 80);
       return data;
     }

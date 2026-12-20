@@ -16,7 +16,7 @@ import { deliver } from "./pulse";
 // API usage projection, organisation segments and account time settings.
 // Payment-provider revenue sync was excluded by the user and is not here.
 //
-// Routes live under /api/pulse/websites/[websiteId]/gaps/... (signed in,
+// Routes live under /api/velvetrace/websites/[websiteId]/gaps/... (signed in,
 // website access checked by websiteRoute, operator actions additionally
 // require update rights) and /api/public/gaps/... (tracker-facing:
 // flag evaluation, CAPTCHA, group identify, counters, AI ingest with an
@@ -928,8 +928,8 @@ function ruleInput(body: Body, existing?: NotificationRuleRow) {
 }
 
 // Web Push send attempt (RFC 8030 with VAPID, RFC 8291 payload
-// encryption). Needs PULSE_VAPID_PUBLIC_KEY, PULSE_VAPID_PRIVATE_KEY
-// (base64url raw P-256 keys) and PULSE_VAPID_SUBJECT in the server
+// encryption). Needs VELVETRACE_VAPID_PUBLIC_KEY, VELVETRACE_VAPID_PRIVATE_KEY
+// (base64url raw P-256 keys) and VELVETRACE_VAPID_SUBJECT in the server
 // environment. Without them the attempt is logged as not configured
 // instead of silently pretending a push was sent.
 function base64url(buf: Buffer) { return buf.toString("base64url"); }
@@ -939,8 +939,8 @@ async function sendWebPush(subscription: Body, payloadText: string): Promise<{ d
   const p256dh = str(keys.p256dh, 500);
   const auth = str(keys.auth, 200);
   if (!endpoint || !p256dh || !auth) return { delivered: false, status: "subscription incomplete" };
-  const publicKey = process.env.PULSE_VAPID_PUBLIC_KEY || "";
-  const privateKey = process.env.PULSE_VAPID_PRIVATE_KEY || "";
+  const publicKey = process.env.VELVETRACE_VAPID_PUBLIC_KEY || "";
+  const privateKey = process.env.VELVETRACE_VAPID_PRIVATE_KEY || "";
   if (!publicKey || !privateKey) {
     return { delivered: false, status: "web push is not configured on this server (VAPID keys missing)" };
   }
@@ -969,7 +969,7 @@ async function sendWebPush(subscription: Body, payloadText: string): Promise<{ d
     const jwtHeader = base64url(Buffer.from(JSON.stringify({ typ: "JWT", alg: "ES256" })));
     const jwtClaims = base64url(Buffer.from(JSON.stringify({
       aud: origin, exp: Math.floor(Date.now() / 1000) + 3600,
-      sub: process.env.PULSE_VAPID_SUBJECT || "mailto:admin@example.com",
+      sub: process.env.VELVETRACE_VAPID_SUBJECT || "mailto:admin@example.com",
     })));
     const signingInput = `${jwtHeader}.${jwtClaims}`;
     const publicRaw = Buffer.from(publicKey, "base64url");
@@ -1035,7 +1035,7 @@ async function fireRule(rule: NotificationRuleRow, websiteName: string, event: {
       const out = transformPayload(config.transform, variables, payload);
       const bodyText = JSON.stringify(out);
       if (secret) {
-        headers["x-pulse-signature"] =
+        headers["x-velvetrace-signature"] =
           `sha256=${createHmac("sha256", secret).update(bodyText).digest("hex")}`;
       }
       const checked = await assertPublicUrl(rule.channelTarget);
@@ -1366,7 +1366,7 @@ async function createOrgApiKey(website: Website, user: User, body: Body) {
   };
   const count = await prisma.apiKey.count({ where: { teamId } });
   if (count >= 50) throw badRequest("This team already has 50 keys. Revoke one first.");
-  const plain = `pulse_${randomBytes(24).toString("hex")}`;
+  const plain = `velvetrace_${randomBytes(24).toString("hex")}`;
   const key = await prisma.apiKey.create({
     data: {
       userId: user.id, teamId, name: str(body.name, 80) || "Organisation key",

@@ -9,7 +9,7 @@ import {
 
 // OIDC callback: state check, code exchange with the PKCE verifier, ID
 // token signature, issuer, audience and nonce checks, then the verified
-// email is matched to an existing Pulse username. No account creation.
+// email is matched to an existing Velvetrace username. No account creation.
 export async function GET(req: Request) {
   try {
     const { oidc } = await effectiveSsoConfig();
@@ -50,7 +50,7 @@ export async function GET(req: Request) {
     }
     if (!verified) {
       throw new ApiError(401, "unauthorized",
-        "The identity provider has not verified that email address, so it cannot sign in to Pulse.");
+        "The identity provider has not verified that email address, so it cannot sign in to Velvetrace.");
     }
     const user = await userForVerifiedEmail(email, oidc.allowedDomain);
     await audit(user, "auth.oidc-signin", null, { issuer: oidc.issuer });

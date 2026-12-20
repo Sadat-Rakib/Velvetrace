@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
-import { Button, CustomSelect } from "@pulse/ui";
+import { Button, CustomSelect } from "@velvetrace/ui";
 import { api } from "@/lib/api";
 
 type ScrollGoalStat = {

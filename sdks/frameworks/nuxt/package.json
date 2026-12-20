@@ -1,8 +1,8 @@
 {
-  "name": "@pulse/nuxt",
+  "name": "@velvetrace/nuxt",
   "version": "0.1.0",
   "license": "MIT",
-  "description": "Nuxt wrapper for Pulse analytics.",
+  "description": "Nuxt wrapper for Velvetrace analytics.",
   "type": "module",
   "main": "./src/index.js",
   "types": "./src/index.d.ts",
@@ -18,7 +18,7 @@
     "README.md"
   ],
   "dependencies": {
-    "@pulse/node": "^0.1.0"
+    "@velvetrace/node": "^0.1.0"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs"

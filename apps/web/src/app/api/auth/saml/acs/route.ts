@@ -7,7 +7,7 @@ import {
 
 // Assertion consumer service. The XML signature is verified against the
 // configured identity provider certificate and only signed content is
-// read. A verified email NameID must match an existing Pulse account.
+// read. A verified email NameID must match an existing Velvetrace account.
 export async function POST(req: Request) {
   try {
     const { saml } = await effectiveSsoConfig();

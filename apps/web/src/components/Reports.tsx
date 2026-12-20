@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, NotebookPen, Pencil, Plus, Trash2 } from "lucide-react";
-import { Button, DateRangePicker, Dialog } from "@pulse/ui";
+import { Button, DateRangePicker, Dialog } from "@velvetrace/ui";
 import { api, formatNumber } from "@/lib/api";
 import { filterQuery, rangeQuery } from "@/lib/filters";
 import { FilterBar, useRangeFilters } from "@/components/AnalyticsControls";

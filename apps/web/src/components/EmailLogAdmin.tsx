@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { Ban, RefreshCw, Trash2 } from "lucide-react";
-import { Button, CustomSelect } from "@pulse/ui";
+import { Button, CustomSelect } from "@velvetrace/ui";
 import { api } from "@/lib/api";
 
 type EmailLogRow = {
@@ -47,7 +47,7 @@ export function EmailLogAdmin() {
         body: JSON.stringify({ email: email.trim(), reason: reason.trim() || undefined }),
       });
       setEmail(""); setReason("");
-      setNote("Address added to the suppression list. Pulse will not email it.");
+      setNote("Address added to the suppression list. Velvetrace will not email it.");
       load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not suppress that address");
@@ -113,7 +113,7 @@ export function EmailLogAdmin() {
 
       <h3 style={{ fontSize: 15, margin: "24px 0 8px" }}>Suppression list</h3>
       <p className="muted small">
-        Pulse checks this list before sending logged mail and skips these
+        Velvetrace checks this list before sending logged mail and skips these
         addresses. Use it for addresses that bounce or ask not to be emailed.
       </p>
       {suppressions.map((row) => (

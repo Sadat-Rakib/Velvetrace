@@ -1,4 +1,4 @@
-// Builds the static landing page for Pulse Analytics.
+// Builds the static landing page for Velvetrace.
 // Sources live in site/src; the output is site/index.html, served as is
 // (fonts and scripts sit next to it in site/landing). Run: node site/build.mjs
 import { readFileSync, writeFileSync } from "node:fs";
@@ -9,7 +9,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const read = (name) => readFileSync(join(here, "src", name), "utf8");
 const arrow = (w) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>`;
 
-const title = "Pulse Analytics: open-source analytics for people and AI agents";
+const title = "Velvetrace: open-source analytics for people and AI agents";
 const description = "Open-source web analytics that shows who visits your site, people and AI agents alike, on a server you own. No cookies and no stored IP addresses.";
 
 const body = read("body.html")

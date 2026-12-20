@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { Check, Copy, Link2, Plus, Share2, Trash2 } from "lucide-react";
-import { Button, CustomSelect, Dialog } from "@pulse/ui";
+import { Button, CustomSelect, Dialog } from "@velvetrace/ui";
 import { api, ShareLink } from "@/lib/api";
 import { ShareExtras } from "@/components/ShareExtras";
 

@@ -13,7 +13,7 @@ export async function POST(req: Request) {
     const hits = Array.isArray(body.hits) ? body.hits as IncomingHit[] : [body as IncomingHit];
     const result = await collectAgentHits({
       websiteId: String(body.websiteId || body.website || ""),
-      key: req.headers.get("x-pulse-agent-key"),
+      key: req.headers.get("x-velvetrace-agent-key"),
       hits,
       source: "server",
       fallbackIp: clientIp(req),

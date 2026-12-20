@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { use, useCallback, useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Search } from "lucide-react";
-import { Button, DateRangePicker, Dialog } from "@pulse/ui";
+import { Button, DateRangePicker, Dialog } from "@velvetrace/ui";
 import { api, formatNumber, sessionHref } from "@/lib/api";
 import { filterQuery, rangeQuery } from "@/lib/filters";
 import { BarSeries, FilterBar, Pagination, StatCells, useRangeFilters } from "@/components/AnalyticsControls";

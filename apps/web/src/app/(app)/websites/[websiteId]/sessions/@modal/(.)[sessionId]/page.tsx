@@ -1,7 +1,7 @@
 "use client";
 import { use } from "react";
 import { useRouter } from "next/navigation";
-import { Dialog } from "@pulse/ui";
+import { Dialog } from "@velvetrace/ui";
 import SessionProfile from "@/components/SessionProfile";
 
 // Opening a visitor from the list shows the profile over the list.

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Copy, LogOut, Plus, RefreshCw, Search, Trash2, UserPlus } from "lucide-react";
-import { Button, CustomSelect, Dialog } from "@pulse/ui";
+import { Button, CustomSelect, Dialog } from "@velvetrace/ui";
 import {
   api, Board, Team, TEAM_ROLE_OPTIONS, teamRoleLabel, TrackedLink, TrackedPixel, Website,
 } from "@/lib/api";
@@ -387,7 +387,7 @@ export function TeamDetailPage({ teamId }: { teamId: string }) {
       </div>
 
       {addOpen && (
-        <Dialog title="Add member" description="The person needs a Pulse account with this username."
+        <Dialog title="Add member" description="The person needs a Velvetrace account with this username."
           onClose={() => setAddOpen(false)}>
           <div className="field" style={{ marginBottom: 12 }}>
             <label htmlFor="member-username">Username</label>

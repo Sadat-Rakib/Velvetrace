@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { CustomSelect } from "@pulse/ui";
+import { CustomSelect } from "@velvetrace/ui";
 import { api, formatNumber } from "@/lib/api";
 
 // Search Console panel: queries and pages with clicks, impressions,

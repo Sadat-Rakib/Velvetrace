@@ -1,6 +1,6 @@
 # SDKs
 
-Pulse has client libraries for the common server, mobile and framework
+Velvetrace has client libraries for the common server, mobile and framework
 stacks. They all send to the same ingestion API as the script tag, so
 SDK traffic lands in the same reports. The packages live in the `sdks/`
 folder of this repo and are not published to package registries yet;
@@ -31,9 +31,9 @@ Every SDK takes the same options, with naming adjusted per language:
 
 | Option | Default | Notes |
 | --- | --- | --- |
-| `websiteId` | required | The website id from your Pulse dashboard. |
-| `baseUrl` | `http://localhost:3000` | Your Pulse instance. Set it to the public address in production. |
-| `apiKey` | none | Optional. Sent as `x-pulse-api-key` and a bearer token when set. Ingestion does not require it. |
+| `websiteId` | required | The website id from your Velvetrace dashboard. |
+| `baseUrl` | `http://localhost:3000` | Your Velvetrace instance. Set it to the public address in production. |
+| `apiKey` | none | Optional. Sent as `x-velvetrace-api-key` and a bearer token when set. Ingestion does not require it. |
 | `optOut` | `false` | Start opted out. Switching opt-out on at runtime drops the queue. |
 | `flushAt` | `20` | Queue size that triggers a send. |
 | Flush interval | 5 seconds | Timer send. Zero means send only on `flush()`. |
@@ -52,7 +52,7 @@ The method names follow each language, the behaviour is the same:
 - **Group**: a group type and id, for example a company. Sends a
   `group-identify` event and attaches the group fields to later events.
 - **Revenue**: an amount and currency, recorded by the server as a
-  revenue row. This is event tracking only; Pulse does not sync with
+  revenue row. This is event tracking only; Velvetrace does not sync with
   payment providers.
 - **AI generation**: model, provider, prompt and completion tokens,
   latency and cost. Prompt and response text are not sent unless you
@@ -65,7 +65,7 @@ The method names follow each language, the behaviour is the same:
 Calls are queued in memory and sent in batches of up to 100. Call
 `flush()` before a short-lived process exits, or `shutdown()` to flush
 and stop the timer. Flush reports sent and dropped counts instead of
-throwing, so a Pulse outage does not break your app.
+throwing, so a Velvetrace outage does not break your app.
 
 ## Privacy
 
@@ -78,21 +78,21 @@ adapter you pass in; nothing else is stored on the device.
 ## Example
 
 ```js
-import { Pulse } from "@pulse/node";
+import { Velvetrace } from "@velvetrace/node";
 
-const pulse = new Pulse({
+const velvetrace = new Velvetrace({
   websiteId: "your-website-id",
-  baseUrl: "https://pulse.example.com",
+  baseUrl: "https://velvetrace.example.com",
 });
 
-pulse.pageview({ url: "https://shop.example.com/pricing", title: "Pricing" });
-pulse.track("signup", { plan: "pro" });
-pulse.identify("user-123", { plan: "pro" });
-pulse.revenue(49, { currency: "USD" });
+velvetrace.pageview({ url: "https://shop.example.com/pricing", title: "Pricing" });
+velvetrace.track("signup", { plan: "pro" });
+velvetrace.identify("user-123", { plan: "pro" });
+velvetrace.revenue(49, { currency: "USD" });
 
-const variant = await pulse.evaluateFlag("checkout", { distinctId: "user-123" });
+const variant = await velvetrace.evaluateFlag("checkout", { distinctId: "user-123" });
 
-await pulse.shutdown();
+await velvetrace.shutdown();
 ```
 
 Per-language examples are in each folder README under `sdks/`.

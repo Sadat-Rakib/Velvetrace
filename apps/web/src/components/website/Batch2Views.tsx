@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Copy, Link2, Trash2, TriangleAlert } from "lucide-react";
-import { Button, CustomSelect, Dialog, MetricList } from "@pulse/ui";
+import { Button, CustomSelect, Dialog, MetricList } from "@velvetrace/ui";
 import { api, formatNumber } from "@/lib/api";
 import { StatCells } from "@/components/AnalyticsControls";
 import { LoadError } from "@/components/Reports";
@@ -26,7 +26,7 @@ export function BrokenPagesView({ websiteId }: { websiteId: string }) {
   const [error, setError] = useState("");
   const load = useCallback(async () => {
     try {
-      setData(await api(`/api/pulse/websites/${websiteId}/broken-pages?days=${days}`));
+      setData(await api(`/api/velvetrace/websites/${websiteId}/broken-pages?days=${days}`));
       setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load broken pages");
@@ -102,13 +102,13 @@ export function BrokenPagesView({ websiteId }: { websiteId: string }) {
             <h2 style={{ fontSize: 16, marginTop: 0 }}>Confirm a 404 from your site</h2>
             <p className="muted small">
               The tracker cannot read the HTTP status of the page it runs on.
-              On your not-found page, call this once and Pulse records the
+              On your not-found page, call this once and Velvetrace records the
               visit as a confirmed 404 instead of matching by path or title.
             </p>
             <pre className="small" style={{
               background: "var(--sunken)", borderRadius: 12, padding: 12,
               overflowX: "auto", margin: 0,
-            }}>{"window.pulse.notFound();"}</pre>
+            }}>{"window.velvetrace.notFound();"}</pre>
           </section>
         </>
       )}
@@ -146,7 +146,7 @@ export function CampaignLinksView({ websiteId }: { websiteId: string }) {
   const load = useCallback(async () => {
     try {
       const data = await api<{ links: CampaignLink[] }>(
-        `/api/pulse/websites/${websiteId}/campaign-links`);
+        `/api/velvetrace/websites/${websiteId}/campaign-links`);
       setLinks(data.links);
       setError("");
     } catch (err) {
@@ -187,7 +187,7 @@ export function CampaignLinksView({ websiteId }: { websiteId: string }) {
     setBusy(true);
     try {
       const data = await api<{ links: CampaignLink[] }>(
-        `/api/pulse/websites/${websiteId}/campaign-links`, {
+        `/api/velvetrace/websites/${websiteId}/campaign-links`, {
           method: "POST",
           body: JSON.stringify({
             name: form.name, url: form.url, source: form.source,
@@ -211,7 +211,7 @@ export function CampaignLinksView({ websiteId }: { websiteId: string }) {
     if (!confirmDelete) return;
     try {
       const data = await api<{ links: CampaignLink[] }>(
-        `/api/pulse/websites/${websiteId}/campaign-links/${confirmDelete.id}`,
+        `/api/velvetrace/websites/${websiteId}/campaign-links/${confirmDelete.id}`,
         { method: "DELETE" });
       setLinks(data.links);
       setNotice(`${confirmDelete.name} deleted. Past campaign visits stay in the reports.`);
@@ -418,7 +418,7 @@ export function CompareWebsitesView() {
       if (aId) params.set("a", aId);
       if (bId) params.set("b", bId);
       const result = await api<NonNullable<typeof data>>(
-        `/api/pulse/compare-websites?${params}`);
+        `/api/velvetrace/compare-websites?${params}`);
       setData(result);
       if (!aId) setAId(result.a.id);
       if (!bId) setBId(result.b.id);

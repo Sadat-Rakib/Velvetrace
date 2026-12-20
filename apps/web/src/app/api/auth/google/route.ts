@@ -6,7 +6,7 @@ import {
   signOAuthState,
 } from "@/server/google";
 
-// Google sign-in start. Env-gated by PULSE_GOOGLE_SIGNIN=true plus the
+// Google sign-in start. Env-gated by VELVETRACE_GOOGLE_SIGNIN=true plus the
 // Google client credentials. Identity scopes only; the analytics and
 // ads scopes belong to the per-website connection, not to sign-in.
 export async function GET(req: Request) {
@@ -14,7 +14,7 @@ export async function GET(req: Request) {
     const config = googleConfig();
     if (!config.signinEnabled) {
       throw new ApiError(503, "config-required",
-        "Google sign-in is not enabled on this install. Set PULSE_GOOGLE_SIGNIN=true with GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET.");
+        "Google sign-in is not enabled on this install. Set VELVETRACE_GOOGLE_SIGNIN=true with GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET.");
     }
     if (process.env.DISABLE_LOGIN) {
       throw new ApiError(403, "forbidden", "Login is disabled");

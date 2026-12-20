@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Check, Code2, Copy, Lock, LockOpen } from "lucide-react";
-import { Button } from "@pulse/ui";
+import { Button } from "@velvetrace/ui";
 import { api, ShareLink } from "@/lib/api";
 
 function EmbedToggle({ checked, onChange, label }: {
@@ -30,7 +30,7 @@ export function ShareExtras({ share, onChanged }: {
 
   const snippet = typeof window === "undefined" ? "" :
     `<iframe src="${window.location.origin}/embed/${share.slug}" width="100%" height="720" `
-    + `style="border:0" loading="lazy" title="Pulse dashboard"></iframe>`;
+    + `style="border:0" loading="lazy" title="Velvetrace dashboard"></iframe>`;
 
   const update = async (body: Record<string, unknown>, message: string) => {
     setError(""); setNote("");

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Bot, KeyRound, BadgeCheck, BarChart3, Bell, Bug, CircleDot, Crosshair, Database, FileUp, Flame, FlaskConical, Gauge, GitCompareArrows, Globe, HeartPulse, Layers, LayoutDashboard, LayoutGrid, Lightbulb, Link2, ListChecks, LogOut, Mail, Megaphone, Menu, MessageCircleQuestion, MousePointerClick, Play, Radio, Repeat, Route, Search, ShieldCheck, Settings, SlidersHorizontal, Table2, Target, User, Users, UsersRound, Wallet, Waypoints } from "lucide-react";
-import { Button, CustomSelect, Dialog, Logo } from "@pulse/ui";
+import { Button, CustomSelect, Dialog, Logo } from "@velvetrace/ui";
 import { api, Me, Team, Website } from "@/lib/api";
 import { applyAppearance, TwoFactorSetupFlow } from "./AccountScreens";
 import { LanguagePicker, LanguageProvider, useT } from "@/i18n";
@@ -39,7 +39,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
     api<Me>("/api/me").then(setMe).catch(() => router.push("/login"));
     api<Team[]>("/api/teams").then(setTeams).catch(() => undefined);
     api<Website[]>("/api/websites").then(setWebsites).catch(() => undefined);
-    api<{ dismissed: boolean; complete: boolean }>("/api/pulse/onboarding")
+    api<{ dismissed: boolean; complete: boolean }>("/api/velvetrace/onboarding")
       .then((state) => setSetupBanner(!state.dismissed && !state.complete))
       .catch(() => undefined);
   }, [router]);
@@ -74,7 +74,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
     replays: "Replays", utm: "UTM", revenue: "Revenue", attribution: "Attribution",
     performance: "Performance", errors: "Errors", privacy: "Privacy and retention",
     import: "CSV importer", exports: "Warehouse export", segments: "Segments",
-    cohorts: "Cohorts", insights: "Insights", ask: "Ask Pulse", alerts: "Alerts",
+    cohorts: "Cohorts", insights: "Insights", ask: "Ask Velvetrace", alerts: "Alerts",
     reports: "Scheduled reports", debugger: "Live debugger",
     experiments: "Experiments", "revenue-tracking": "Revenue tracking",
     uptime: "Uptime", vitals: "Web vitals", quality: "Data quality",
@@ -111,7 +111,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
         <button className="btn quiet sm hamburger" aria-label="Open navigation" onClick={() => setNavOpen(!navOpen)}>
           <Menu size={18} />
         </button>
-        <span className="mobile-brand"><Logo size={24} /> pulse</span>
+        <span className="mobile-brand"><Logo size={24} /> velvetrace</span>
         {breadcrumb && (
           <span className="topbar-context" style={{ marginLeft: 4, fontWeight: 600 }}>
             {breadcrumb}
@@ -125,7 +125,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
       {navOpen && <button className="nav-backdrop" aria-label="Close navigation" onClick={() => setNavOpen(false)} />}
       <div className="body-grid">
         <aside className={`sidebar ${navOpen ? "open" : ""}`}>
-          <div className="brand-row"><Logo /> pulse</div>
+          <div className="brand-row"><Logo /> velvetrace</div>
           <nav className="sidebar-nav" aria-label="Main">
             {settingsContext ? (
               <>
@@ -153,9 +153,9 @@ function ShellInner({ children }: { children: React.ReactNode }) {
             ) : websiteId ? (
               <>
                 {navLink("/websites", "Back", ArrowLeft)}
-                <div className="nav-heading">Pulse</div>
+                <div className="nav-heading">Velvetrace</div>
                 {navLink(`/websites/${websiteId}/insights`, "Insights", Lightbulb)}
-                {navLink(`/websites/${websiteId}/ask`, "Ask Pulse", MessageCircleQuestion)}
+                {navLink(`/websites/${websiteId}/ask`, "Ask Velvetrace", MessageCircleQuestion)}
                 {navLink(`/websites/${websiteId}/alerts`, "Alerts", Bell)}
                 {navLink(`/websites/${websiteId}/reports`, "Scheduled reports", Mail)}
                 <div className="nav-heading">Traffic</div>
@@ -219,7 +219,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
                 {navLink("/websites", "Websites", Globe)}
                 {navLink("/links", "Links", Link2)}
                 {navLink("/pixels", "Pixels", Crosshair)}
-                <div className="nav-heading">Pulse</div>
+                <div className="nav-heading">Velvetrace</div>
                 {navLink("/rollup", "Roll-up", BarChart3)}
                 {navLink("/compare-websites", "Compare websites", GitCompareArrows)}
                 {navLink("/dashboards", "Custom dashboards", LayoutGrid)}
@@ -245,7 +245,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
               <Link href="/getting-started" className="btn outline sm">Open checklist</Link>
               <Button variant="quiet" size="sm" onClick={async () => {
                 setSetupBanner(false);
-                await api("/api/pulse/onboarding", {
+                await api("/api/velvetrace/onboarding", {
                   method: "PUT", body: JSON.stringify({ dismissed: true }),
                 }).catch(() => undefined);
               }}>Dismiss</Button>

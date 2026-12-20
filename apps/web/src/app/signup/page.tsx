@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button, Logo } from "@pulse/ui";
+import { Button, Logo } from "@velvetrace/ui";
 import { api } from "@/lib/api";
 
 export default function SignupPage() {
@@ -12,10 +12,12 @@ export default function SignupPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState<boolean | null>(null);
+  const [firstRun, setFirstRun] = useState(false);
 
   useEffect(() => {
-    api<{ signup?: boolean }>("/api/auth/providers")
-      .then((p) => setOpen(Boolean(p.signup))).catch(() => setOpen(false));
+    api<{ signup?: boolean; firstRun?: boolean }>("/api/auth/providers")
+      .then((p) => { setOpen(Boolean(p.signup)); setFirstRun(Boolean(p.firstRun)); })
+      .catch(() => setOpen(false));
   }, []);
 
   const submit = async (e: React.FormEvent) => {
@@ -39,12 +41,14 @@ export default function SignupPage() {
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 24 }}>
           <a href="/" style={{ display: "flex", alignItems: "center", gap: 10, color: "inherit", textDecoration: "none" }}>
             <Logo size={36} />
-            <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: "-.01em" }}>pulse</span>
+            <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: "-.01em" }}>velvetrace</span>
           </a>
         </div>
-        <h1 style={{ fontSize: 24, margin: "0 0 4px" }}>Create your account</h1>
+        <h1 style={{ fontSize: 24, margin: "0 0 4px" }}>{firstRun ? "Create the admin account" : "Create your account"}</h1>
         <p className="muted" style={{ marginTop: 0, marginBottom: 24 }}>
-          Free. Add a site, paste one script tag, and see who visits, people and AI agents alike.
+          {firstRun
+            ? "This server has no accounts yet. The first account you create here runs it."
+            : "Free. Add a site, paste one script tag, and see who visits, people and AI agents alike."}
         </p>
         {open === false ? (
           <p className="muted" role="status">Sign-up is closed on this server. Ask its owner for an account.</p>

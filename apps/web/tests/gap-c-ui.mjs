@@ -22,7 +22,7 @@ check("shell mounts command palette", shell.includes("<CommandPalette websiteId=
 check("shell mounts tab live count", shell.includes("<TabLiveCount websiteId={websiteId} />"));
 check("breadcrumb names gaps section", shell.includes('gaps: "More tools"'));
 
-check("calls gaps API base", gaps.includes("/api/pulse/websites/${websiteId}/gaps/"));
+check("calls gaps API base", gaps.includes("/api/velvetrace/websites/${websiteId}/gaps/"));
 for (const endpoint of [
   "bots?days=", "bots/config", "bots/exclusions", "tracker", "flags",
   "flags/evaluate", "groups", "groups/heavy-users", "groups/counters",

@@ -1,5 +1,9 @@
+import { prisma } from "./db";
+
 // Self sign-up. Off unless SIGNUP_ENABLED is set, so a private install
 // stays invite-only. A hosted install turns it on for the public.
+// A fresh install with no accounts at all always lets one person sign
+// up, and that first account becomes the admin.
 
 export function signupEnabled() {
   const value = (process.env.SIGNUP_ENABLED || "").trim().toLowerCase();
@@ -36,4 +40,10 @@ export function checkSignupRate(ip: string) {
   }
   entry.count += 1;
   return entry.count <= 5;
+}
+
+// True while the install has no accounts, so the first visitor can
+// create the admin account.
+export async function isFirstRun() {
+  return (await prisma.user.count({ where: { deletedAt: null } })) === 0;
 }

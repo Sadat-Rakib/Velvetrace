@@ -50,7 +50,7 @@ export function buildReportPdf(input: {
     { text: input.title.slice(0, 90), size: 15, bold: true, gap: 24 },
     { text: input.periodLabel.slice(0, 110), size: 11, bold: false, gap: 16 },
     {
-      text: `Generated ${input.generatedAt.toISOString().slice(0, 10)} by Pulse`,
+      text: `Generated ${input.generatedAt.toISOString().slice(0, 10)} by Velvetrace`,
       size: 10, bold: false, gap: 26, color: "0.35 0.35 0.42",
     },
   ];

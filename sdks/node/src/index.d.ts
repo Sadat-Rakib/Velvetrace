@@ -1,4 +1,4 @@
-export interface PulseConfig {
+export interface VelvetraceConfig {
   websiteId: string;
   baseUrl?: string;
   apiKey?: string;
@@ -53,8 +53,8 @@ export interface AiGenerationOptions {
 
 export declare function hashRatio(text: string): number;
 
-export declare class Pulse {
-  constructor(config: PulseConfig);
+export declare class Velvetrace {
+  constructor(config: VelvetraceConfig);
   pageview(options?: PageviewOptions): boolean;
   track(name: string, data?: Record<string, unknown>, options?: PageviewOptions): boolean;
   event(name: string, data?: Record<string, unknown>, options?: PageviewOptions): boolean;
@@ -75,5 +75,5 @@ export declare class Pulse {
   close(): Promise<{ sent: number; dropped: number }>;
 }
 
-export declare function createPulse(config: PulseConfig): Pulse;
-export default Pulse;
+export declare function createVelvetrace(config: VelvetraceConfig): Velvetrace;
+export default Velvetrace;

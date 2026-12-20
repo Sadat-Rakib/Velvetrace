@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { PulseApiError } from "@pulse/api-client";
+import { VelvetraceApiError } from "@velvetrace/api-client";
 import {
   allTools,
   coreTools,
-  createPulseMcpHttpHandler,
-  createPulseMcpServer,
+  createVelvetraceMcpHttpHandler,
+  createVelvetraceMcpServer,
   describeError,
   McpToolError,
   reportTools,
@@ -41,7 +41,7 @@ test("catalogue holds core and report tools in order", () => {
     assert.ok(entry.title.length > 0, entry.name);
     assert.ok(entry.description.length > 20, entry.name);
   }
-  assert.equal(SERVER_NAME, "pulse");
+  assert.equal(SERVER_NAME, "velvetrace");
   assert.equal(SERVER_VERSION, "0.1.0");
   assert.match(SERVER_INSTRUCTIONS, /list_websites/);
   assert.match(SERVER_INSTRUCTIONS, /read-only/);
@@ -56,38 +56,38 @@ test("get_realtime is the one non-idempotent tool", () => {
   }
 });
 
-test("env resolution prefers PULSE_API_URL and trims values", () => {
+test("env resolution prefers VELVETRACE_API_URL and trims values", () => {
   const options = resolveClientOptions({
-    PULSE_API_URL: " https://example.com/api/ ",
-    PULSE_URL: "https://other.example.com",
-    PULSE_API_TOKEN: " tok ",
+    VELVETRACE_API_URL: " https://example.com/api/ ",
+    VELVETRACE_URL: "https://other.example.com",
+    VELVETRACE_API_TOKEN: " tok ",
   });
   assert.deepEqual(options, { baseUrl: "https://example.com/api", token: "tok" });
 });
 
-test("env resolution appends /api to PULSE_URL once", () => {
+test("env resolution appends /api to VELVETRACE_URL once", () => {
   assert.equal(
-    resolveClientOptions({ PULSE_URL: "https://example.com/", PULSE_API_KEY: "k" }).baseUrl,
+    resolveClientOptions({ VELVETRACE_URL: "https://example.com/", VELVETRACE_API_KEY: "k" }).baseUrl,
     "https://example.com/api",
   );
   assert.equal(
-    resolveClientOptions({ PULSE_URL: "https://example.com/api", PULSE_API_KEY: "k" }).baseUrl,
+    resolveClientOptions({ VELVETRACE_URL: "https://example.com/api", VELVETRACE_API_KEY: "k" }).baseUrl,
     "https://example.com/api",
   );
 });
 
 test("env resolution keeps token and key, and allows no URL", () => {
   assert.deepEqual(
-    resolveClientOptions({ PULSE_API_TOKEN: "t", PULSE_API_KEY: "k" }),
+    resolveClientOptions({ VELVETRACE_API_TOKEN: "t", VELVETRACE_API_KEY: "k" }),
     { token: "t", apiKey: "k" },
   );
 });
 
 test("env resolution throws naming both credential variables", () => {
-  assert.throws(() => resolveClientOptions({}), /PULSE_API_TOKEN.*PULSE_API_KEY/);
+  assert.throws(() => resolveClientOptions({}), /VELVETRACE_API_TOKEN.*VELVETRACE_API_KEY/);
   assert.throws(
-    () => resolveClientOptions({ PULSE_URL: "https://example.com" }),
-    /PULSE_API_TOKEN/,
+    () => resolveClientOptions({ VELVETRACE_URL: "https://example.com" }),
+    /VELVETRACE_API_TOKEN/,
   );
 });
 
@@ -97,7 +97,7 @@ test("describeError passes McpToolError through", () => {
 });
 
 test("describeError maps 400 with sanitised details", () => {
-  const error = new PulseApiError({
+  const error = new VelvetraceApiError({
     status: 400,
     method: "GET",
     url: "https://x",
@@ -111,14 +111,14 @@ test("describeError maps 400 with sanitised details", () => {
 });
 
 test("describeError maps 401 by whether a site was named", () => {
-  const error = new PulseApiError({ status: 401, method: "GET", url: "https://x" });
+  const error = new VelvetraceApiError({ status: 401, method: "GET", url: "https://x" });
   assert.equal(describeError(error).code, "auth_expired");
   assert.equal(describeError(error, { websiteId: SITE }).code, "access_denied");
   assert.equal(describeError(error, { sessionId: "s" }).code, "access_denied");
 });
 
 test("describeError maps 403, 404, 429 and server errors", () => {
-  const make = (status) => new PulseApiError({ status, method: "GET", url: "https://x" });
+  const make = (status) => new VelvetraceApiError({ status, method: "GET", url: "https://x" });
   assert.equal(describeError(make(403)).code, "access_denied");
   assert.match(describeError(make(404), { websiteId: SITE }).message, /website/);
   assert.match(describeError(make(404), { sessionId: "s" }).message, /session/);
@@ -355,12 +355,12 @@ test("get_session caps activity at 200 and flags truncation", async () => {
 });
 
 test("server factory builds with the default tool set", () => {
-  const server = createPulseMcpServer({ client: {} });
+  const server = createVelvetraceMcpServer({ client: {} });
   assert.ok(server);
 });
 
 test("http handler refuses requests without verified authInfo", async () => {
-  const handler = createPulseMcpHttpHandler({
+  const handler = createVelvetraceMcpHttpHandler({
     createClient: async () => ({}),
   });
   await assert.rejects(

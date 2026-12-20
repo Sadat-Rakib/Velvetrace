@@ -60,7 +60,7 @@ export function embedSnippet(origin: string, slug: string) {
   const base = origin.replace(/\/+$/, "");
   const safeSlug = slug.replace(/[^a-zA-Z0-9_-]/g, "");
   return `<iframe src="${base}/embed/${safeSlug}" width="100%" height="720" `
-    + `style="border:0" loading="lazy" title="Pulse dashboard"></iframe>`;
+    + `style="border:0" loading="lazy" title="Velvetrace dashboard"></iframe>`;
 }
 
 // Small in-memory limiter for public endpoints (share password, invite

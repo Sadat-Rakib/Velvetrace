@@ -1,4 +1,4 @@
-@import "@pulse/ui/tokens.css";
+@import "@velvetrace/ui/tokens.css";
 .shell{display:grid;grid-template-rows:57px 1fr;min-height:100vh}
 .topbar{display:flex;align-items:center;gap:16px;padding:6px 16px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:40}
 .topbar .spacer{flex:1}

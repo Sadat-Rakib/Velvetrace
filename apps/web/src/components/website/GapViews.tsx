@@ -5,12 +5,12 @@ import {
   Bot, Braces, Flag, Gauge, Import, KeyRound, LayoutGrid, Network, Radio,
   Search, ShieldCheck, SlidersHorizontal, Sparkles, Table2, UsersRound,
 } from "lucide-react";
-import { Button, CustomSelect } from "@pulse/ui";
+import { Button, CustomSelect } from "@velvetrace/ui";
 import { api, formatNumber } from "@/lib/api";
 import { PageHead, PeriodPicker } from "@/components/pulse-shared";
 import { StatCells } from "@/components/AnalyticsControls";
 
-/* Gap stream C screens. Every panel talks to /api/pulse/websites/{id}/gaps/*
+/* Gap stream C screens. Every panel talks to /api/velvetrace/websites/{id}/gaps/*
    through gapsFetch, which tolerates a missing endpoint: a 404 or network
    failure returns null and the panel shows its real empty state instead of
    breaking. Where an existing metrics endpoint already has the data, the
@@ -20,7 +20,7 @@ type Row = Record<string, unknown>;
 
 async function gapsFetch<T>(websiteId: string, path: string, init?: RequestInit): Promise<T | null> {
   try {
-    return await api<T>(`/api/pulse/websites/${websiteId}/gaps/${path}`, init);
+    return await api<T>(`/api/velvetrace/websites/${websiteId}/gaps/${path}`, init);
   } catch {
     return null;
   }
@@ -299,7 +299,7 @@ function BotsPanel({ websiteId, days }: { websiteId: string; days: string }) {
               onChange={(e) => setTracker({ ...tracker, debounceMs: e.target.value })} />
           </Field>
           <Field label="Instance namespace">
-            <input className="input" value={text(tracker.namespace, "")} placeholder="pulse"
+            <input className="input" value={text(tracker.namespace, "")} placeholder="velvetrace"
               onChange={(e) => setTracker({ ...tracker, namespace: e.target.value })} />
           </Field>
           <Button variant="primary" onClick={() => saveTracker(tracker)}>Save tracker settings</Button>
@@ -768,7 +768,7 @@ function SqlExplorer({ websiteId }: { websiteId: string }) {
               ...rows.map((r) => columns.map((c) => JSON.stringify(text(r[c.key], ""))).join(","))].join("\n");
             const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
             const a = document.createElement("a");
-            a.href = url; a.download = "pulse-sql.csv"; a.click();
+            a.href = url; a.download = "velvetrace-sql.csv"; a.click();
             URL.revokeObjectURL(url);
           }}>Download CSV</Button>
         )}
@@ -1302,7 +1302,7 @@ function CaptchaPanel({ websiteId, days }: { websiteId: string; days: string }) 
   const [notice, setNotice] = useState("");
   const [form, setForm] = useState({ difficulty: "medium", language: "en", appearance: "auto", fieldName: "pulse-captcha-token" });
   const totals = stats.rows[0] || {};
-  const embed = `<div data-pulse-captcha="${websiteId}" data-difficulty="${form.difficulty}"></div>\n<script async src="/captcha.js"></script>`;
+  const embed = `<div data-velvetrace-captcha="${websiteId}" data-difficulty="${form.difficulty}"></div>\n<script async src="/captcha.js"></script>`;
 
   return (
     <>
@@ -1767,7 +1767,7 @@ function PreferencesPanel({ websiteId }: { websiteId: string }) {
     window.localStorage.setItem("pulse_tab_live_count", tabCount ? "1" : "0");
     window.dispatchEvent(new Event("pulse-tab-live-count"));
     await postForm(websiteId, "settings", { timezone, hourFormat, tabLiveCount: tabCount },
-      setNotice, "Preferences saved. Dates across Pulse use this timezone.");
+      setNotice, "Preferences saved. Dates across Velvetrace use this timezone.");
   };
 
   const sample = new Date().toLocaleString(undefined, {
@@ -1817,7 +1817,7 @@ const PALETTE_TARGETS: { label: string; path: string }[] = [
   { label: "Segments", path: "/segments" }, { label: "Experiments", path: "/experiments" },
   { label: "Revenue", path: "/revenue" }, { label: "Uptime", path: "/uptime" },
   { label: "Performance", path: "/performance" }, { label: "Errors", path: "/errors" },
-  { label: "Alerts", path: "/alerts" }, { label: "Ask Pulse", path: "/ask" },
+  { label: "Alerts", path: "/alerts" }, { label: "Ask Velvetrace", path: "/ask" },
   { label: "More tools", path: "/gaps" }, { label: "Site settings", path: "/settings" },
 ];
 

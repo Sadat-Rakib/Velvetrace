@@ -123,67 +123,67 @@ export const operations = {
   updateWebsiteFunnel: { operationId: 'updateWebsiteFunnel', method: 'post', path: '/api/websites/{websiteId}/funnels/{funnelId}', pathParams: ['websiteId', 'funnelId'], queryParams: [], hasBody: true },
   updateWebsiteGoal: { operationId: 'updateWebsiteGoal', method: 'post', path: '/api/websites/{websiteId}/goals/{goalId}', pathParams: ['websiteId', 'goalId'], queryParams: [], hasBody: true },
   updateWebsiteSegment: { operationId: 'updateWebsiteSegment', method: 'post', path: '/api/websites/{websiteId}/segments/{segmentId}', pathParams: ['websiteId', 'segmentId'], queryParams: [], hasBody: true },
-  deletePulseDashboardsDashboardId: { operationId: 'deletePulseDashboardsDashboardId', method: 'delete', path: '/api/pulse/dashboards/{dashboardId}', pathParams: ['dashboardId'], queryParams: [], hasBody: false },
-  deletePulseWebsitesWebsiteIdAlertsRuleId: { operationId: 'deletePulseWebsitesWebsiteIdAlertsRuleId', method: 'delete', path: '/api/pulse/websites/{websiteId}/alerts/{ruleId}', pathParams: ['websiteId', 'ruleId'], queryParams: [], hasBody: false },
-  deletePulseWebsitesWebsiteIdExperimentsExperimentId: { operationId: 'deletePulseWebsitesWebsiteIdExperimentsExperimentId', method: 'delete', path: '/api/pulse/websites/{websiteId}/experiments/{experimentId}', pathParams: ['websiteId', 'experimentId'], queryParams: [], hasBody: false },
-  deletePulseWebsitesWebsiteIdExportsJobId: { operationId: 'deletePulseWebsitesWebsiteIdExportsJobId', method: 'delete', path: '/api/pulse/websites/{websiteId}/exports/{jobId}', pathParams: ['websiteId', 'jobId'], queryParams: [], hasBody: false },
-  deletePulseWebsitesWebsiteIdPrivacyVisitor: { operationId: 'deletePulseWebsitesWebsiteIdPrivacyVisitor', method: 'delete', path: '/api/pulse/websites/{websiteId}/privacy/visitor', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  deletePulseWebsitesWebsiteIdReports: { operationId: 'deletePulseWebsitesWebsiteIdReports', method: 'delete', path: '/api/pulse/websites/{websiteId}/reports', pathParams: ['websiteId'], queryParams: [], hasBody: true },
-  deletePulseWebsitesWebsiteIdWebhooks: { operationId: 'deletePulseWebsitesWebsiteIdWebhooks', method: 'delete', path: '/api/pulse/websites/{websiteId}/webhooks', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseAudit: { operationId: 'getPulseAudit', method: 'get', path: '/api/pulse/audit', pathParams: [], queryParams: [], hasBody: false },
-  getPulseBadgeWebsiteId: { operationId: 'getPulseBadgeWebsiteId', method: 'get', path: '/api/pulse/badge/{websiteId}', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseDashboards: { operationId: 'getPulseDashboards', method: 'get', path: '/api/pulse/dashboards', pathParams: [], queryParams: [], hasBody: false },
-  getPulseDashboardsDashboardId: { operationId: 'getPulseDashboardsDashboardId', method: 'get', path: '/api/pulse/dashboards/{dashboardId}', pathParams: ['dashboardId'], queryParams: [], hasBody: false },
-  getPulseDashboardsDashboardIdData: { operationId: 'getPulseDashboardsDashboardIdData', method: 'get', path: '/api/pulse/dashboards/{dashboardId}/data', pathParams: ['dashboardId'], queryParams: [], hasBody: false },
-  getPulseExperimentsConfig: { operationId: 'getPulseExperimentsConfig', method: 'get', path: '/api/pulse/experiments/config', pathParams: [], queryParams: [], hasBody: false },
-  getPulseOnboarding: { operationId: 'getPulseOnboarding', method: 'get', path: '/api/pulse/onboarding', pathParams: [], queryParams: [], hasBody: false },
-  getPulseRollup: { operationId: 'getPulseRollup', method: 'get', path: '/api/pulse/rollup', pathParams: [], queryParams: [], hasBody: false },
-  getPulseScheduler: { operationId: 'getPulseScheduler', method: 'get', path: '/api/pulse/scheduler', pathParams: [], queryParams: [], hasBody: false },
-  getPulseSettings: { operationId: 'getPulseSettings', method: 'get', path: '/api/pulse/settings', pathParams: [], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdAlerts: { operationId: 'getPulseWebsitesWebsiteIdAlerts', method: 'get', path: '/api/pulse/websites/{websiteId}/alerts', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdAsk: { operationId: 'getPulseWebsitesWebsiteIdAsk', method: 'get', path: '/api/pulse/websites/{websiteId}/ask', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdEventsLive: { operationId: 'getPulseWebsitesWebsiteIdEventsLive', method: 'get', path: '/api/pulse/websites/{websiteId}/events/live', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdExperiments: { operationId: 'getPulseWebsitesWebsiteIdExperiments', method: 'get', path: '/api/pulse/websites/{websiteId}/experiments', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdExperimentsExperimentId: { operationId: 'getPulseWebsitesWebsiteIdExperimentsExperimentId', method: 'get', path: '/api/pulse/websites/{websiteId}/experiments/{experimentId}', pathParams: ['websiteId', 'experimentId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdExports: { operationId: 'getPulseWebsitesWebsiteIdExports', method: 'get', path: '/api/pulse/websites/{websiteId}/exports', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdImport: { operationId: 'getPulseWebsitesWebsiteIdImport', method: 'get', path: '/api/pulse/websites/{websiteId}/import', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdInsights: { operationId: 'getPulseWebsitesWebsiteIdInsights', method: 'get', path: '/api/pulse/websites/{websiteId}/insights', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdPrivacy: { operationId: 'getPulseWebsitesWebsiteIdPrivacy', method: 'get', path: '/api/pulse/websites/{websiteId}/privacy', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdPrivacyAudit: { operationId: 'getPulseWebsitesWebsiteIdPrivacyAudit', method: 'get', path: '/api/pulse/websites/{websiteId}/privacy/audit', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdPrivacyExport: { operationId: 'getPulseWebsitesWebsiteIdPrivacyExport', method: 'get', path: '/api/pulse/websites/{websiteId}/privacy/export', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdPrivacyVisitor: { operationId: 'getPulseWebsitesWebsiteIdPrivacyVisitor', method: 'get', path: '/api/pulse/websites/{websiteId}/privacy/visitor', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdQuality: { operationId: 'getPulseWebsitesWebsiteIdQuality', method: 'get', path: '/api/pulse/websites/{websiteId}/quality', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdReports: { operationId: 'getPulseWebsitesWebsiteIdReports', method: 'get', path: '/api/pulse/websites/{websiteId}/reports', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdRevenue: { operationId: 'getPulseWebsitesWebsiteIdRevenue', method: 'get', path: '/api/pulse/websites/{websiteId}/revenue', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdUptime: { operationId: 'getPulseWebsitesWebsiteIdUptime', method: 'get', path: '/api/pulse/websites/{websiteId}/uptime', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdVitals: { operationId: 'getPulseWebsitesWebsiteIdVitals', method: 'get', path: '/api/pulse/websites/{websiteId}/vitals', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdWebhooks: { operationId: 'getPulseWebsitesWebsiteIdWebhooks', method: 'get', path: '/api/pulse/websites/{websiteId}/webhooks', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  postPulseCronAlerts: { operationId: 'postPulseCronAlerts', method: 'post', path: '/api/pulse/cron/alerts', pathParams: [], queryParams: [], hasBody: true },
-  postPulseCronReports: { operationId: 'postPulseCronReports', method: 'post', path: '/api/pulse/cron/reports', pathParams: [], queryParams: [], hasBody: true },
-  postPulseCronUptime: { operationId: 'postPulseCronUptime', method: 'post', path: '/api/pulse/cron/uptime', pathParams: [], queryParams: [], hasBody: true },
-  postPulseDashboards: { operationId: 'postPulseDashboards', method: 'post', path: '/api/pulse/dashboards', pathParams: [], queryParams: [], hasBody: true },
-  postPulseScheduler: { operationId: 'postPulseScheduler', method: 'post', path: '/api/pulse/scheduler', pathParams: [], queryParams: [], hasBody: true },
-  postPulseSettingsTestEmail: { operationId: 'postPulseSettingsTestEmail', method: 'post', path: '/api/pulse/settings/test-email', pathParams: [], queryParams: [], hasBody: true },
-  postPulseWebsitesWebsiteIdAlerts: { operationId: 'postPulseWebsitesWebsiteIdAlerts', method: 'post', path: '/api/pulse/websites/{websiteId}/alerts', pathParams: ['websiteId'], queryParams: [], hasBody: true },
-  postPulseWebsitesWebsiteIdAsk: { operationId: 'postPulseWebsitesWebsiteIdAsk', method: 'post', path: '/api/pulse/websites/{websiteId}/ask', pathParams: ['websiteId'], queryParams: [], hasBody: true },
-  postPulseWebsitesWebsiteIdExperiments: { operationId: 'postPulseWebsitesWebsiteIdExperiments', method: 'post', path: '/api/pulse/websites/{websiteId}/experiments', pathParams: ['websiteId'], queryParams: [], hasBody: true },
-  postPulseWebsitesWebsiteIdExports: { operationId: 'postPulseWebsitesWebsiteIdExports', method: 'post', path: '/api/pulse/websites/{websiteId}/exports', pathParams: ['websiteId'], queryParams: [], hasBody: true },
-  postPulseWebsitesWebsiteIdExportsJobIdRun: { operationId: 'postPulseWebsitesWebsiteIdExportsJobIdRun', method: 'post', path: '/api/pulse/websites/{websiteId}/exports/{jobId}/run', pathParams: ['websiteId', 'jobId'], queryParams: [], hasBody: false },
-  postPulseWebsitesWebsiteIdImport: { operationId: 'postPulseWebsitesWebsiteIdImport', method: 'post', path: '/api/pulse/websites/{websiteId}/import', pathParams: ['websiteId'], queryParams: [], hasBody: true },
-  postPulseWebsitesWebsiteIdPrivacyCleanup: { operationId: 'postPulseWebsitesWebsiteIdPrivacyCleanup', method: 'post', path: '/api/pulse/websites/{websiteId}/privacy/cleanup', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  postPulseWebsitesWebsiteIdReports: { operationId: 'postPulseWebsitesWebsiteIdReports', method: 'post', path: '/api/pulse/websites/{websiteId}/reports', pathParams: ['websiteId'], queryParams: [], hasBody: true },
-  postPulseWebsitesWebsiteIdReportsScheduleIdSend: { operationId: 'postPulseWebsitesWebsiteIdReportsScheduleIdSend', method: 'post', path: '/api/pulse/websites/{websiteId}/reports/{scheduleId}/send', pathParams: ['websiteId', 'scheduleId'], queryParams: [], hasBody: false },
-  putPulseDashboardsDashboardId: { operationId: 'putPulseDashboardsDashboardId', method: 'put', path: '/api/pulse/dashboards/{dashboardId}', pathParams: ['dashboardId'], queryParams: [], hasBody: true },
-  putPulseOnboarding: { operationId: 'putPulseOnboarding', method: 'put', path: '/api/pulse/onboarding', pathParams: [], queryParams: [], hasBody: true },
-  putPulseScheduler: { operationId: 'putPulseScheduler', method: 'put', path: '/api/pulse/scheduler', pathParams: [], queryParams: [], hasBody: true },
-  putPulseSettings: { operationId: 'putPulseSettings', method: 'put', path: '/api/pulse/settings', pathParams: [], queryParams: [], hasBody: true },
-  putPulseWebsitesWebsiteIdAlerts: { operationId: 'putPulseWebsitesWebsiteIdAlerts', method: 'put', path: '/api/pulse/websites/{websiteId}/alerts', pathParams: ['websiteId'], queryParams: [], hasBody: true },
-  putPulseWebsitesWebsiteIdExperimentsExperimentId: { operationId: 'putPulseWebsitesWebsiteIdExperimentsExperimentId', method: 'put', path: '/api/pulse/websites/{websiteId}/experiments/{experimentId}', pathParams: ['websiteId', 'experimentId'], queryParams: [], hasBody: true },
-  putPulseWebsitesWebsiteIdExportsJobId: { operationId: 'putPulseWebsitesWebsiteIdExportsJobId', method: 'put', path: '/api/pulse/websites/{websiteId}/exports/{jobId}', pathParams: ['websiteId', 'jobId'], queryParams: [], hasBody: true },
-  putPulseWebsitesWebsiteIdPrivacy: { operationId: 'putPulseWebsitesWebsiteIdPrivacy', method: 'put', path: '/api/pulse/websites/{websiteId}/privacy', pathParams: ['websiteId'], queryParams: [], hasBody: true },
-  putPulseWebsitesWebsiteIdRevenue: { operationId: 'putPulseWebsitesWebsiteIdRevenue', method: 'put', path: '/api/pulse/websites/{websiteId}/revenue', pathParams: ['websiteId'], queryParams: [], hasBody: true },
-  putPulseWebsitesWebsiteIdUptime: { operationId: 'putPulseWebsitesWebsiteIdUptime', method: 'put', path: '/api/pulse/websites/{websiteId}/uptime', pathParams: ['websiteId'], queryParams: [], hasBody: true },
-  putPulseWebsitesWebsiteIdWebhooks: { operationId: 'putPulseWebsitesWebsiteIdWebhooks', method: 'put', path: '/api/pulse/websites/{websiteId}/webhooks', pathParams: ['websiteId'], queryParams: [], hasBody: true },
+  deleteVelvetraceDashboardsDashboardId: { operationId: 'deleteVelvetraceDashboardsDashboardId', method: 'delete', path: '/api/velvetrace/dashboards/{dashboardId}', pathParams: ['dashboardId'], queryParams: [], hasBody: false },
+  deleteVelvetraceWebsitesWebsiteIdAlertsRuleId: { operationId: 'deleteVelvetraceWebsitesWebsiteIdAlertsRuleId', method: 'delete', path: '/api/velvetrace/websites/{websiteId}/alerts/{ruleId}', pathParams: ['websiteId', 'ruleId'], queryParams: [], hasBody: false },
+  deleteVelvetraceWebsitesWebsiteIdExperimentsExperimentId: { operationId: 'deleteVelvetraceWebsitesWebsiteIdExperimentsExperimentId', method: 'delete', path: '/api/velvetrace/websites/{websiteId}/experiments/{experimentId}', pathParams: ['websiteId', 'experimentId'], queryParams: [], hasBody: false },
+  deleteVelvetraceWebsitesWebsiteIdExportsJobId: { operationId: 'deleteVelvetraceWebsitesWebsiteIdExportsJobId', method: 'delete', path: '/api/velvetrace/websites/{websiteId}/exports/{jobId}', pathParams: ['websiteId', 'jobId'], queryParams: [], hasBody: false },
+  deleteVelvetraceWebsitesWebsiteIdPrivacyVisitor: { operationId: 'deleteVelvetraceWebsitesWebsiteIdPrivacyVisitor', method: 'delete', path: '/api/velvetrace/websites/{websiteId}/privacy/visitor', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  deleteVelvetraceWebsitesWebsiteIdReports: { operationId: 'deleteVelvetraceWebsitesWebsiteIdReports', method: 'delete', path: '/api/velvetrace/websites/{websiteId}/reports', pathParams: ['websiteId'], queryParams: [], hasBody: true },
+  deleteVelvetraceWebsitesWebsiteIdWebhooks: { operationId: 'deleteVelvetraceWebsitesWebsiteIdWebhooks', method: 'delete', path: '/api/velvetrace/websites/{websiteId}/webhooks', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceAudit: { operationId: 'getVelvetraceAudit', method: 'get', path: '/api/velvetrace/audit', pathParams: [], queryParams: [], hasBody: false },
+  getVelvetraceBadgeWebsiteId: { operationId: 'getVelvetraceBadgeWebsiteId', method: 'get', path: '/api/velvetrace/badge/{websiteId}', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceDashboards: { operationId: 'getVelvetraceDashboards', method: 'get', path: '/api/velvetrace/dashboards', pathParams: [], queryParams: [], hasBody: false },
+  getVelvetraceDashboardsDashboardId: { operationId: 'getVelvetraceDashboardsDashboardId', method: 'get', path: '/api/velvetrace/dashboards/{dashboardId}', pathParams: ['dashboardId'], queryParams: [], hasBody: false },
+  getVelvetraceDashboardsDashboardIdData: { operationId: 'getVelvetraceDashboardsDashboardIdData', method: 'get', path: '/api/velvetrace/dashboards/{dashboardId}/data', pathParams: ['dashboardId'], queryParams: [], hasBody: false },
+  getVelvetraceExperimentsConfig: { operationId: 'getVelvetraceExperimentsConfig', method: 'get', path: '/api/velvetrace/experiments/config', pathParams: [], queryParams: [], hasBody: false },
+  getVelvetraceOnboarding: { operationId: 'getVelvetraceOnboarding', method: 'get', path: '/api/velvetrace/onboarding', pathParams: [], queryParams: [], hasBody: false },
+  getVelvetraceRollup: { operationId: 'getVelvetraceRollup', method: 'get', path: '/api/velvetrace/rollup', pathParams: [], queryParams: [], hasBody: false },
+  getVelvetraceScheduler: { operationId: 'getVelvetraceScheduler', method: 'get', path: '/api/velvetrace/scheduler', pathParams: [], queryParams: [], hasBody: false },
+  getVelvetraceSettings: { operationId: 'getVelvetraceSettings', method: 'get', path: '/api/velvetrace/settings', pathParams: [], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdAlerts: { operationId: 'getVelvetraceWebsitesWebsiteIdAlerts', method: 'get', path: '/api/velvetrace/websites/{websiteId}/alerts', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdAsk: { operationId: 'getVelvetraceWebsitesWebsiteIdAsk', method: 'get', path: '/api/velvetrace/websites/{websiteId}/ask', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdEventsLive: { operationId: 'getVelvetraceWebsitesWebsiteIdEventsLive', method: 'get', path: '/api/velvetrace/websites/{websiteId}/events/live', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdExperiments: { operationId: 'getVelvetraceWebsitesWebsiteIdExperiments', method: 'get', path: '/api/velvetrace/websites/{websiteId}/experiments', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdExperimentsExperimentId: { operationId: 'getVelvetraceWebsitesWebsiteIdExperimentsExperimentId', method: 'get', path: '/api/velvetrace/websites/{websiteId}/experiments/{experimentId}', pathParams: ['websiteId', 'experimentId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdExports: { operationId: 'getVelvetraceWebsitesWebsiteIdExports', method: 'get', path: '/api/velvetrace/websites/{websiteId}/exports', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdImport: { operationId: 'getVelvetraceWebsitesWebsiteIdImport', method: 'get', path: '/api/velvetrace/websites/{websiteId}/import', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdInsights: { operationId: 'getVelvetraceWebsitesWebsiteIdInsights', method: 'get', path: '/api/velvetrace/websites/{websiteId}/insights', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdPrivacy: { operationId: 'getVelvetraceWebsitesWebsiteIdPrivacy', method: 'get', path: '/api/velvetrace/websites/{websiteId}/privacy', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdPrivacyAudit: { operationId: 'getVelvetraceWebsitesWebsiteIdPrivacyAudit', method: 'get', path: '/api/velvetrace/websites/{websiteId}/privacy/audit', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdPrivacyExport: { operationId: 'getVelvetraceWebsitesWebsiteIdPrivacyExport', method: 'get', path: '/api/velvetrace/websites/{websiteId}/privacy/export', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdPrivacyVisitor: { operationId: 'getVelvetraceWebsitesWebsiteIdPrivacyVisitor', method: 'get', path: '/api/velvetrace/websites/{websiteId}/privacy/visitor', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdQuality: { operationId: 'getVelvetraceWebsitesWebsiteIdQuality', method: 'get', path: '/api/velvetrace/websites/{websiteId}/quality', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdReports: { operationId: 'getVelvetraceWebsitesWebsiteIdReports', method: 'get', path: '/api/velvetrace/websites/{websiteId}/reports', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdRevenue: { operationId: 'getVelvetraceWebsitesWebsiteIdRevenue', method: 'get', path: '/api/velvetrace/websites/{websiteId}/revenue', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdUptime: { operationId: 'getVelvetraceWebsitesWebsiteIdUptime', method: 'get', path: '/api/velvetrace/websites/{websiteId}/uptime', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdVitals: { operationId: 'getVelvetraceWebsitesWebsiteIdVitals', method: 'get', path: '/api/velvetrace/websites/{websiteId}/vitals', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdWebhooks: { operationId: 'getVelvetraceWebsitesWebsiteIdWebhooks', method: 'get', path: '/api/velvetrace/websites/{websiteId}/webhooks', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  postVelvetraceCronAlerts: { operationId: 'postVelvetraceCronAlerts', method: 'post', path: '/api/velvetrace/cron/alerts', pathParams: [], queryParams: [], hasBody: true },
+  postVelvetraceCronReports: { operationId: 'postVelvetraceCronReports', method: 'post', path: '/api/velvetrace/cron/reports', pathParams: [], queryParams: [], hasBody: true },
+  postVelvetraceCronUptime: { operationId: 'postVelvetraceCronUptime', method: 'post', path: '/api/velvetrace/cron/uptime', pathParams: [], queryParams: [], hasBody: true },
+  postVelvetraceDashboards: { operationId: 'postVelvetraceDashboards', method: 'post', path: '/api/velvetrace/dashboards', pathParams: [], queryParams: [], hasBody: true },
+  postVelvetraceScheduler: { operationId: 'postVelvetraceScheduler', method: 'post', path: '/api/velvetrace/scheduler', pathParams: [], queryParams: [], hasBody: true },
+  postVelvetraceSettingsTestEmail: { operationId: 'postVelvetraceSettingsTestEmail', method: 'post', path: '/api/velvetrace/settings/test-email', pathParams: [], queryParams: [], hasBody: true },
+  postVelvetraceWebsitesWebsiteIdAlerts: { operationId: 'postVelvetraceWebsitesWebsiteIdAlerts', method: 'post', path: '/api/velvetrace/websites/{websiteId}/alerts', pathParams: ['websiteId'], queryParams: [], hasBody: true },
+  postVelvetraceWebsitesWebsiteIdAsk: { operationId: 'postVelvetraceWebsitesWebsiteIdAsk', method: 'post', path: '/api/velvetrace/websites/{websiteId}/ask', pathParams: ['websiteId'], queryParams: [], hasBody: true },
+  postVelvetraceWebsitesWebsiteIdExperiments: { operationId: 'postVelvetraceWebsitesWebsiteIdExperiments', method: 'post', path: '/api/velvetrace/websites/{websiteId}/experiments', pathParams: ['websiteId'], queryParams: [], hasBody: true },
+  postVelvetraceWebsitesWebsiteIdExports: { operationId: 'postVelvetraceWebsitesWebsiteIdExports', method: 'post', path: '/api/velvetrace/websites/{websiteId}/exports', pathParams: ['websiteId'], queryParams: [], hasBody: true },
+  postVelvetraceWebsitesWebsiteIdExportsJobIdRun: { operationId: 'postVelvetraceWebsitesWebsiteIdExportsJobIdRun', method: 'post', path: '/api/velvetrace/websites/{websiteId}/exports/{jobId}/run', pathParams: ['websiteId', 'jobId'], queryParams: [], hasBody: false },
+  postVelvetraceWebsitesWebsiteIdImport: { operationId: 'postVelvetraceWebsitesWebsiteIdImport', method: 'post', path: '/api/velvetrace/websites/{websiteId}/import', pathParams: ['websiteId'], queryParams: [], hasBody: true },
+  postVelvetraceWebsitesWebsiteIdPrivacyCleanup: { operationId: 'postVelvetraceWebsitesWebsiteIdPrivacyCleanup', method: 'post', path: '/api/velvetrace/websites/{websiteId}/privacy/cleanup', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  postVelvetraceWebsitesWebsiteIdReports: { operationId: 'postVelvetraceWebsitesWebsiteIdReports', method: 'post', path: '/api/velvetrace/websites/{websiteId}/reports', pathParams: ['websiteId'], queryParams: [], hasBody: true },
+  postVelvetraceWebsitesWebsiteIdReportsScheduleIdSend: { operationId: 'postVelvetraceWebsitesWebsiteIdReportsScheduleIdSend', method: 'post', path: '/api/velvetrace/websites/{websiteId}/reports/{scheduleId}/send', pathParams: ['websiteId', 'scheduleId'], queryParams: [], hasBody: false },
+  putVelvetraceDashboardsDashboardId: { operationId: 'putVelvetraceDashboardsDashboardId', method: 'put', path: '/api/velvetrace/dashboards/{dashboardId}', pathParams: ['dashboardId'], queryParams: [], hasBody: true },
+  putVelvetraceOnboarding: { operationId: 'putVelvetraceOnboarding', method: 'put', path: '/api/velvetrace/onboarding', pathParams: [], queryParams: [], hasBody: true },
+  putVelvetraceScheduler: { operationId: 'putVelvetraceScheduler', method: 'put', path: '/api/velvetrace/scheduler', pathParams: [], queryParams: [], hasBody: true },
+  putVelvetraceSettings: { operationId: 'putVelvetraceSettings', method: 'put', path: '/api/velvetrace/settings', pathParams: [], queryParams: [], hasBody: true },
+  putVelvetraceWebsitesWebsiteIdAlerts: { operationId: 'putVelvetraceWebsitesWebsiteIdAlerts', method: 'put', path: '/api/velvetrace/websites/{websiteId}/alerts', pathParams: ['websiteId'], queryParams: [], hasBody: true },
+  putVelvetraceWebsitesWebsiteIdExperimentsExperimentId: { operationId: 'putVelvetraceWebsitesWebsiteIdExperimentsExperimentId', method: 'put', path: '/api/velvetrace/websites/{websiteId}/experiments/{experimentId}', pathParams: ['websiteId', 'experimentId'], queryParams: [], hasBody: true },
+  putVelvetraceWebsitesWebsiteIdExportsJobId: { operationId: 'putVelvetraceWebsitesWebsiteIdExportsJobId', method: 'put', path: '/api/velvetrace/websites/{websiteId}/exports/{jobId}', pathParams: ['websiteId', 'jobId'], queryParams: [], hasBody: true },
+  putVelvetraceWebsitesWebsiteIdPrivacy: { operationId: 'putVelvetraceWebsitesWebsiteIdPrivacy', method: 'put', path: '/api/velvetrace/websites/{websiteId}/privacy', pathParams: ['websiteId'], queryParams: [], hasBody: true },
+  putVelvetraceWebsitesWebsiteIdRevenue: { operationId: 'putVelvetraceWebsitesWebsiteIdRevenue', method: 'put', path: '/api/velvetrace/websites/{websiteId}/revenue', pathParams: ['websiteId'], queryParams: [], hasBody: true },
+  putVelvetraceWebsitesWebsiteIdUptime: { operationId: 'putVelvetraceWebsitesWebsiteIdUptime', method: 'put', path: '/api/velvetrace/websites/{websiteId}/uptime', pathParams: ['websiteId'], queryParams: [], hasBody: true },
+  putVelvetraceWebsitesWebsiteIdWebhooks: { operationId: 'putVelvetraceWebsitesWebsiteIdWebhooks', method: 'put', path: '/api/velvetrace/websites/{websiteId}/webhooks', pathParams: ['websiteId'], queryParams: [], hasBody: true },
   createTeam: { operationId: 'createTeam', method: 'post', path: '/api/teams', pathParams: [], queryParams: [], hasBody: true },
   createTeamUser: { operationId: 'createTeamUser', method: 'post', path: '/api/teams/{teamId}/users', pathParams: ['teamId'], queryParams: [], hasBody: true },
   deleteTeam: { operationId: 'deleteTeam', method: 'delete', path: '/api/teams/{teamId}', pathParams: ['teamId'], queryParams: [], hasBody: false },
@@ -256,29 +256,29 @@ export const operations = {
   getRealtime: { operationId: 'getRealtime', method: 'get', path: '/api/realtime/{websiteId}', pathParams: ['websiteId'], queryParams: ['timezone', 'unit', 'path', 'referrer', 'title', 'query', 'os', 'browser', 'device', 'country', 'region', 'city', 'tag', 'hostname', 'distinctId', 'language', 'event', 'utmSource', 'utmMedium', 'utmCampaign', 'utmContent', 'utmTerm', 'excludeBounce', 'segment', 'cohort', 'eventType', 'match'], hasBody: false },
   record: { operationId: 'record', method: 'post', path: '/api/record', pathParams: [], queryParams: [], hasBody: true },
   send: { operationId: 'send', method: 'post', path: '/api/send', pathParams: [], queryParams: [], hasBody: true },
-  putPulseWebsitesWebsiteIdReports: { operationId: 'putPulseWebsitesWebsiteIdReports', method: 'put', path: '/api/pulse/websites/{websiteId}/reports', pathParams: ['websiteId'], queryParams: [], hasBody: true },
-  getPulseWebsitesWebsiteIdReportsScheduleIdPreview: { operationId: 'getPulseWebsitesWebsiteIdReportsScheduleIdPreview', method: 'get', path: '/api/pulse/websites/{websiteId}/reports/{scheduleId}/preview', pathParams: ['websiteId', 'scheduleId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdAnomaly: { operationId: 'getPulseWebsitesWebsiteIdAnomaly', method: 'get', path: '/api/pulse/websites/{websiteId}/anomaly', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdExportsJobIdDownload: { operationId: 'getPulseWebsitesWebsiteIdExportsJobIdDownload', method: 'get', path: '/api/pulse/websites/{websiteId}/exports/{jobId}/download', pathParams: ['websiteId', 'jobId'], queryParams: ['file'], hasBody: false },
-  postPulseCronExports: { operationId: 'postPulseCronExports', method: 'post', path: '/api/pulse/cron/exports', pathParams: [], queryParams: [], hasBody: true },
-  getPulseWebsitesWebsiteIdBrokenPages: { operationId: 'getPulseWebsitesWebsiteIdBrokenPages', method: 'get', path: '/api/pulse/websites/{websiteId}/broken-pages', pathParams: ['websiteId'], queryParams: ['days'], hasBody: false },
-  getPulseWebsitesWebsiteIdCampaignLinks: { operationId: 'getPulseWebsitesWebsiteIdCampaignLinks', method: 'get', path: '/api/pulse/websites/{websiteId}/campaign-links', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  postPulseWebsitesWebsiteIdCampaignLinks: { operationId: 'postPulseWebsitesWebsiteIdCampaignLinks', method: 'post', path: '/api/pulse/websites/{websiteId}/campaign-links', pathParams: ['websiteId'], queryParams: [], hasBody: true },
-  deletePulseWebsitesWebsiteIdCampaignLinksLinkId: { operationId: 'deletePulseWebsitesWebsiteIdCampaignLinksLinkId', method: 'delete', path: '/api/pulse/websites/{websiteId}/campaign-links/{linkId}', pathParams: ['websiteId', 'linkId'], queryParams: [], hasBody: false },
-  getPulseCompareWebsites: { operationId: 'getPulseCompareWebsites', method: 'get', path: '/api/pulse/compare-websites', pathParams: [], queryParams: ['a', 'b', 'days'], hasBody: false },
-  getPulseWebsitesWebsiteIdBotFilter: { operationId: 'getPulseWebsitesWebsiteIdBotFilter', method: 'get', path: '/api/pulse/websites/{websiteId}/bot-filter', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  putPulseWebsitesWebsiteIdBotFilter: { operationId: 'putPulseWebsitesWebsiteIdBotFilter', method: 'put', path: '/api/pulse/websites/{websiteId}/bot-filter', pathParams: ['websiteId'], queryParams: [], hasBody: true },
-  getPulseWebsitesWebsiteIdDeployToken: { operationId: 'getPulseWebsitesWebsiteIdDeployToken', method: 'get', path: '/api/pulse/websites/{websiteId}/deploy-token', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  postPulseWebsitesWebsiteIdDeployToken: { operationId: 'postPulseWebsitesWebsiteIdDeployToken', method: 'post', path: '/api/pulse/websites/{websiteId}/deploy-token', pathParams: ['websiteId'], queryParams: [], hasBody: true },
-  deletePulseWebsitesWebsiteIdDeployToken: { operationId: 'deletePulseWebsitesWebsiteIdDeployToken', method: 'delete', path: '/api/pulse/websites/{websiteId}/deploy-token', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  postPulseWebsitesWebsiteIdDeployAnnotation: { operationId: 'postPulseWebsitesWebsiteIdDeployAnnotation', method: 'post', path: '/api/pulse/websites/{websiteId}/deploy-annotation', pathParams: ['websiteId'], queryParams: [], hasBody: true },
-  getPulseWebsitesWebsiteIdReportsScheduleIdPdf: { operationId: 'getPulseWebsitesWebsiteIdReportsScheduleIdPdf', method: 'get', path: '/api/pulse/websites/{websiteId}/reports/{scheduleId}/pdf', pathParams: ['websiteId', 'scheduleId'], queryParams: [], hasBody: false },
-  getPulseWebsitesWebsiteIdSearchKeywords: { operationId: 'getPulseWebsitesWebsiteIdSearchKeywords', method: 'get', path: '/api/pulse/websites/{websiteId}/search-keywords', pathParams: ['websiteId'], queryParams: ['days'], hasBody: false },
-  getPulseWebsitesWebsiteIdEngagement: { operationId: 'getPulseWebsitesWebsiteIdEngagement', method: 'get', path: '/api/pulse/websites/{websiteId}/engagement', pathParams: ['websiteId'], queryParams: ['days'], hasBody: false },
-  getPulseWebsitesWebsiteIdMonthlyCohorts: { operationId: 'getPulseWebsitesWebsiteIdMonthlyCohorts', method: 'get', path: '/api/pulse/websites/{websiteId}/monthly-cohorts', pathParams: ['websiteId'], queryParams: ['months'], hasBody: false },
+  putVelvetraceWebsitesWebsiteIdReports: { operationId: 'putVelvetraceWebsitesWebsiteIdReports', method: 'put', path: '/api/velvetrace/websites/{websiteId}/reports', pathParams: ['websiteId'], queryParams: [], hasBody: true },
+  getVelvetraceWebsitesWebsiteIdReportsScheduleIdPreview: { operationId: 'getVelvetraceWebsitesWebsiteIdReportsScheduleIdPreview', method: 'get', path: '/api/velvetrace/websites/{websiteId}/reports/{scheduleId}/preview', pathParams: ['websiteId', 'scheduleId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdAnomaly: { operationId: 'getVelvetraceWebsitesWebsiteIdAnomaly', method: 'get', path: '/api/velvetrace/websites/{websiteId}/anomaly', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdExportsJobIdDownload: { operationId: 'getVelvetraceWebsitesWebsiteIdExportsJobIdDownload', method: 'get', path: '/api/velvetrace/websites/{websiteId}/exports/{jobId}/download', pathParams: ['websiteId', 'jobId'], queryParams: ['file'], hasBody: false },
+  postVelvetraceCronExports: { operationId: 'postVelvetraceCronExports', method: 'post', path: '/api/velvetrace/cron/exports', pathParams: [], queryParams: [], hasBody: true },
+  getVelvetraceWebsitesWebsiteIdBrokenPages: { operationId: 'getVelvetraceWebsitesWebsiteIdBrokenPages', method: 'get', path: '/api/velvetrace/websites/{websiteId}/broken-pages', pathParams: ['websiteId'], queryParams: ['days'], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdCampaignLinks: { operationId: 'getVelvetraceWebsitesWebsiteIdCampaignLinks', method: 'get', path: '/api/velvetrace/websites/{websiteId}/campaign-links', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  postVelvetraceWebsitesWebsiteIdCampaignLinks: { operationId: 'postVelvetraceWebsitesWebsiteIdCampaignLinks', method: 'post', path: '/api/velvetrace/websites/{websiteId}/campaign-links', pathParams: ['websiteId'], queryParams: [], hasBody: true },
+  deleteVelvetraceWebsitesWebsiteIdCampaignLinksLinkId: { operationId: 'deleteVelvetraceWebsitesWebsiteIdCampaignLinksLinkId', method: 'delete', path: '/api/velvetrace/websites/{websiteId}/campaign-links/{linkId}', pathParams: ['websiteId', 'linkId'], queryParams: [], hasBody: false },
+  getVelvetraceCompareWebsites: { operationId: 'getVelvetraceCompareWebsites', method: 'get', path: '/api/velvetrace/compare-websites', pathParams: [], queryParams: ['a', 'b', 'days'], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdBotFilter: { operationId: 'getVelvetraceWebsitesWebsiteIdBotFilter', method: 'get', path: '/api/velvetrace/websites/{websiteId}/bot-filter', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  putVelvetraceWebsitesWebsiteIdBotFilter: { operationId: 'putVelvetraceWebsitesWebsiteIdBotFilter', method: 'put', path: '/api/velvetrace/websites/{websiteId}/bot-filter', pathParams: ['websiteId'], queryParams: [], hasBody: true },
+  getVelvetraceWebsitesWebsiteIdDeployToken: { operationId: 'getVelvetraceWebsitesWebsiteIdDeployToken', method: 'get', path: '/api/velvetrace/websites/{websiteId}/deploy-token', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  postVelvetraceWebsitesWebsiteIdDeployToken: { operationId: 'postVelvetraceWebsitesWebsiteIdDeployToken', method: 'post', path: '/api/velvetrace/websites/{websiteId}/deploy-token', pathParams: ['websiteId'], queryParams: [], hasBody: true },
+  deleteVelvetraceWebsitesWebsiteIdDeployToken: { operationId: 'deleteVelvetraceWebsitesWebsiteIdDeployToken', method: 'delete', path: '/api/velvetrace/websites/{websiteId}/deploy-token', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  postVelvetraceWebsitesWebsiteIdDeployAnnotation: { operationId: 'postVelvetraceWebsitesWebsiteIdDeployAnnotation', method: 'post', path: '/api/velvetrace/websites/{websiteId}/deploy-annotation', pathParams: ['websiteId'], queryParams: [], hasBody: true },
+  getVelvetraceWebsitesWebsiteIdReportsScheduleIdPdf: { operationId: 'getVelvetraceWebsitesWebsiteIdReportsScheduleIdPdf', method: 'get', path: '/api/velvetrace/websites/{websiteId}/reports/{scheduleId}/pdf', pathParams: ['websiteId', 'scheduleId'], queryParams: [], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdSearchKeywords: { operationId: 'getVelvetraceWebsitesWebsiteIdSearchKeywords', method: 'get', path: '/api/velvetrace/websites/{websiteId}/search-keywords', pathParams: ['websiteId'], queryParams: ['days'], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdEngagement: { operationId: 'getVelvetraceWebsitesWebsiteIdEngagement', method: 'get', path: '/api/velvetrace/websites/{websiteId}/engagement', pathParams: ['websiteId'], queryParams: ['days'], hasBody: false },
+  getVelvetraceWebsitesWebsiteIdMonthlyCohorts: { operationId: 'getVelvetraceWebsitesWebsiteIdMonthlyCohorts', method: 'get', path: '/api/velvetrace/websites/{websiteId}/monthly-cohorts', pathParams: ['websiteId'], queryParams: ['months'], hasBody: false },
   patchMyApiKey: { operationId: 'patchMyApiKey', method: 'patch', path: '/api/me/api-keys/{keyId}', pathParams: ['keyId'], queryParams: [], hasBody: true },
-  getPulseWebsitesWebsiteIdStatusPage: { operationId: 'getPulseWebsitesWebsiteIdStatusPage', method: 'get', path: '/api/pulse/websites/{websiteId}/status-page', pathParams: ['websiteId'], queryParams: [], hasBody: false },
-  putPulseWebsitesWebsiteIdStatusPage: { operationId: 'putPulseWebsitesWebsiteIdStatusPage', method: 'put', path: '/api/pulse/websites/{websiteId}/status-page', pathParams: ['websiteId'], queryParams: [], hasBody: true },
+  getVelvetraceWebsitesWebsiteIdStatusPage: { operationId: 'getVelvetraceWebsitesWebsiteIdStatusPage', method: 'get', path: '/api/velvetrace/websites/{websiteId}/status-page', pathParams: ['websiteId'], queryParams: [], hasBody: false },
+  putVelvetraceWebsitesWebsiteIdStatusPage: { operationId: 'putVelvetraceWebsitesWebsiteIdStatusPage', method: 'put', path: '/api/velvetrace/websites/{websiteId}/status-page', pathParams: ['websiteId'], queryParams: [], hasBody: true },
 } as const satisfies Record<string, OperationDefinition>;
 
 export type OperationId = keyof typeof operations;
@@ -706,270 +706,270 @@ export interface OperationTypes {
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  deletePulseDashboardsDashboardId: {
+  deleteVelvetraceDashboardsDashboardId: {
     parameters: { path: { dashboardId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  deletePulseWebsitesWebsiteIdAlertsRuleId: {
+  deleteVelvetraceWebsitesWebsiteIdAlertsRuleId: {
     parameters: { path: { websiteId: string; ruleId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  deletePulseWebsitesWebsiteIdExperimentsExperimentId: {
+  deleteVelvetraceWebsitesWebsiteIdExperimentsExperimentId: {
     parameters: { path: { websiteId: string; experimentId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  deletePulseWebsitesWebsiteIdExportsJobId: {
+  deleteVelvetraceWebsitesWebsiteIdExportsJobId: {
     parameters: { path: { websiteId: string; jobId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  deletePulseWebsitesWebsiteIdPrivacyVisitor: {
+  deleteVelvetraceWebsitesWebsiteIdPrivacyVisitor: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  deletePulseWebsitesWebsiteIdReports: {
+  deleteVelvetraceWebsitesWebsiteIdReports: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  deletePulseWebsitesWebsiteIdWebhooks: {
+  deleteVelvetraceWebsitesWebsiteIdWebhooks: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseAudit: {
+  getVelvetraceAudit: {
     parameters: { path: Record<string, never>; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseBadgeWebsiteId: {
+  getVelvetraceBadgeWebsiteId: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseDashboards: {
+  getVelvetraceDashboards: {
     parameters: { path: Record<string, never>; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseDashboardsDashboardId: {
+  getVelvetraceDashboardsDashboardId: {
     parameters: { path: { dashboardId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseDashboardsDashboardIdData: {
+  getVelvetraceDashboardsDashboardIdData: {
     parameters: { path: { dashboardId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseExperimentsConfig: {
+  getVelvetraceExperimentsConfig: {
     parameters: { path: Record<string, never>; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseOnboarding: {
+  getVelvetraceOnboarding: {
     parameters: { path: Record<string, never>; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseRollup: {
+  getVelvetraceRollup: {
     parameters: { path: Record<string, never>; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseScheduler: {
+  getVelvetraceScheduler: {
     parameters: { path: Record<string, never>; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseSettings: {
+  getVelvetraceSettings: {
     parameters: { path: Record<string, never>; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdAlerts: {
+  getVelvetraceWebsitesWebsiteIdAlerts: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdAsk: {
+  getVelvetraceWebsitesWebsiteIdAsk: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdEventsLive: {
+  getVelvetraceWebsitesWebsiteIdEventsLive: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdExperiments: {
+  getVelvetraceWebsitesWebsiteIdExperiments: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdExperimentsExperimentId: {
+  getVelvetraceWebsitesWebsiteIdExperimentsExperimentId: {
     parameters: { path: { websiteId: string; experimentId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdExports: {
+  getVelvetraceWebsitesWebsiteIdExports: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdImport: {
+  getVelvetraceWebsitesWebsiteIdImport: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdInsights: {
+  getVelvetraceWebsitesWebsiteIdInsights: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdPrivacy: {
+  getVelvetraceWebsitesWebsiteIdPrivacy: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdPrivacyAudit: {
+  getVelvetraceWebsitesWebsiteIdPrivacyAudit: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdPrivacyExport: {
+  getVelvetraceWebsitesWebsiteIdPrivacyExport: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdPrivacyVisitor: {
+  getVelvetraceWebsitesWebsiteIdPrivacyVisitor: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdQuality: {
+  getVelvetraceWebsitesWebsiteIdQuality: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdReports: {
+  getVelvetraceWebsitesWebsiteIdReports: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdRevenue: {
+  getVelvetraceWebsitesWebsiteIdRevenue: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdUptime: {
+  getVelvetraceWebsitesWebsiteIdUptime: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdVitals: {
+  getVelvetraceWebsitesWebsiteIdVitals: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdWebhooks: {
+  getVelvetraceWebsitesWebsiteIdWebhooks: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  postPulseCronAlerts: {
+  postVelvetraceCronAlerts: {
     parameters: { path: Record<string, never>; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  postPulseCronReports: {
+  postVelvetraceCronReports: {
     parameters: { path: Record<string, never>; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  postPulseCronUptime: {
+  postVelvetraceCronUptime: {
     parameters: { path: Record<string, never>; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  postPulseDashboards: {
+  postVelvetraceDashboards: {
     parameters: { path: Record<string, never>; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  postPulseScheduler: {
+  postVelvetraceScheduler: {
     parameters: { path: Record<string, never>; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  postPulseSettingsTestEmail: {
+  postVelvetraceSettingsTestEmail: {
     parameters: { path: Record<string, never>; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  postPulseWebsitesWebsiteIdAlerts: {
+  postVelvetraceWebsitesWebsiteIdAlerts: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  postPulseWebsitesWebsiteIdAsk: {
+  postVelvetraceWebsitesWebsiteIdAsk: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  postPulseWebsitesWebsiteIdExperiments: {
+  postVelvetraceWebsitesWebsiteIdExperiments: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  postPulseWebsitesWebsiteIdExports: {
+  postVelvetraceWebsitesWebsiteIdExports: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  postPulseWebsitesWebsiteIdExportsJobIdRun: {
+  postVelvetraceWebsitesWebsiteIdExportsJobIdRun: {
     parameters: { path: { websiteId: string; jobId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  postPulseWebsitesWebsiteIdImport: {
+  postVelvetraceWebsitesWebsiteIdImport: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  postPulseWebsitesWebsiteIdPrivacyCleanup: {
+  postVelvetraceWebsitesWebsiteIdPrivacyCleanup: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  postPulseWebsitesWebsiteIdReports: {
+  postVelvetraceWebsitesWebsiteIdReports: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  postPulseWebsitesWebsiteIdReportsScheduleIdSend: {
+  postVelvetraceWebsitesWebsiteIdReportsScheduleIdSend: {
     parameters: { path: { websiteId: string; scheduleId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  putPulseDashboardsDashboardId: {
+  putVelvetraceDashboardsDashboardId: {
     parameters: { path: { dashboardId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  putPulseOnboarding: {
+  putVelvetraceOnboarding: {
     parameters: { path: Record<string, never>; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  putPulseScheduler: {
+  putVelvetraceScheduler: {
     parameters: { path: Record<string, never>; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  putPulseSettings: {
+  putVelvetraceSettings: {
     parameters: { path: Record<string, never>; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  putPulseWebsitesWebsiteIdAlerts: {
+  putVelvetraceWebsitesWebsiteIdAlerts: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  putPulseWebsitesWebsiteIdExperimentsExperimentId: {
+  putVelvetraceWebsitesWebsiteIdExperimentsExperimentId: {
     parameters: { path: { websiteId: string; experimentId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  putPulseWebsitesWebsiteIdExportsJobId: {
+  putVelvetraceWebsitesWebsiteIdExportsJobId: {
     parameters: { path: { websiteId: string; jobId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  putPulseWebsitesWebsiteIdPrivacy: {
+  putVelvetraceWebsitesWebsiteIdPrivacy: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  putPulseWebsitesWebsiteIdRevenue: {
+  putVelvetraceWebsitesWebsiteIdRevenue: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  putPulseWebsitesWebsiteIdUptime: {
+  putVelvetraceWebsitesWebsiteIdUptime: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  putPulseWebsitesWebsiteIdWebhooks: {
+  putVelvetraceWebsitesWebsiteIdWebhooks: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
@@ -1290,89 +1290,89 @@ export interface OperationTypes {
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  putPulseWebsitesWebsiteIdReports: {
+  putVelvetraceWebsitesWebsiteIdReports: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdReportsScheduleIdPreview: {
+  getVelvetraceWebsitesWebsiteIdReportsScheduleIdPreview: {
     parameters: { path: { websiteId: string; scheduleId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdAnomaly: {
+  getVelvetraceWebsitesWebsiteIdAnomaly: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdExportsJobIdDownload: {
+  getVelvetraceWebsitesWebsiteIdExportsJobIdDownload: {
     parameters: { path: { websiteId: string; jobId: string }; query: { file?: QueryValue } };
     responses: { 200: unknown };
   };
-  postPulseCronExports: {
+  postVelvetraceCronExports: {
     parameters: { path: Record<string, never>; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdBrokenPages: {
+  getVelvetraceWebsitesWebsiteIdBrokenPages: {
     parameters: { path: { websiteId: string }; query: { days?: QueryValue } };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdCampaignLinks: {
+  getVelvetraceWebsitesWebsiteIdCampaignLinks: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  postPulseWebsitesWebsiteIdCampaignLinks: {
+  postVelvetraceWebsitesWebsiteIdCampaignLinks: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  deletePulseWebsitesWebsiteIdCampaignLinksLinkId: {
+  deleteVelvetraceWebsitesWebsiteIdCampaignLinksLinkId: {
     parameters: { path: { websiteId: string; linkId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseCompareWebsites: {
+  getVelvetraceCompareWebsites: {
     parameters: { path: Record<string, never>; query: { a?: QueryValue; b?: QueryValue; days?: QueryValue } };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdBotFilter: {
+  getVelvetraceWebsitesWebsiteIdBotFilter: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  putPulseWebsitesWebsiteIdBotFilter: {
-    parameters: { path: { websiteId: string }; query: Record<string, never> };
-    requestBody: Record<string, unknown>;
-    responses: { 200: unknown };
-  };
-  getPulseWebsitesWebsiteIdDeployToken: {
-    parameters: { path: { websiteId: string }; query: Record<string, never> };
-    responses: { 200: unknown };
-  };
-  postPulseWebsitesWebsiteIdDeployToken: {
+  putVelvetraceWebsitesWebsiteIdBotFilter: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  deletePulseWebsitesWebsiteIdDeployToken: {
+  getVelvetraceWebsitesWebsiteIdDeployToken: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  postPulseWebsitesWebsiteIdDeployAnnotation: {
+  postVelvetraceWebsitesWebsiteIdDeployToken: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdReportsScheduleIdPdf: {
+  deleteVelvetraceWebsitesWebsiteIdDeployToken: {
+    parameters: { path: { websiteId: string }; query: Record<string, never> };
+    responses: { 200: unknown };
+  };
+  postVelvetraceWebsitesWebsiteIdDeployAnnotation: {
+    parameters: { path: { websiteId: string }; query: Record<string, never> };
+    requestBody: Record<string, unknown>;
+    responses: { 200: unknown };
+  };
+  getVelvetraceWebsitesWebsiteIdReportsScheduleIdPdf: {
     parameters: { path: { websiteId: string; scheduleId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdSearchKeywords: {
+  getVelvetraceWebsitesWebsiteIdSearchKeywords: {
     parameters: { path: { websiteId: string }; query: { days?: QueryValue } };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdEngagement: {
+  getVelvetraceWebsitesWebsiteIdEngagement: {
     parameters: { path: { websiteId: string }; query: { days?: QueryValue } };
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdMonthlyCohorts: {
+  getVelvetraceWebsitesWebsiteIdMonthlyCohorts: {
     parameters: { path: { websiteId: string }; query: { months?: QueryValue } };
     responses: { 200: unknown };
   };
@@ -1381,11 +1381,11 @@ export interface OperationTypes {
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
   };
-  getPulseWebsitesWebsiteIdStatusPage: {
+  getVelvetraceWebsitesWebsiteIdStatusPage: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     responses: { 200: unknown };
   };
-  putPulseWebsitesWebsiteIdStatusPage: {
+  putVelvetraceWebsitesWebsiteIdStatusPage: {
     parameters: { path: { websiteId: string }; query: Record<string, never> };
     requestBody: Record<string, unknown>;
     responses: { 200: unknown };
@@ -1661,141 +1661,141 @@ export interface paths {
   '/api/websites/{websiteId}/transfer': {
     post: OperationTypes['transferWebsite'];
   };
-  '/api/pulse/dashboards/{dashboardId}': {
-    delete: OperationTypes['deletePulseDashboardsDashboardId'];
-    get: OperationTypes['getPulseDashboardsDashboardId'];
-    put: OperationTypes['putPulseDashboardsDashboardId'];
+  '/api/velvetrace/dashboards/{dashboardId}': {
+    delete: OperationTypes['deleteVelvetraceDashboardsDashboardId'];
+    get: OperationTypes['getVelvetraceDashboardsDashboardId'];
+    put: OperationTypes['putVelvetraceDashboardsDashboardId'];
   };
-  '/api/pulse/websites/{websiteId}/alerts/{ruleId}': {
-    delete: OperationTypes['deletePulseWebsitesWebsiteIdAlertsRuleId'];
+  '/api/velvetrace/websites/{websiteId}/alerts/{ruleId}': {
+    delete: OperationTypes['deleteVelvetraceWebsitesWebsiteIdAlertsRuleId'];
   };
-  '/api/pulse/websites/{websiteId}/experiments/{experimentId}': {
-    delete: OperationTypes['deletePulseWebsitesWebsiteIdExperimentsExperimentId'];
-    get: OperationTypes['getPulseWebsitesWebsiteIdExperimentsExperimentId'];
-    put: OperationTypes['putPulseWebsitesWebsiteIdExperimentsExperimentId'];
+  '/api/velvetrace/websites/{websiteId}/experiments/{experimentId}': {
+    delete: OperationTypes['deleteVelvetraceWebsitesWebsiteIdExperimentsExperimentId'];
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdExperimentsExperimentId'];
+    put: OperationTypes['putVelvetraceWebsitesWebsiteIdExperimentsExperimentId'];
   };
-  '/api/pulse/websites/{websiteId}/exports/{jobId}': {
-    delete: OperationTypes['deletePulseWebsitesWebsiteIdExportsJobId'];
-    put: OperationTypes['putPulseWebsitesWebsiteIdExportsJobId'];
+  '/api/velvetrace/websites/{websiteId}/exports/{jobId}': {
+    delete: OperationTypes['deleteVelvetraceWebsitesWebsiteIdExportsJobId'];
+    put: OperationTypes['putVelvetraceWebsitesWebsiteIdExportsJobId'];
   };
-  '/api/pulse/websites/{websiteId}/privacy/visitor': {
-    delete: OperationTypes['deletePulseWebsitesWebsiteIdPrivacyVisitor'];
-    get: OperationTypes['getPulseWebsitesWebsiteIdPrivacyVisitor'];
+  '/api/velvetrace/websites/{websiteId}/privacy/visitor': {
+    delete: OperationTypes['deleteVelvetraceWebsitesWebsiteIdPrivacyVisitor'];
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdPrivacyVisitor'];
   };
-  '/api/pulse/websites/{websiteId}/reports': {
-    delete: OperationTypes['deletePulseWebsitesWebsiteIdReports'];
-    get: OperationTypes['getPulseWebsitesWebsiteIdReports'];
-    post: OperationTypes['postPulseWebsitesWebsiteIdReports'];
-    put: OperationTypes['putPulseWebsitesWebsiteIdReports'];
+  '/api/velvetrace/websites/{websiteId}/reports': {
+    delete: OperationTypes['deleteVelvetraceWebsitesWebsiteIdReports'];
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdReports'];
+    post: OperationTypes['postVelvetraceWebsitesWebsiteIdReports'];
+    put: OperationTypes['putVelvetraceWebsitesWebsiteIdReports'];
   };
-  '/api/pulse/websites/{websiteId}/webhooks': {
-    delete: OperationTypes['deletePulseWebsitesWebsiteIdWebhooks'];
-    get: OperationTypes['getPulseWebsitesWebsiteIdWebhooks'];
-    put: OperationTypes['putPulseWebsitesWebsiteIdWebhooks'];
+  '/api/velvetrace/websites/{websiteId}/webhooks': {
+    delete: OperationTypes['deleteVelvetraceWebsitesWebsiteIdWebhooks'];
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdWebhooks'];
+    put: OperationTypes['putVelvetraceWebsitesWebsiteIdWebhooks'];
   };
-  '/api/pulse/audit': {
-    get: OperationTypes['getPulseAudit'];
+  '/api/velvetrace/audit': {
+    get: OperationTypes['getVelvetraceAudit'];
   };
-  '/api/pulse/badge/{websiteId}': {
-    get: OperationTypes['getPulseBadgeWebsiteId'];
+  '/api/velvetrace/badge/{websiteId}': {
+    get: OperationTypes['getVelvetraceBadgeWebsiteId'];
   };
-  '/api/pulse/dashboards': {
-    get: OperationTypes['getPulseDashboards'];
-    post: OperationTypes['postPulseDashboards'];
+  '/api/velvetrace/dashboards': {
+    get: OperationTypes['getVelvetraceDashboards'];
+    post: OperationTypes['postVelvetraceDashboards'];
   };
-  '/api/pulse/dashboards/{dashboardId}/data': {
-    get: OperationTypes['getPulseDashboardsDashboardIdData'];
+  '/api/velvetrace/dashboards/{dashboardId}/data': {
+    get: OperationTypes['getVelvetraceDashboardsDashboardIdData'];
   };
-  '/api/pulse/experiments/config': {
-    get: OperationTypes['getPulseExperimentsConfig'];
+  '/api/velvetrace/experiments/config': {
+    get: OperationTypes['getVelvetraceExperimentsConfig'];
   };
-  '/api/pulse/onboarding': {
-    get: OperationTypes['getPulseOnboarding'];
-    put: OperationTypes['putPulseOnboarding'];
+  '/api/velvetrace/onboarding': {
+    get: OperationTypes['getVelvetraceOnboarding'];
+    put: OperationTypes['putVelvetraceOnboarding'];
   };
-  '/api/pulse/rollup': {
-    get: OperationTypes['getPulseRollup'];
+  '/api/velvetrace/rollup': {
+    get: OperationTypes['getVelvetraceRollup'];
   };
-  '/api/pulse/scheduler': {
-    get: OperationTypes['getPulseScheduler'];
-    post: OperationTypes['postPulseScheduler'];
-    put: OperationTypes['putPulseScheduler'];
+  '/api/velvetrace/scheduler': {
+    get: OperationTypes['getVelvetraceScheduler'];
+    post: OperationTypes['postVelvetraceScheduler'];
+    put: OperationTypes['putVelvetraceScheduler'];
   };
-  '/api/pulse/settings': {
-    get: OperationTypes['getPulseSettings'];
-    put: OperationTypes['putPulseSettings'];
+  '/api/velvetrace/settings': {
+    get: OperationTypes['getVelvetraceSettings'];
+    put: OperationTypes['putVelvetraceSettings'];
   };
-  '/api/pulse/websites/{websiteId}/alerts': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdAlerts'];
-    post: OperationTypes['postPulseWebsitesWebsiteIdAlerts'];
-    put: OperationTypes['putPulseWebsitesWebsiteIdAlerts'];
+  '/api/velvetrace/websites/{websiteId}/alerts': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdAlerts'];
+    post: OperationTypes['postVelvetraceWebsitesWebsiteIdAlerts'];
+    put: OperationTypes['putVelvetraceWebsitesWebsiteIdAlerts'];
   };
-  '/api/pulse/websites/{websiteId}/ask': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdAsk'];
-    post: OperationTypes['postPulseWebsitesWebsiteIdAsk'];
+  '/api/velvetrace/websites/{websiteId}/ask': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdAsk'];
+    post: OperationTypes['postVelvetraceWebsitesWebsiteIdAsk'];
   };
-  '/api/pulse/websites/{websiteId}/events/live': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdEventsLive'];
+  '/api/velvetrace/websites/{websiteId}/events/live': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdEventsLive'];
   };
-  '/api/pulse/websites/{websiteId}/experiments': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdExperiments'];
-    post: OperationTypes['postPulseWebsitesWebsiteIdExperiments'];
+  '/api/velvetrace/websites/{websiteId}/experiments': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdExperiments'];
+    post: OperationTypes['postVelvetraceWebsitesWebsiteIdExperiments'];
   };
-  '/api/pulse/websites/{websiteId}/exports': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdExports'];
-    post: OperationTypes['postPulseWebsitesWebsiteIdExports'];
+  '/api/velvetrace/websites/{websiteId}/exports': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdExports'];
+    post: OperationTypes['postVelvetraceWebsitesWebsiteIdExports'];
   };
-  '/api/pulse/websites/{websiteId}/import': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdImport'];
-    post: OperationTypes['postPulseWebsitesWebsiteIdImport'];
+  '/api/velvetrace/websites/{websiteId}/import': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdImport'];
+    post: OperationTypes['postVelvetraceWebsitesWebsiteIdImport'];
   };
-  '/api/pulse/websites/{websiteId}/insights': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdInsights'];
+  '/api/velvetrace/websites/{websiteId}/insights': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdInsights'];
   };
-  '/api/pulse/websites/{websiteId}/privacy': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdPrivacy'];
-    put: OperationTypes['putPulseWebsitesWebsiteIdPrivacy'];
+  '/api/velvetrace/websites/{websiteId}/privacy': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdPrivacy'];
+    put: OperationTypes['putVelvetraceWebsitesWebsiteIdPrivacy'];
   };
-  '/api/pulse/websites/{websiteId}/privacy/audit': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdPrivacyAudit'];
+  '/api/velvetrace/websites/{websiteId}/privacy/audit': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdPrivacyAudit'];
   };
-  '/api/pulse/websites/{websiteId}/privacy/export': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdPrivacyExport'];
+  '/api/velvetrace/websites/{websiteId}/privacy/export': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdPrivacyExport'];
   };
-  '/api/pulse/websites/{websiteId}/quality': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdQuality'];
+  '/api/velvetrace/websites/{websiteId}/quality': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdQuality'];
   };
-  '/api/pulse/websites/{websiteId}/revenue': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdRevenue'];
-    put: OperationTypes['putPulseWebsitesWebsiteIdRevenue'];
+  '/api/velvetrace/websites/{websiteId}/revenue': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdRevenue'];
+    put: OperationTypes['putVelvetraceWebsitesWebsiteIdRevenue'];
   };
-  '/api/pulse/websites/{websiteId}/uptime': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdUptime'];
-    put: OperationTypes['putPulseWebsitesWebsiteIdUptime'];
+  '/api/velvetrace/websites/{websiteId}/uptime': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdUptime'];
+    put: OperationTypes['putVelvetraceWebsitesWebsiteIdUptime'];
   };
-  '/api/pulse/websites/{websiteId}/vitals': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdVitals'];
+  '/api/velvetrace/websites/{websiteId}/vitals': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdVitals'];
   };
-  '/api/pulse/cron/alerts': {
-    post: OperationTypes['postPulseCronAlerts'];
+  '/api/velvetrace/cron/alerts': {
+    post: OperationTypes['postVelvetraceCronAlerts'];
   };
-  '/api/pulse/cron/reports': {
-    post: OperationTypes['postPulseCronReports'];
+  '/api/velvetrace/cron/reports': {
+    post: OperationTypes['postVelvetraceCronReports'];
   };
-  '/api/pulse/cron/uptime': {
-    post: OperationTypes['postPulseCronUptime'];
+  '/api/velvetrace/cron/uptime': {
+    post: OperationTypes['postVelvetraceCronUptime'];
   };
-  '/api/pulse/settings/test-email': {
-    post: OperationTypes['postPulseSettingsTestEmail'];
+  '/api/velvetrace/settings/test-email': {
+    post: OperationTypes['postVelvetraceSettingsTestEmail'];
   };
-  '/api/pulse/websites/{websiteId}/exports/{jobId}/run': {
-    post: OperationTypes['postPulseWebsitesWebsiteIdExportsJobIdRun'];
+  '/api/velvetrace/websites/{websiteId}/exports/{jobId}/run': {
+    post: OperationTypes['postVelvetraceWebsitesWebsiteIdExportsJobIdRun'];
   };
-  '/api/pulse/websites/{websiteId}/privacy/cleanup': {
-    post: OperationTypes['postPulseWebsitesWebsiteIdPrivacyCleanup'];
+  '/api/velvetrace/websites/{websiteId}/privacy/cleanup': {
+    post: OperationTypes['postVelvetraceWebsitesWebsiteIdPrivacyCleanup'];
   };
-  '/api/pulse/websites/{websiteId}/reports/{scheduleId}/send': {
-    post: OperationTypes['postPulseWebsitesWebsiteIdReportsScheduleIdSend'];
+  '/api/velvetrace/websites/{websiteId}/reports/{scheduleId}/send': {
+    post: OperationTypes['postVelvetraceWebsitesWebsiteIdReportsScheduleIdSend'];
   };
   '/api/teams': {
     post: OperationTypes['createTeam'];
@@ -1968,58 +1968,58 @@ export interface paths {
   '/api/send': {
     post: OperationTypes['send'];
   };
-  '/api/pulse/websites/{websiteId}/reports/{scheduleId}/preview': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdReportsScheduleIdPreview'];
+  '/api/velvetrace/websites/{websiteId}/reports/{scheduleId}/preview': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdReportsScheduleIdPreview'];
   };
-  '/api/pulse/websites/{websiteId}/anomaly': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdAnomaly'];
+  '/api/velvetrace/websites/{websiteId}/anomaly': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdAnomaly'];
   };
-  '/api/pulse/websites/{websiteId}/exports/{jobId}/download': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdExportsJobIdDownload'];
+  '/api/velvetrace/websites/{websiteId}/exports/{jobId}/download': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdExportsJobIdDownload'];
   };
-  '/api/pulse/cron/exports': {
-    post: OperationTypes['postPulseCronExports'];
+  '/api/velvetrace/cron/exports': {
+    post: OperationTypes['postVelvetraceCronExports'];
   };
-  '/api/pulse/websites/{websiteId}/broken-pages': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdBrokenPages'];
+  '/api/velvetrace/websites/{websiteId}/broken-pages': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdBrokenPages'];
   };
-  '/api/pulse/websites/{websiteId}/campaign-links': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdCampaignLinks'];
-    post: OperationTypes['postPulseWebsitesWebsiteIdCampaignLinks'];
+  '/api/velvetrace/websites/{websiteId}/campaign-links': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdCampaignLinks'];
+    post: OperationTypes['postVelvetraceWebsitesWebsiteIdCampaignLinks'];
   };
-  '/api/pulse/websites/{websiteId}/campaign-links/{linkId}': {
-    delete: OperationTypes['deletePulseWebsitesWebsiteIdCampaignLinksLinkId'];
+  '/api/velvetrace/websites/{websiteId}/campaign-links/{linkId}': {
+    delete: OperationTypes['deleteVelvetraceWebsitesWebsiteIdCampaignLinksLinkId'];
   };
-  '/api/pulse/compare-websites': {
-    get: OperationTypes['getPulseCompareWebsites'];
+  '/api/velvetrace/compare-websites': {
+    get: OperationTypes['getVelvetraceCompareWebsites'];
   };
-  '/api/pulse/websites/{websiteId}/bot-filter': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdBotFilter'];
-    put: OperationTypes['putPulseWebsitesWebsiteIdBotFilter'];
+  '/api/velvetrace/websites/{websiteId}/bot-filter': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdBotFilter'];
+    put: OperationTypes['putVelvetraceWebsitesWebsiteIdBotFilter'];
   };
-  '/api/pulse/websites/{websiteId}/deploy-token': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdDeployToken'];
-    post: OperationTypes['postPulseWebsitesWebsiteIdDeployToken'];
-    delete: OperationTypes['deletePulseWebsitesWebsiteIdDeployToken'];
+  '/api/velvetrace/websites/{websiteId}/deploy-token': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdDeployToken'];
+    post: OperationTypes['postVelvetraceWebsitesWebsiteIdDeployToken'];
+    delete: OperationTypes['deleteVelvetraceWebsitesWebsiteIdDeployToken'];
   };
-  '/api/pulse/websites/{websiteId}/deploy-annotation': {
-    post: OperationTypes['postPulseWebsitesWebsiteIdDeployAnnotation'];
+  '/api/velvetrace/websites/{websiteId}/deploy-annotation': {
+    post: OperationTypes['postVelvetraceWebsitesWebsiteIdDeployAnnotation'];
   };
-  '/api/pulse/websites/{websiteId}/reports/{scheduleId}/pdf': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdReportsScheduleIdPdf'];
+  '/api/velvetrace/websites/{websiteId}/reports/{scheduleId}/pdf': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdReportsScheduleIdPdf'];
   };
-  '/api/pulse/websites/{websiteId}/search-keywords': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdSearchKeywords'];
+  '/api/velvetrace/websites/{websiteId}/search-keywords': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdSearchKeywords'];
   };
-  '/api/pulse/websites/{websiteId}/engagement': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdEngagement'];
+  '/api/velvetrace/websites/{websiteId}/engagement': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdEngagement'];
   };
-  '/api/pulse/websites/{websiteId}/monthly-cohorts': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdMonthlyCohorts'];
+  '/api/velvetrace/websites/{websiteId}/monthly-cohorts': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdMonthlyCohorts'];
   };
-  '/api/pulse/websites/{websiteId}/status-page': {
-    get: OperationTypes['getPulseWebsitesWebsiteIdStatusPage'];
-    put: OperationTypes['putPulseWebsitesWebsiteIdStatusPage'];
+  '/api/velvetrace/websites/{websiteId}/status-page': {
+    get: OperationTypes['getVelvetraceWebsitesWebsiteIdStatusPage'];
+    put: OperationTypes['putVelvetraceWebsitesWebsiteIdStatusPage'];
   };
 }
 
@@ -4270,299 +4270,299 @@ export interface UpdateWebsiteSegmentInput {
   [key: string]: unknown;
 }
 
-export interface DeletePulseDashboardsDashboardIdInput {
+export interface DeleteVelvetraceDashboardsDashboardIdInput {
   dashboardId: string;
   [key: string]: unknown;
 }
 
-export interface DeletePulseWebsitesWebsiteIdAlertsRuleIdInput {
+export interface DeleteVelvetraceWebsitesWebsiteIdAlertsRuleIdInput {
   websiteId: string;
   ruleId: string;
   [key: string]: unknown;
 }
 
-export interface DeletePulseWebsitesWebsiteIdExperimentsExperimentIdInput {
+export interface DeleteVelvetraceWebsitesWebsiteIdExperimentsExperimentIdInput {
   websiteId: string;
   experimentId: string;
   [key: string]: unknown;
 }
 
-export interface DeletePulseWebsitesWebsiteIdExportsJobIdInput {
+export interface DeleteVelvetraceWebsitesWebsiteIdExportsJobIdInput {
   websiteId: string;
   jobId: string;
   [key: string]: unknown;
 }
 
-export interface DeletePulseWebsitesWebsiteIdPrivacyVisitorInput {
+export interface DeleteVelvetraceWebsitesWebsiteIdPrivacyVisitorInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface DeletePulseWebsitesWebsiteIdReportsInput {
+export interface DeleteVelvetraceWebsitesWebsiteIdReportsInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface DeletePulseWebsitesWebsiteIdWebhooksInput {
+export interface DeleteVelvetraceWebsitesWebsiteIdWebhooksInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseAuditInput {
+export interface GetVelvetraceAuditInput {
   [key: string]: unknown;
 }
 
-export interface GetPulseBadgeWebsiteIdInput {
+export interface GetVelvetraceBadgeWebsiteIdInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseDashboardsInput {
+export interface GetVelvetraceDashboardsInput {
   [key: string]: unknown;
 }
 
-export interface GetPulseDashboardsDashboardIdInput {
+export interface GetVelvetraceDashboardsDashboardIdInput {
   dashboardId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseDashboardsDashboardIdDataInput {
+export interface GetVelvetraceDashboardsDashboardIdDataInput {
   dashboardId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseExperimentsConfigInput {
+export interface GetVelvetraceExperimentsConfigInput {
   [key: string]: unknown;
 }
 
-export interface GetPulseOnboardingInput {
+export interface GetVelvetraceOnboardingInput {
   [key: string]: unknown;
 }
 
-export interface GetPulseRollupInput {
+export interface GetVelvetraceRollupInput {
   [key: string]: unknown;
 }
 
-export interface GetPulseSchedulerInput {
+export interface GetVelvetraceSchedulerInput {
   [key: string]: unknown;
 }
 
-export interface GetPulseSettingsInput {
+export interface GetVelvetraceSettingsInput {
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdAlertsInput {
+export interface GetVelvetraceWebsitesWebsiteIdAlertsInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdAskInput {
+export interface GetVelvetraceWebsitesWebsiteIdAskInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdEventsLiveInput {
+export interface GetVelvetraceWebsitesWebsiteIdEventsLiveInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdExperimentsInput {
+export interface GetVelvetraceWebsitesWebsiteIdExperimentsInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdExperimentsExperimentIdInput {
+export interface GetVelvetraceWebsitesWebsiteIdExperimentsExperimentIdInput {
   websiteId: string;
   experimentId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdExportsInput {
+export interface GetVelvetraceWebsitesWebsiteIdExportsInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdImportInput {
+export interface GetVelvetraceWebsitesWebsiteIdImportInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdInsightsInput {
+export interface GetVelvetraceWebsitesWebsiteIdInsightsInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdPrivacyInput {
+export interface GetVelvetraceWebsitesWebsiteIdPrivacyInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdPrivacyAuditInput {
+export interface GetVelvetraceWebsitesWebsiteIdPrivacyAuditInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdPrivacyExportInput {
+export interface GetVelvetraceWebsitesWebsiteIdPrivacyExportInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdPrivacyVisitorInput {
+export interface GetVelvetraceWebsitesWebsiteIdPrivacyVisitorInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdQualityInput {
+export interface GetVelvetraceWebsitesWebsiteIdQualityInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdReportsInput {
+export interface GetVelvetraceWebsitesWebsiteIdReportsInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdRevenueInput {
+export interface GetVelvetraceWebsitesWebsiteIdRevenueInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdUptimeInput {
+export interface GetVelvetraceWebsitesWebsiteIdUptimeInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdVitalsInput {
+export interface GetVelvetraceWebsitesWebsiteIdVitalsInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdWebhooksInput {
+export interface GetVelvetraceWebsitesWebsiteIdWebhooksInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface PostPulseCronAlertsInput {
+export interface PostVelvetraceCronAlertsInput {
   [key: string]: unknown;
 }
 
-export interface PostPulseCronReportsInput {
+export interface PostVelvetraceCronReportsInput {
   [key: string]: unknown;
 }
 
-export interface PostPulseCronUptimeInput {
+export interface PostVelvetraceCronUptimeInput {
   [key: string]: unknown;
 }
 
-export interface PostPulseDashboardsInput {
+export interface PostVelvetraceDashboardsInput {
   [key: string]: unknown;
 }
 
-export interface PostPulseSchedulerInput {
+export interface PostVelvetraceSchedulerInput {
   [key: string]: unknown;
 }
 
-export interface PostPulseSettingsTestEmailInput {
+export interface PostVelvetraceSettingsTestEmailInput {
   [key: string]: unknown;
 }
 
-export interface PostPulseWebsitesWebsiteIdAlertsInput {
+export interface PostVelvetraceWebsitesWebsiteIdAlertsInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface PostPulseWebsitesWebsiteIdAskInput {
+export interface PostVelvetraceWebsitesWebsiteIdAskInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface PostPulseWebsitesWebsiteIdExperimentsInput {
+export interface PostVelvetraceWebsitesWebsiteIdExperimentsInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface PostPulseWebsitesWebsiteIdExportsInput {
+export interface PostVelvetraceWebsitesWebsiteIdExportsInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface PostPulseWebsitesWebsiteIdExportsJobIdRunInput {
+export interface PostVelvetraceWebsitesWebsiteIdExportsJobIdRunInput {
   websiteId: string;
   jobId: string;
   [key: string]: unknown;
 }
 
-export interface PostPulseWebsitesWebsiteIdImportInput {
+export interface PostVelvetraceWebsitesWebsiteIdImportInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface PostPulseWebsitesWebsiteIdPrivacyCleanupInput {
+export interface PostVelvetraceWebsitesWebsiteIdPrivacyCleanupInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface PostPulseWebsitesWebsiteIdReportsInput {
+export interface PostVelvetraceWebsitesWebsiteIdReportsInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface PostPulseWebsitesWebsiteIdReportsScheduleIdSendInput {
+export interface PostVelvetraceWebsitesWebsiteIdReportsScheduleIdSendInput {
   websiteId: string;
   scheduleId: string;
   [key: string]: unknown;
 }
 
-export interface PutPulseDashboardsDashboardIdInput {
+export interface PutVelvetraceDashboardsDashboardIdInput {
   dashboardId: string;
   [key: string]: unknown;
 }
 
-export interface PutPulseOnboardingInput {
+export interface PutVelvetraceOnboardingInput {
   [key: string]: unknown;
 }
 
-export interface PutPulseSchedulerInput {
+export interface PutVelvetraceSchedulerInput {
   [key: string]: unknown;
 }
 
-export interface PutPulseSettingsInput {
+export interface PutVelvetraceSettingsInput {
   [key: string]: unknown;
 }
 
-export interface PutPulseWebsitesWebsiteIdAlertsInput {
+export interface PutVelvetraceWebsitesWebsiteIdAlertsInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface PutPulseWebsitesWebsiteIdExperimentsExperimentIdInput {
+export interface PutVelvetraceWebsitesWebsiteIdExperimentsExperimentIdInput {
   websiteId: string;
   experimentId: string;
   [key: string]: unknown;
 }
 
-export interface PutPulseWebsitesWebsiteIdExportsJobIdInput {
+export interface PutVelvetraceWebsitesWebsiteIdExportsJobIdInput {
   websiteId: string;
   jobId: string;
   [key: string]: unknown;
 }
 
-export interface PutPulseWebsitesWebsiteIdPrivacyInput {
+export interface PutVelvetraceWebsitesWebsiteIdPrivacyInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface PutPulseWebsitesWebsiteIdRevenueInput {
+export interface PutVelvetraceWebsitesWebsiteIdRevenueInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface PutPulseWebsitesWebsiteIdUptimeInput {
+export interface PutVelvetraceWebsitesWebsiteIdUptimeInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface PutPulseWebsitesWebsiteIdWebhooksInput {
+export interface PutVelvetraceWebsitesWebsiteIdWebhooksInput {
   websiteId: string;
   [key: string]: unknown;
 }
@@ -5091,111 +5091,111 @@ export interface SendInput {
   [key: string]: unknown;
 }
 
-export interface PutPulseWebsitesWebsiteIdReportsInput {
+export interface PutVelvetraceWebsitesWebsiteIdReportsInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdReportsScheduleIdPreviewInput {
+export interface GetVelvetraceWebsitesWebsiteIdReportsScheduleIdPreviewInput {
   websiteId: string;
   scheduleId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdAnomalyInput {
+export interface GetVelvetraceWebsitesWebsiteIdAnomalyInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdExportsJobIdDownloadInput {
+export interface GetVelvetraceWebsitesWebsiteIdExportsJobIdDownloadInput {
   websiteId: string;
   jobId: string;
   file?: QueryValue;
   [key: string]: unknown;
 }
 
-export interface PostPulseCronExportsInput {
+export interface PostVelvetraceCronExportsInput {
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdBrokenPagesInput {
+export interface GetVelvetraceWebsitesWebsiteIdBrokenPagesInput {
   websiteId: string;
   days?: QueryValue;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdCampaignLinksInput {
+export interface GetVelvetraceWebsitesWebsiteIdCampaignLinksInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface PostPulseWebsitesWebsiteIdCampaignLinksInput {
+export interface PostVelvetraceWebsitesWebsiteIdCampaignLinksInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface DeletePulseWebsitesWebsiteIdCampaignLinksLinkIdInput {
+export interface DeleteVelvetraceWebsitesWebsiteIdCampaignLinksLinkIdInput {
   websiteId: string;
   linkId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseCompareWebsitesInput {
+export interface GetVelvetraceCompareWebsitesInput {
   a?: QueryValue;
   b?: QueryValue;
   days?: QueryValue;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdBotFilterInput {
+export interface GetVelvetraceWebsitesWebsiteIdBotFilterInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface PutPulseWebsitesWebsiteIdBotFilterInput {
+export interface PutVelvetraceWebsitesWebsiteIdBotFilterInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdDeployTokenInput {
+export interface GetVelvetraceWebsitesWebsiteIdDeployTokenInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface PostPulseWebsitesWebsiteIdDeployTokenInput {
+export interface PostVelvetraceWebsitesWebsiteIdDeployTokenInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface DeletePulseWebsitesWebsiteIdDeployTokenInput {
+export interface DeleteVelvetraceWebsitesWebsiteIdDeployTokenInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface PostPulseWebsitesWebsiteIdDeployAnnotationInput {
+export interface PostVelvetraceWebsitesWebsiteIdDeployAnnotationInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdReportsScheduleIdPdfInput {
+export interface GetVelvetraceWebsitesWebsiteIdReportsScheduleIdPdfInput {
   websiteId: string;
   scheduleId: string;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdSearchKeywordsInput {
+export interface GetVelvetraceWebsitesWebsiteIdSearchKeywordsInput {
   websiteId: string;
   days?: QueryValue;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdEngagementInput {
+export interface GetVelvetraceWebsitesWebsiteIdEngagementInput {
   websiteId: string;
   days?: QueryValue;
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdMonthlyCohortsInput {
+export interface GetVelvetraceWebsitesWebsiteIdMonthlyCohortsInput {
   websiteId: string;
   months?: QueryValue;
   [key: string]: unknown;
@@ -5206,12 +5206,12 @@ export interface PatchMyApiKeyInput {
   [key: string]: unknown;
 }
 
-export interface GetPulseWebsitesWebsiteIdStatusPageInput {
+export interface GetVelvetraceWebsitesWebsiteIdStatusPageInput {
   websiteId: string;
   [key: string]: unknown;
 }
 
-export interface PutPulseWebsitesWebsiteIdStatusPageInput {
+export interface PutVelvetraceWebsitesWebsiteIdStatusPageInput {
   websiteId: string;
   [key: string]: unknown;
 }
@@ -5319,67 +5319,67 @@ export interface OperationInputs {
   updateWebsiteFunnel: UpdateWebsiteFunnelInput;
   updateWebsiteGoal: UpdateWebsiteGoalInput;
   updateWebsiteSegment: UpdateWebsiteSegmentInput;
-  deletePulseDashboardsDashboardId: DeletePulseDashboardsDashboardIdInput;
-  deletePulseWebsitesWebsiteIdAlertsRuleId: DeletePulseWebsitesWebsiteIdAlertsRuleIdInput;
-  deletePulseWebsitesWebsiteIdExperimentsExperimentId: DeletePulseWebsitesWebsiteIdExperimentsExperimentIdInput;
-  deletePulseWebsitesWebsiteIdExportsJobId: DeletePulseWebsitesWebsiteIdExportsJobIdInput;
-  deletePulseWebsitesWebsiteIdPrivacyVisitor: DeletePulseWebsitesWebsiteIdPrivacyVisitorInput;
-  deletePulseWebsitesWebsiteIdReports: DeletePulseWebsitesWebsiteIdReportsInput;
-  deletePulseWebsitesWebsiteIdWebhooks: DeletePulseWebsitesWebsiteIdWebhooksInput;
-  getPulseAudit: GetPulseAuditInput;
-  getPulseBadgeWebsiteId: GetPulseBadgeWebsiteIdInput;
-  getPulseDashboards: GetPulseDashboardsInput;
-  getPulseDashboardsDashboardId: GetPulseDashboardsDashboardIdInput;
-  getPulseDashboardsDashboardIdData: GetPulseDashboardsDashboardIdDataInput;
-  getPulseExperimentsConfig: GetPulseExperimentsConfigInput;
-  getPulseOnboarding: GetPulseOnboardingInput;
-  getPulseRollup: GetPulseRollupInput;
-  getPulseScheduler: GetPulseSchedulerInput;
-  getPulseSettings: GetPulseSettingsInput;
-  getPulseWebsitesWebsiteIdAlerts: GetPulseWebsitesWebsiteIdAlertsInput;
-  getPulseWebsitesWebsiteIdAsk: GetPulseWebsitesWebsiteIdAskInput;
-  getPulseWebsitesWebsiteIdEventsLive: GetPulseWebsitesWebsiteIdEventsLiveInput;
-  getPulseWebsitesWebsiteIdExperiments: GetPulseWebsitesWebsiteIdExperimentsInput;
-  getPulseWebsitesWebsiteIdExperimentsExperimentId: GetPulseWebsitesWebsiteIdExperimentsExperimentIdInput;
-  getPulseWebsitesWebsiteIdExports: GetPulseWebsitesWebsiteIdExportsInput;
-  getPulseWebsitesWebsiteIdImport: GetPulseWebsitesWebsiteIdImportInput;
-  getPulseWebsitesWebsiteIdInsights: GetPulseWebsitesWebsiteIdInsightsInput;
-  getPulseWebsitesWebsiteIdPrivacy: GetPulseWebsitesWebsiteIdPrivacyInput;
-  getPulseWebsitesWebsiteIdPrivacyAudit: GetPulseWebsitesWebsiteIdPrivacyAuditInput;
-  getPulseWebsitesWebsiteIdPrivacyExport: GetPulseWebsitesWebsiteIdPrivacyExportInput;
-  getPulseWebsitesWebsiteIdPrivacyVisitor: GetPulseWebsitesWebsiteIdPrivacyVisitorInput;
-  getPulseWebsitesWebsiteIdQuality: GetPulseWebsitesWebsiteIdQualityInput;
-  getPulseWebsitesWebsiteIdReports: GetPulseWebsitesWebsiteIdReportsInput;
-  getPulseWebsitesWebsiteIdRevenue: GetPulseWebsitesWebsiteIdRevenueInput;
-  getPulseWebsitesWebsiteIdUptime: GetPulseWebsitesWebsiteIdUptimeInput;
-  getPulseWebsitesWebsiteIdVitals: GetPulseWebsitesWebsiteIdVitalsInput;
-  getPulseWebsitesWebsiteIdWebhooks: GetPulseWebsitesWebsiteIdWebhooksInput;
-  postPulseCronAlerts: PostPulseCronAlertsInput;
-  postPulseCronReports: PostPulseCronReportsInput;
-  postPulseCronUptime: PostPulseCronUptimeInput;
-  postPulseDashboards: PostPulseDashboardsInput;
-  postPulseScheduler: PostPulseSchedulerInput;
-  postPulseSettingsTestEmail: PostPulseSettingsTestEmailInput;
-  postPulseWebsitesWebsiteIdAlerts: PostPulseWebsitesWebsiteIdAlertsInput;
-  postPulseWebsitesWebsiteIdAsk: PostPulseWebsitesWebsiteIdAskInput;
-  postPulseWebsitesWebsiteIdExperiments: PostPulseWebsitesWebsiteIdExperimentsInput;
-  postPulseWebsitesWebsiteIdExports: PostPulseWebsitesWebsiteIdExportsInput;
-  postPulseWebsitesWebsiteIdExportsJobIdRun: PostPulseWebsitesWebsiteIdExportsJobIdRunInput;
-  postPulseWebsitesWebsiteIdImport: PostPulseWebsitesWebsiteIdImportInput;
-  postPulseWebsitesWebsiteIdPrivacyCleanup: PostPulseWebsitesWebsiteIdPrivacyCleanupInput;
-  postPulseWebsitesWebsiteIdReports: PostPulseWebsitesWebsiteIdReportsInput;
-  postPulseWebsitesWebsiteIdReportsScheduleIdSend: PostPulseWebsitesWebsiteIdReportsScheduleIdSendInput;
-  putPulseDashboardsDashboardId: PutPulseDashboardsDashboardIdInput;
-  putPulseOnboarding: PutPulseOnboardingInput;
-  putPulseScheduler: PutPulseSchedulerInput;
-  putPulseSettings: PutPulseSettingsInput;
-  putPulseWebsitesWebsiteIdAlerts: PutPulseWebsitesWebsiteIdAlertsInput;
-  putPulseWebsitesWebsiteIdExperimentsExperimentId: PutPulseWebsitesWebsiteIdExperimentsExperimentIdInput;
-  putPulseWebsitesWebsiteIdExportsJobId: PutPulseWebsitesWebsiteIdExportsJobIdInput;
-  putPulseWebsitesWebsiteIdPrivacy: PutPulseWebsitesWebsiteIdPrivacyInput;
-  putPulseWebsitesWebsiteIdRevenue: PutPulseWebsitesWebsiteIdRevenueInput;
-  putPulseWebsitesWebsiteIdUptime: PutPulseWebsitesWebsiteIdUptimeInput;
-  putPulseWebsitesWebsiteIdWebhooks: PutPulseWebsitesWebsiteIdWebhooksInput;
+  deleteVelvetraceDashboardsDashboardId: DeleteVelvetraceDashboardsDashboardIdInput;
+  deleteVelvetraceWebsitesWebsiteIdAlertsRuleId: DeleteVelvetraceWebsitesWebsiteIdAlertsRuleIdInput;
+  deleteVelvetraceWebsitesWebsiteIdExperimentsExperimentId: DeleteVelvetraceWebsitesWebsiteIdExperimentsExperimentIdInput;
+  deleteVelvetraceWebsitesWebsiteIdExportsJobId: DeleteVelvetraceWebsitesWebsiteIdExportsJobIdInput;
+  deleteVelvetraceWebsitesWebsiteIdPrivacyVisitor: DeleteVelvetraceWebsitesWebsiteIdPrivacyVisitorInput;
+  deleteVelvetraceWebsitesWebsiteIdReports: DeleteVelvetraceWebsitesWebsiteIdReportsInput;
+  deleteVelvetraceWebsitesWebsiteIdWebhooks: DeleteVelvetraceWebsitesWebsiteIdWebhooksInput;
+  getVelvetraceAudit: GetVelvetraceAuditInput;
+  getVelvetraceBadgeWebsiteId: GetVelvetraceBadgeWebsiteIdInput;
+  getVelvetraceDashboards: GetVelvetraceDashboardsInput;
+  getVelvetraceDashboardsDashboardId: GetVelvetraceDashboardsDashboardIdInput;
+  getVelvetraceDashboardsDashboardIdData: GetVelvetraceDashboardsDashboardIdDataInput;
+  getVelvetraceExperimentsConfig: GetVelvetraceExperimentsConfigInput;
+  getVelvetraceOnboarding: GetVelvetraceOnboardingInput;
+  getVelvetraceRollup: GetVelvetraceRollupInput;
+  getVelvetraceScheduler: GetVelvetraceSchedulerInput;
+  getVelvetraceSettings: GetVelvetraceSettingsInput;
+  getVelvetraceWebsitesWebsiteIdAlerts: GetVelvetraceWebsitesWebsiteIdAlertsInput;
+  getVelvetraceWebsitesWebsiteIdAsk: GetVelvetraceWebsitesWebsiteIdAskInput;
+  getVelvetraceWebsitesWebsiteIdEventsLive: GetVelvetraceWebsitesWebsiteIdEventsLiveInput;
+  getVelvetraceWebsitesWebsiteIdExperiments: GetVelvetraceWebsitesWebsiteIdExperimentsInput;
+  getVelvetraceWebsitesWebsiteIdExperimentsExperimentId: GetVelvetraceWebsitesWebsiteIdExperimentsExperimentIdInput;
+  getVelvetraceWebsitesWebsiteIdExports: GetVelvetraceWebsitesWebsiteIdExportsInput;
+  getVelvetraceWebsitesWebsiteIdImport: GetVelvetraceWebsitesWebsiteIdImportInput;
+  getVelvetraceWebsitesWebsiteIdInsights: GetVelvetraceWebsitesWebsiteIdInsightsInput;
+  getVelvetraceWebsitesWebsiteIdPrivacy: GetVelvetraceWebsitesWebsiteIdPrivacyInput;
+  getVelvetraceWebsitesWebsiteIdPrivacyAudit: GetVelvetraceWebsitesWebsiteIdPrivacyAuditInput;
+  getVelvetraceWebsitesWebsiteIdPrivacyExport: GetVelvetraceWebsitesWebsiteIdPrivacyExportInput;
+  getVelvetraceWebsitesWebsiteIdPrivacyVisitor: GetVelvetraceWebsitesWebsiteIdPrivacyVisitorInput;
+  getVelvetraceWebsitesWebsiteIdQuality: GetVelvetraceWebsitesWebsiteIdQualityInput;
+  getVelvetraceWebsitesWebsiteIdReports: GetVelvetraceWebsitesWebsiteIdReportsInput;
+  getVelvetraceWebsitesWebsiteIdRevenue: GetVelvetraceWebsitesWebsiteIdRevenueInput;
+  getVelvetraceWebsitesWebsiteIdUptime: GetVelvetraceWebsitesWebsiteIdUptimeInput;
+  getVelvetraceWebsitesWebsiteIdVitals: GetVelvetraceWebsitesWebsiteIdVitalsInput;
+  getVelvetraceWebsitesWebsiteIdWebhooks: GetVelvetraceWebsitesWebsiteIdWebhooksInput;
+  postVelvetraceCronAlerts: PostVelvetraceCronAlertsInput;
+  postVelvetraceCronReports: PostVelvetraceCronReportsInput;
+  postVelvetraceCronUptime: PostVelvetraceCronUptimeInput;
+  postVelvetraceDashboards: PostVelvetraceDashboardsInput;
+  postVelvetraceScheduler: PostVelvetraceSchedulerInput;
+  postVelvetraceSettingsTestEmail: PostVelvetraceSettingsTestEmailInput;
+  postVelvetraceWebsitesWebsiteIdAlerts: PostVelvetraceWebsitesWebsiteIdAlertsInput;
+  postVelvetraceWebsitesWebsiteIdAsk: PostVelvetraceWebsitesWebsiteIdAskInput;
+  postVelvetraceWebsitesWebsiteIdExperiments: PostVelvetraceWebsitesWebsiteIdExperimentsInput;
+  postVelvetraceWebsitesWebsiteIdExports: PostVelvetraceWebsitesWebsiteIdExportsInput;
+  postVelvetraceWebsitesWebsiteIdExportsJobIdRun: PostVelvetraceWebsitesWebsiteIdExportsJobIdRunInput;
+  postVelvetraceWebsitesWebsiteIdImport: PostVelvetraceWebsitesWebsiteIdImportInput;
+  postVelvetraceWebsitesWebsiteIdPrivacyCleanup: PostVelvetraceWebsitesWebsiteIdPrivacyCleanupInput;
+  postVelvetraceWebsitesWebsiteIdReports: PostVelvetraceWebsitesWebsiteIdReportsInput;
+  postVelvetraceWebsitesWebsiteIdReportsScheduleIdSend: PostVelvetraceWebsitesWebsiteIdReportsScheduleIdSendInput;
+  putVelvetraceDashboardsDashboardId: PutVelvetraceDashboardsDashboardIdInput;
+  putVelvetraceOnboarding: PutVelvetraceOnboardingInput;
+  putVelvetraceScheduler: PutVelvetraceSchedulerInput;
+  putVelvetraceSettings: PutVelvetraceSettingsInput;
+  putVelvetraceWebsitesWebsiteIdAlerts: PutVelvetraceWebsitesWebsiteIdAlertsInput;
+  putVelvetraceWebsitesWebsiteIdExperimentsExperimentId: PutVelvetraceWebsitesWebsiteIdExperimentsExperimentIdInput;
+  putVelvetraceWebsitesWebsiteIdExportsJobId: PutVelvetraceWebsitesWebsiteIdExportsJobIdInput;
+  putVelvetraceWebsitesWebsiteIdPrivacy: PutVelvetraceWebsitesWebsiteIdPrivacyInput;
+  putVelvetraceWebsitesWebsiteIdRevenue: PutVelvetraceWebsitesWebsiteIdRevenueInput;
+  putVelvetraceWebsitesWebsiteIdUptime: PutVelvetraceWebsitesWebsiteIdUptimeInput;
+  putVelvetraceWebsitesWebsiteIdWebhooks: PutVelvetraceWebsitesWebsiteIdWebhooksInput;
   createTeam: CreateTeamInput;
   createTeamUser: CreateTeamUserInput;
   deleteTeam: DeleteTeamInput;
@@ -5452,29 +5452,29 @@ export interface OperationInputs {
   getRealtime: GetRealtimeInput;
   record: RecordInput;
   send: SendInput;
-  putPulseWebsitesWebsiteIdReports: PutPulseWebsitesWebsiteIdReportsInput;
-  getPulseWebsitesWebsiteIdReportsScheduleIdPreview: GetPulseWebsitesWebsiteIdReportsScheduleIdPreviewInput;
-  getPulseWebsitesWebsiteIdAnomaly: GetPulseWebsitesWebsiteIdAnomalyInput;
-  getPulseWebsitesWebsiteIdExportsJobIdDownload: GetPulseWebsitesWebsiteIdExportsJobIdDownloadInput;
-  postPulseCronExports: PostPulseCronExportsInput;
-  getPulseWebsitesWebsiteIdBrokenPages: GetPulseWebsitesWebsiteIdBrokenPagesInput;
-  getPulseWebsitesWebsiteIdCampaignLinks: GetPulseWebsitesWebsiteIdCampaignLinksInput;
-  postPulseWebsitesWebsiteIdCampaignLinks: PostPulseWebsitesWebsiteIdCampaignLinksInput;
-  deletePulseWebsitesWebsiteIdCampaignLinksLinkId: DeletePulseWebsitesWebsiteIdCampaignLinksLinkIdInput;
-  getPulseCompareWebsites: GetPulseCompareWebsitesInput;
-  getPulseWebsitesWebsiteIdBotFilter: GetPulseWebsitesWebsiteIdBotFilterInput;
-  putPulseWebsitesWebsiteIdBotFilter: PutPulseWebsitesWebsiteIdBotFilterInput;
-  getPulseWebsitesWebsiteIdDeployToken: GetPulseWebsitesWebsiteIdDeployTokenInput;
-  postPulseWebsitesWebsiteIdDeployToken: PostPulseWebsitesWebsiteIdDeployTokenInput;
-  deletePulseWebsitesWebsiteIdDeployToken: DeletePulseWebsitesWebsiteIdDeployTokenInput;
-  postPulseWebsitesWebsiteIdDeployAnnotation: PostPulseWebsitesWebsiteIdDeployAnnotationInput;
-  getPulseWebsitesWebsiteIdReportsScheduleIdPdf: GetPulseWebsitesWebsiteIdReportsScheduleIdPdfInput;
-  getPulseWebsitesWebsiteIdSearchKeywords: GetPulseWebsitesWebsiteIdSearchKeywordsInput;
-  getPulseWebsitesWebsiteIdEngagement: GetPulseWebsitesWebsiteIdEngagementInput;
-  getPulseWebsitesWebsiteIdMonthlyCohorts: GetPulseWebsitesWebsiteIdMonthlyCohortsInput;
+  putVelvetraceWebsitesWebsiteIdReports: PutVelvetraceWebsitesWebsiteIdReportsInput;
+  getVelvetraceWebsitesWebsiteIdReportsScheduleIdPreview: GetVelvetraceWebsitesWebsiteIdReportsScheduleIdPreviewInput;
+  getVelvetraceWebsitesWebsiteIdAnomaly: GetVelvetraceWebsitesWebsiteIdAnomalyInput;
+  getVelvetraceWebsitesWebsiteIdExportsJobIdDownload: GetVelvetraceWebsitesWebsiteIdExportsJobIdDownloadInput;
+  postVelvetraceCronExports: PostVelvetraceCronExportsInput;
+  getVelvetraceWebsitesWebsiteIdBrokenPages: GetVelvetraceWebsitesWebsiteIdBrokenPagesInput;
+  getVelvetraceWebsitesWebsiteIdCampaignLinks: GetVelvetraceWebsitesWebsiteIdCampaignLinksInput;
+  postVelvetraceWebsitesWebsiteIdCampaignLinks: PostVelvetraceWebsitesWebsiteIdCampaignLinksInput;
+  deleteVelvetraceWebsitesWebsiteIdCampaignLinksLinkId: DeleteVelvetraceWebsitesWebsiteIdCampaignLinksLinkIdInput;
+  getVelvetraceCompareWebsites: GetVelvetraceCompareWebsitesInput;
+  getVelvetraceWebsitesWebsiteIdBotFilter: GetVelvetraceWebsitesWebsiteIdBotFilterInput;
+  putVelvetraceWebsitesWebsiteIdBotFilter: PutVelvetraceWebsitesWebsiteIdBotFilterInput;
+  getVelvetraceWebsitesWebsiteIdDeployToken: GetVelvetraceWebsitesWebsiteIdDeployTokenInput;
+  postVelvetraceWebsitesWebsiteIdDeployToken: PostVelvetraceWebsitesWebsiteIdDeployTokenInput;
+  deleteVelvetraceWebsitesWebsiteIdDeployToken: DeleteVelvetraceWebsitesWebsiteIdDeployTokenInput;
+  postVelvetraceWebsitesWebsiteIdDeployAnnotation: PostVelvetraceWebsitesWebsiteIdDeployAnnotationInput;
+  getVelvetraceWebsitesWebsiteIdReportsScheduleIdPdf: GetVelvetraceWebsitesWebsiteIdReportsScheduleIdPdfInput;
+  getVelvetraceWebsitesWebsiteIdSearchKeywords: GetVelvetraceWebsitesWebsiteIdSearchKeywordsInput;
+  getVelvetraceWebsitesWebsiteIdEngagement: GetVelvetraceWebsitesWebsiteIdEngagementInput;
+  getVelvetraceWebsitesWebsiteIdMonthlyCohorts: GetVelvetraceWebsitesWebsiteIdMonthlyCohortsInput;
   patchMyApiKey: PatchMyApiKeyInput;
-  getPulseWebsitesWebsiteIdStatusPage: GetPulseWebsitesWebsiteIdStatusPageInput;
-  putPulseWebsitesWebsiteIdStatusPage: PutPulseWebsitesWebsiteIdStatusPageInput;
+  getVelvetraceWebsitesWebsiteIdStatusPage: GetVelvetraceWebsitesWebsiteIdStatusPageInput;
+  putVelvetraceWebsitesWebsiteIdStatusPage: PutVelvetraceWebsitesWebsiteIdStatusPageInput;
 }
 
 export type OperationInput<K extends OperationId> = OperationInputs[K];

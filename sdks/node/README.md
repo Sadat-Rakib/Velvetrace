@@ -1,4 +1,4 @@
-# Pulse Node SDK
+# Velvetrace Node SDK
 
 Server SDK for Node 18 and later. No dependencies; it uses the built-in
 fetch. The package lives in this repo under `sdks/node` and is not
@@ -11,24 +11,24 @@ npm install ./sdks/node
 ## Usage
 
 ```js
-import { Pulse } from "@pulse/node";
+import { Velvetrace } from "@velvetrace/node";
 
-const pulse = new Pulse({
+const velvetrace = new Velvetrace({
   websiteId: "your-website-id",
-  baseUrl: "https://pulse.example.com",
-  // apiKey: process.env.PULSE_API_KEY, // optional
+  baseUrl: "https://velvetrace.example.com",
+  // apiKey: process.env.VELVETRACE_API_KEY, // optional
 });
 
-pulse.pageview({ url: "https://shop.example.com/pricing", title: "Pricing" });
-pulse.track("signup", { plan: "pro" });
-pulse.identify("user-123", { plan: "pro" });
-pulse.group("company", "acme", { seats: 12 });
-pulse.revenue(49, { currency: "USD" });
-pulse.aiGeneration({ model: "model-name", promptTokens: 120, completionTokens: 40 });
+velvetrace.pageview({ url: "https://shop.example.com/pricing", title: "Pricing" });
+velvetrace.track("signup", { plan: "pro" });
+velvetrace.identify("user-123", { plan: "pro" });
+velvetrace.group("company", "acme", { seats: 12 });
+velvetrace.revenue(49, { currency: "USD" });
+velvetrace.aiGeneration({ model: "model-name", promptTokens: 120, completionTokens: 40 });
 
-const variant = await pulse.evaluateFlag("checkout", { distinctId: "user-123" });
+const variant = await velvetrace.evaluateFlag("checkout", { distinctId: "user-123" });
 
-await pulse.shutdown(); // flushes the queue
+await velvetrace.shutdown(); // flushes the queue
 ```
 
 Forward the visitor's user agent and language with the `userAgent` and
@@ -39,9 +39,9 @@ sessions report the right browser and device.
 
 | Option | Default | Notes |
 | --- | --- | --- |
-| `websiteId` | required | The website id from your Pulse dashboard. |
-| `baseUrl` | `http://localhost:3000` | Your Pulse instance. Set this to its public address in production. |
-| `apiKey` | none | Optional. Sent as `x-pulse-api-key` and a bearer token when set. Ingestion does not require it; set it only if your instance expects one. |
+| `websiteId` | required | The website id from your Velvetrace dashboard. |
+| `baseUrl` | `http://localhost:3000` | Your Velvetrace instance. Set this to its public address in production. |
+| `apiKey` | none | Optional. Sent as `x-velvetrace-api-key` and a bearer token when set. Ingestion does not require it; set it only if your instance expects one. |
 | `optOut` | `false` | Start opted out. `optOut()` and `optIn()` switch at runtime and drop anything queued. |
 | `flushAt` | `20` | Queue size that triggers a send. |
 | `flushInterval` | 5 seconds | Timer send. Set to zero to send only on `flush()`. |
@@ -67,7 +67,7 @@ Python and Ruby, `websiteId` elsewhere.
   counts, latency and cost. Prompt and response text are not sent unless
   you put them in the data yourself.
 - Flag evaluation: reads the running experiments for the website from
-  `GET /api/pulse/experiments/config`, assigns a variant by a
+  `GET /api/velvetrace/experiments/config`, assigns a variant by a
   deterministic weighted hash of website, key and visitor, and records
   one exposure event. The same visitor keeps the same variant.
 

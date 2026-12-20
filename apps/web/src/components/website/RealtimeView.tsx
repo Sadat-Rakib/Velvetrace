@@ -2,7 +2,7 @@
 import { use, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Pause, Play, Search } from "lucide-react";
-import { Button, MetricList } from "@pulse/ui";
+import { Button, MetricList } from "@velvetrace/ui";
 import { api, formatNumber, sessionHref } from "@/lib/api";
 import TrafficChart, { SeriesPoint } from "@/components/TrafficChart";
 import WorldMap from "@/components/WorldMap";

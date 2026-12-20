@@ -8,7 +8,7 @@ import { ApiError, badRequest, errorResponse, readJson } from "@/server/errors";
 
 // Single sign-on token exchange. It only works when the operator sets
 // SSO_SECRET and their identity provider signs a short-lived HS256 token
-// with that secret naming the Pulse username in the `username` claim (or
+// with that secret naming the Velvetrace username in the `username` claim (or
 // the subject). Without the secret this install honestly says so. Accounts
 // with two-factor sign-in still need their code after SSO.
 export async function POST(req: Request) {
@@ -32,7 +32,7 @@ export async function POST(req: Request) {
     if (!username) throw new ApiError(401, "unauthorized", "That sign-on token does not name a user");
     const user = await prisma.user.findUnique({ where: { username } });
     if (!user || user.deletedAt) {
-      throw new ApiError(401, "unauthorized", "No Pulse account matches that sign-on token");
+      throw new ApiError(401, "unauthorized", "No Velvetrace account matches that sign-on token");
     }
     const status = await twoFactorStatus(user);
     if (status.enabled) {

@@ -245,7 +245,7 @@ export function rowsToNdjson(rows: Record<string, unknown>[]) {
 }
 
 export function exportSinkDir() {
-  return process.env.PULSE_EXPORT_DIR || path.join(process.cwd(), "exports");
+  return process.env.VELVETRACE_EXPORT_DIR || path.join(process.cwd(), "exports");
 }
 
 // Warehouse run: builds the real export file, then delivers it where the
@@ -376,7 +376,7 @@ export function mergeConfig(existing: unknown, incoming: unknown) {
 // written.
 export const IMPORT_PRESETS: Record<string, { label: string; columns: Record<string, string[]> }> = {
   pulse: {
-    label: "Pulse export",
+    label: "Velvetrace export",
     columns: {
       timestamp: ["created_at", "timestamp"], path: ["url_path", "path"],
       event: ["event_name", "event"], referrer: ["referrer_domain", "referrer"],

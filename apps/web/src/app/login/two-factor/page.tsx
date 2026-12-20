@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Button, Logo } from "@pulse/ui";
+import { Button, Logo } from "@velvetrace/ui";
 import { api } from "@/lib/api";
 
 // Second sign-in step. The partial token from password login waits in
@@ -82,7 +82,7 @@ export default function TwoFactorLoginPage() {
       <div className="login-card">
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 24 }}>
           <Logo size={36} />
-          <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: "-.01em" }}>pulse</span>
+          <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: "-.01em" }}>velvetrace</span>
         </div>
         <h1 style={{ fontSize: 24, margin: "0 0 4px" }}>Two-factor sign-in</h1>
         <p className="muted" style={{ marginTop: 0, marginBottom: 24 }}>

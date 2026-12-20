@@ -1,9 +1,9 @@
-// Batch three API checks against a running Pulse with seeded demo data:
+// Batch three API checks against a running Velvetrace with seeded demo data:
 // search keywords, scroll depth, outbound links, downloads, forms,
 // monthly cohorts, API key scopes, CSV import preview, retention
 // auto-delete and the public status page.
 // Usage: node tests/api-batch3.mjs
-const base = process.env.PULSE_BASE || "http://127.0.0.1:3000";
+const base = process.env.VELVETRACE_BASE || "http://127.0.0.1:3000";
 let passed = 0;
 const failures = [];
 
@@ -42,7 +42,7 @@ check("demo, sara and viewer sign in", Boolean(demo && sara && viewer));
 const sites = (await call("/api/websites", { token: demo })).data;
 const store = sites.find((site) => site.name === "Northwind Store");
 const blog = sites.find((site) => site.name === "Field Notes");
-const docs = sites.find((site) => site.name === "Pulse Docs");
+const docs = sites.find((site) => site.name === "Velvetrace Docs");
 check("seeded sites present", Boolean(store && blog && docs));
 const id = store.id;
 
@@ -53,8 +53,8 @@ const exchange = await call("/api/share", {
   method: "POST", body: { slug: share.data.slug },
 });
 const shareHeaders = {
-  "x-pulse-share-token": exchange.data.token,
-  "x-pulse-share-context": share.data.slug,
+  "x-velvetrace-share-token": exchange.data.token,
+  "x-velvetrace-share-context": share.data.slug,
 };
 check("share link issued", exchange.status === 200);
 
@@ -66,7 +66,7 @@ const send = (payload, headers = {}) => call("/api/send", {
 
 // 1. Search keywords from referrer data.
 const searchBefore = await call(
-  `/api/pulse/websites/${id}/search-keywords?days=30`, { token: demo });
+  `/api/velvetrace/websites/${id}/search-keywords?days=30`, { token: demo });
 check("search report has keywords and not-provided visits",
   searchBefore.status === 200 && searchBefore.data.keywords.length >= 4
     && searchBefore.data.notProvidedVisits > 0
@@ -92,21 +92,21 @@ await send({
   title: "Home",
 });
 const searchAfter = await call(
-  `/api/pulse/websites/${id}/search-keywords?days=30`, { token: demo });
+  `/api/velvetrace/websites/${id}/search-keywords?days=30`, { token: demo });
 check("new keyword visit appears",
   searchAfter.data.keywords.some((row) => row.keyword === uniqueKeyword));
 check("google visit without words counts as not provided",
   searchAfter.data.notProvidedVisits === searchBefore.data.notProvidedVisits + 1);
-const searchShare = await call(`/api/pulse/websites/${id}/search-keywords`,
+const searchShare = await call(`/api/velvetrace/websites/${id}/search-keywords`,
   { headers: shareHeaders });
 check("share token can read search keywords", searchShare.status === 200);
-const searchViewer = await call(`/api/pulse/websites/${id}/search-keywords`,
+const searchViewer = await call(`/api/velvetrace/websites/${id}/search-keywords`,
   { token: viewer });
 check("viewer cannot read another site search keywords", searchViewer.status === 404);
 
 // 2 to 5. Engagement tracker events.
 const engagementBefore = await call(
-  `/api/pulse/websites/${id}/engagement?days=30`, { token: demo });
+  `/api/velvetrace/websites/${id}/engagement?days=30`, { token: demo });
 check("engagement seeded totals present",
   engagementBefore.status === 200
     && engagementBefore.data.totals.scrollSamples >= 70
@@ -159,7 +159,7 @@ await send({
   url: "https://shop.example.com/contact",
 });
 const engagementAfter = await call(
-  `/api/pulse/websites/${id}/engagement?days=30`, { token: demo });
+  `/api/velvetrace/websites/${id}/engagement?days=30`, { token: demo });
 const scrollRow = engagementAfter.data.scroll.find((row) => row.path === scrollPath);
 check("scroll visit counted once at deepest point",
   scrollRow?.samples === 1 && scrollRow.avgDepth === 88,
@@ -181,16 +181,16 @@ check("form submission recorded without field values",
     && !JSON.stringify(engagementAfter.data).includes("person@example.com")
     && !JSON.stringify(engagementAfter.data).includes("field value must not be stored"),
   JSON.stringify(formRow));
-const engagementShare = await call(`/api/pulse/websites/${id}/engagement`,
+const engagementShare = await call(`/api/velvetrace/websites/${id}/engagement`,
   { headers: shareHeaders });
 check("share token can read engagement", engagementShare.status === 200);
-const engagementSara = await call(`/api/pulse/websites/${blog.id}/engagement`,
+const engagementSara = await call(`/api/velvetrace/websites/${blog.id}/engagement`,
   { token: sara });
 check("view-only member can read engagement", engagementSara.status === 200);
 
 // 6. Monthly cohorts.
 const cohorts = await call(
-  `/api/pulse/websites/${id}/monthly-cohorts?months=12`, { token: demo });
+  `/api/velvetrace/websites/${id}/monthly-cohorts?months=12`, { token: demo });
 const cohortRows = cohorts.data.cohorts.filter((row) => row.size > 0);
 check("monthly cohorts have sizes and return rates",
   cohorts.status === 200 && cohortRows.length >= 4
@@ -230,23 +230,23 @@ const badScope = await call("/api/me/api-keys", {
 check("unknown scope refused", badScope.status === 400);
 
 for (const [name, path] of [
-  ["search keywords", `/api/pulse/websites/${id}/search-keywords`],
-  ["engagement", `/api/pulse/websites/${id}/engagement`],
-  ["monthly cohorts", `/api/pulse/websites/${id}/monthly-cohorts`],
+  ["search keywords", `/api/velvetrace/websites/${id}/search-keywords`],
+  ["engagement", `/api/velvetrace/websites/${id}/engagement`],
+  ["monthly cohorts", `/api/velvetrace/websites/${id}/monthly-cohorts`],
   ["websites list", "/api/websites"],
 ]) {
   const result = await call(path, { token: readKey });
   check(`read key can read ${name}`, result.status === 200, `got ${result.status}`);
 }
-const readAsk = await call(`/api/pulse/websites/${id}/ask`, {
+const readAsk = await call(`/api/velvetrace/websites/${id}/ask`, {
   method: "POST", token: readKey, body: { question: "Top pages last 7 days" },
 });
 check("read key can ask a question", readAsk.status === 200, `got ${readAsk.status}`);
 for (const [name, path, method, body] of [
-  ["create campaign link", `/api/pulse/websites/${id}/campaign-links`, "POST",
+  ["create campaign link", `/api/velvetrace/websites/${id}/campaign-links`, "POST",
     { name: "Nope", url: "https://shop.example.com/", source: "x", medium: "email", campaign: "y" }],
-  ["change bot filter", `/api/pulse/websites/${id}/bot-filter`, "PUT", { filterBots: true }],
-  ["import rows", `/api/pulse/websites/${id}/import`, "POST",
+  ["change bot filter", `/api/velvetrace/websites/${id}/bot-filter`, "PUT", { filterBots: true }],
+  ["import rows", `/api/velvetrace/websites/${id}/import`, "POST",
     { source: "spreadsheet", csv: "date,page\n2026-12-01,/", mode: "preview" }],
   ["delete website", `/api/websites/${id}`, "DELETE", undefined],
   ["create website", "/api/websites", "POST", { name: "Nope", domain: "example.com" }],
@@ -255,14 +255,14 @@ for (const [name, path, method, body] of [
   check(`read key cannot ${name}`, result.status === 403, `got ${result.status}`);
 }
 for (const [name, path] of [
-  ["privacy", `/api/pulse/websites/${id}/privacy`],
-  ["import history", `/api/pulse/websites/${id}/import`],
-  ["webhooks and badge token", `/api/pulse/websites/${id}/webhooks`],
-  ["status page settings", `/api/pulse/websites/${id}/status-page`],
+  ["privacy", `/api/velvetrace/websites/${id}/privacy`],
+  ["import history", `/api/velvetrace/websites/${id}/import`],
+  ["webhooks and badge token", `/api/velvetrace/websites/${id}/webhooks`],
+  ["status page settings", `/api/velvetrace/websites/${id}/status-page`],
   ["share list", `/api/websites/${id}/shares`],
   ["event export", `/api/websites/${id}/export?format=csv`],
-  ["alert rules", `/api/pulse/websites/${id}/alerts`],
-  ["report schedules", `/api/pulse/websites/${id}/reports`],
+  ["alert rules", `/api/velvetrace/websites/${id}/alerts`],
+  ["report schedules", `/api/velvetrace/websites/${id}/reports`],
 ]) {
   const result = await call(path, { token: readKey });
   check(`read key cannot open ${name}`, result.status === 403, `got ${result.status}`);
@@ -277,9 +277,9 @@ for (const [name, path, method, body] of [
   const result = await call(path, { method, token: readKey, body });
   check(`read key cannot ${name}`, result.status === 403, `got ${result.status}`);
 }
-const writePrivacy = await call(`/api/pulse/websites/${id}/privacy`, { token: writeKey });
+const writePrivacy = await call(`/api/velvetrace/websites/${id}/privacy`, { token: writeKey });
 check("write key can read operator settings", writePrivacy.status === 200);
-const writeCampaign = await call(`/api/pulse/websites/${id}/campaign-links`, {
+const writeCampaign = await call(`/api/velvetrace/websites/${id}/campaign-links`, {
   method: "POST", token: writeKey,
   body: {
     name: "Batch three write link", url: "https://shop.example.com/sale",
@@ -289,7 +289,7 @@ const writeCampaign = await call(`/api/pulse/websites/${id}/campaign-links`, {
 check("write key can create a campaign link", writeCampaign.status === 200);
 if (writeCampaign.data.createdId) {
   const removed = await call(
-    `/api/pulse/websites/${id}/campaign-links/${writeCampaign.data.createdId}`,
+    `/api/velvetrace/websites/${id}/campaign-links/${writeCampaign.data.createdId}`,
     { method: "DELETE", token: writeKey });
   check("write key can delete its campaign link", removed.status === 200);
 }
@@ -305,12 +305,12 @@ const widened = await call(`/api/me/api-keys/${readKeyResult.data.id}`, {
   method: "PATCH", token: demo, body: { scope: "write" },
 });
 check("session can widen a key scope", widened.status === 200 && widened.data.scope === "write");
-const widenedPrivacy = await call(`/api/pulse/websites/${id}/privacy`, { token: readKey });
+const widenedPrivacy = await call(`/api/velvetrace/websites/${id}/privacy`, { token: readKey });
 check("widened key reaches operator settings", widenedPrivacy.status === 200);
 const narrowed = await call(`/api/me/api-keys/${readKeyResult.data.id}`, {
   method: "PATCH", token: demo, body: { scope: "read" },
 });
-const narrowedPrivacy = await call(`/api/pulse/websites/${id}/privacy`, { token: readKey });
+const narrowedPrivacy = await call(`/api/velvetrace/websites/${id}/privacy`, { token: readKey });
 check("narrowed key loses operator access at once",
   narrowed.status === 200 && narrowedPrivacy.status === 403);
 
@@ -331,7 +331,7 @@ const csv = [
   `not-a-date,/broken,,newsletter,Chrome,desktop,IN,reader-2`,
   `${new Date(Date.now() + 7 * 86400000).toISOString()},/future,,newsletter,Chrome,desktop,IN,reader-3`,
 ].join("\n");
-const preview = await call(`/api/pulse/websites/${scratchId}/import`, {
+const preview = await call(`/api/velvetrace/websites/${scratchId}/import`, {
   method: "POST", token: demo,
   body: { source: "spreadsheet", csv, mode: "preview" },
 });
@@ -341,40 +341,40 @@ check("import preview counts without writing",
     && preview.data.sample.length === 3,
   JSON.stringify(preview.data).slice(0, 240));
 const scratchPrivacyBefore = await call(
-  `/api/pulse/websites/${scratchId}/privacy`, { token: demo });
+  `/api/velvetrace/websites/${scratchId}/privacy`, { token: demo });
 check("preview wrote no events", scratchPrivacyBefore.data.counts.events === 0);
-const imported = await call(`/api/pulse/websites/${scratchId}/import`, {
+const imported = await call(`/api/velvetrace/websites/${scratchId}/import`, {
   method: "POST", token: demo,
   body: { source: "spreadsheet", csv, mode: "import" },
 });
 check("import writes valid rows including a repeated row",
   imported.data.rowsImported === 3 && imported.data.rowsSkipped === 2,
   JSON.stringify(imported.data).slice(0, 200));
-const reimported = await call(`/api/pulse/websites/${scratchId}/import`, {
+const reimported = await call(`/api/velvetrace/websites/${scratchId}/import`, {
   method: "POST", token: demo,
   body: { source: "spreadsheet", csv, mode: "import" },
 });
 check("same file again adds nothing",
   reimported.data.rowsImported === 0 && reimported.data.alreadyImportedFile === true);
 const reordered = [csv.split("\n")[0], ...csv.split("\n").slice(1).reverse()].join("\n");
-const reorderedResult = await call(`/api/pulse/websites/${scratchId}/import`, {
+const reorderedResult = await call(`/api/velvetrace/websites/${scratchId}/import`, {
   method: "POST", token: demo,
   body: { source: "spreadsheet", csv: reordered, mode: "import" },
 });
 check("reordered rows do not double the numbers",
   reorderedResult.data.rowsImported === 0,
   JSON.stringify(reorderedResult.data).slice(0, 200));
-const unterminated = await call(`/api/pulse/websites/${scratchId}/import`, {
+const unterminated = await call(`/api/velvetrace/websites/${scratchId}/import`, {
   method: "POST", token: demo,
   body: { source: "spreadsheet", csv: 'date,page\n2026-12-01,"/open', mode: "preview" },
 });
 check("unterminated quoted field refused", unterminated.status === 400);
-const duplicateHeader = await call(`/api/pulse/websites/${scratchId}/import`, {
+const duplicateHeader = await call(`/api/velvetrace/websites/${scratchId}/import`, {
   method: "POST", token: demo,
   body: { source: "spreadsheet", csv: "date,date,page\n2026-12-01,2026-12-01,/", mode: "preview" },
 });
 check("duplicate header refused", duplicateHeader.status === 400);
-const hostile = await call(`/api/pulse/websites/${scratchId}/import`, {
+const hostile = await call(`/api/velvetrace/websites/${scratchId}/import`, {
   method: "POST", token: demo,
   body: {
     source: "spreadsheet", mode: "import",
@@ -418,11 +418,11 @@ const oldCsv = [
   `${oldDate},/old-page,,newsletter,Chrome,desktop,IN,old-reader`,
   `${csvDate},/recent-page,,newsletter,Chrome,desktop,IN,recent-reader`,
 ].join("\n");
-await call(`/api/pulse/websites/${scratchId}/import`, {
+await call(`/api/velvetrace/websites/${scratchId}/import`, {
   method: "POST", token: demo,
   body: { source: "spreadsheet", csv: oldCsv, mode: "import" },
 });
-const retentionOff = await call(`/api/pulse/websites/${scratchId}/privacy`, {
+const retentionOff = await call(`/api/velvetrace/websites/${scratchId}/privacy`, {
   method: "PUT", token: demo,
   body: { retentionDays: 30, retentionAutoDelete: false },
 });
@@ -434,16 +434,16 @@ check("retention saved with automatic deletion off",
   JSON.stringify(retentionOff.data).slice(0, 240));
 const countsBeforeAuto = retentionOff.data.counts.events;
 if (admin) {
-  const runOff = await call("/api/pulse/scheduler", {
+  const runOff = await call("/api/velvetrace/scheduler", {
     method: "POST", token: admin, body: { job: "retention" },
   });
   check("scheduler retention job runs", runOff.status === 200
     && runOff.data.result.ok === true, JSON.stringify(runOff.data).slice(0, 200));
 }
-const afterOff = await call(`/api/pulse/websites/${scratchId}/privacy`, { token: demo });
+const afterOff = await call(`/api/velvetrace/websites/${scratchId}/privacy`, { token: demo });
 check("automatic deletion off keeps old events",
   afterOff.data.counts.events === countsBeforeAuto);
-const retentionOn = await call(`/api/pulse/websites/${scratchId}/privacy`, {
+const retentionOn = await call(`/api/velvetrace/websites/${scratchId}/privacy`, {
   method: "PUT", token: demo,
   body: { retentionDays: 30, retentionAutoDelete: true },
 });
@@ -451,24 +451,24 @@ check("automatic deletion on shows next cleanup",
   retentionOn.data.retentionAutoDelete === true
     && Boolean(retentionOn.data.nextAutoCleanupAt));
 if (admin) {
-  await call("/api/pulse/scheduler", {
+  await call("/api/velvetrace/scheduler", {
     method: "POST", token: admin, body: { job: "retention" },
   });
 }
-const afterOn = await call(`/api/pulse/websites/${scratchId}/privacy`, { token: demo });
+const afterOn = await call(`/api/velvetrace/websites/${scratchId}/privacy`, { token: demo });
 check("scheduler deletes raw events older than the cutoff",
   afterOn.data.counts.events < countsBeforeAuto
     && afterOn.data.wouldDeleteEvents === 0
     && Boolean(afterOn.data.lastCleanupAt),
   JSON.stringify(afterOn.data.counts));
 const manualCleanup = await call(
-  `/api/pulse/websites/${scratchId}/privacy/cleanup`,
+  `/api/velvetrace/websites/${scratchId}/privacy/cleanup`,
   { method: "POST", token: demo });
 check("manual cleanup still works and reports counts",
   manualCleanup.status === 200 && manualCleanup.data.deleted.events === 0);
 
 // 10. Public status page per website.
-const statusState = await call(`/api/pulse/websites/${id}/status-page`, { token: demo });
+const statusState = await call(`/api/velvetrace/websites/${id}/status-page`, { token: demo });
 check("seeded status page is on with a slug",
   statusState.data.enabled === true && Boolean(statusState.data.slug));
 const publicPage = await fetch(`${base}/status/${statusState.data.slug}`);
@@ -486,15 +486,15 @@ check("public status page hides visitors, monitor and errors",
     && !publicText.includes("northwind-badge-demo"));
 const guessed = await fetch(`${base}/status/northwind-store`);
 check("guessing the site name does not find the page", guessed.status === 404);
-const docsStatus = await call(`/api/pulse/websites/${docs.id}/status-page`, { token: demo });
-const docsEnabled = await call(`/api/pulse/websites/${docs.id}/status-page`, {
+const docsStatus = await call(`/api/velvetrace/websites/${docs.id}/status-page`, { token: demo });
+const docsEnabled = await call(`/api/velvetrace/websites/${docs.id}/status-page`, {
   method: "PUT", token: demo, body: { action: "enable" },
 });
 check("status page can be switched on per website",
   docsEnabled.data.enabled === true && Boolean(docsEnabled.data.slug));
 const docsPage = await fetch(`${base}/status/${docsEnabled.data.slug}`);
 check("new public page answers", docsPage.status === 200);
-const docsRotated = await call(`/api/pulse/websites/${docs.id}/status-page`, {
+const docsRotated = await call(`/api/velvetrace/websites/${docs.id}/status-page`, {
   method: "PUT", token: demo, body: { action: "rotate" },
 });
 const oldSlugPage = await fetch(`${base}/status/${docsEnabled.data.slug}`);
@@ -502,12 +502,12 @@ const newSlugPage = await fetch(`${base}/status/${docsRotated.data.slug}`);
 check("rotating the address kills the old one",
   docsRotated.data.slug !== docsEnabled.data.slug
     && oldSlugPage.status === 404 && newSlugPage.status === 200);
-await call(`/api/pulse/websites/${docs.id}/status-page`, {
+await call(`/api/velvetrace/websites/${docs.id}/status-page`, {
   method: "PUT", token: demo, body: { action: "disable" },
 });
 const disabledPage = await fetch(`${base}/status/${docsRotated.data.slug}`);
 check("disabled status page is not found", disabledPage.status === 404);
-const statusShare = await call(`/api/pulse/websites/${id}/status-page`,
+const statusShare = await call(`/api/velvetrace/websites/${id}/status-page`,
   { headers: shareHeaders });
 check("share token cannot read status settings", statusShare.status === 401);
 void docsStatus;

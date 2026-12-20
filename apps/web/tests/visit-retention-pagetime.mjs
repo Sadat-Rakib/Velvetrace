@@ -304,7 +304,7 @@ check("heartbeat caps at one hour and stops", () => {
 
 check("opt-out stops heartbeats and data-page-time=false disables", () => {
   const t = loadTracker();
-  t.window.pulse.optOut();
+  t.window.velvetrace.optOut();
   t.advance(30000);
   t.beat();
   t.fire("window", "pagehide");

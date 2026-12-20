@@ -1,4 +1,4 @@
-# Pulse for Nuxt
+# Velvetrace for Nuxt
 
 The package lives in this repo under `sdks/frameworks/nuxt` and
 is not published to npm yet, so install it from a local path or
@@ -6,35 +6,35 @@ workspace. It builds on the Node SDK in `sdks/node`.
 
 ## Usage
 
-Register the plugin in `plugins/pulse.client.js`:
+Register the plugin in `plugins/velvetrace.client.js`:
 
 ```js
-import { createPulsePlugin } from "@pulse/nuxt";
+import { createVelvetracePlugin } from "@velvetrace/nuxt";
 
-export default defineNuxtPlugin(createPulsePlugin({
+export default defineNuxtPlugin(createVelvetracePlugin({
   websiteId: "your-website-id",
-  baseUrl: "https://pulse.example.com",
+  baseUrl: "https://velvetrace.example.com",
 }));
 ```
 
-The plugin provides `$pulse` and tracks a pageview on every route
+The plugin provides `$velvetrace` and tracks a pageview on every route
 change. Use it anywhere:
 
 ```js
-const { $pulse } = useNuxtApp();
-$pulse.track("signup", { plan: "pro" });
-$pulse.identify("user-123", { plan: "pro" });
+const { $velvetrace } = useNuxtApp();
+$velvetrace.track("signup", { plan: "pro" });
+$velvetrace.identify("user-123", { plan: "pro" });
 ```
 
 To forward tracker payloads from your own domain, add
-`server/api/pulse.post.js`:
+`server/api/velvetrace.post.js`:
 
 ```js
-import { createPulseServerHandler } from "@pulse/nuxt";
+import { createVelvetraceServerHandler } from "@velvetrace/nuxt";
 
-const handler = createPulseServerHandler({
+const handler = createVelvetraceServerHandler({
   websiteId: "your-website-id",
-  baseUrl: "https://pulse.example.com",
+  baseUrl: "https://velvetrace.example.com",
 });
 export default defineEventHandler((event) => handler(event, readBody));
 ```
@@ -43,7 +43,7 @@ export default defineEventHandler((event) => handler(event, readBody));
 
 The wrapper takes the same options as the Node SDK: `websiteId`
 (required), `baseUrl` (default `http://localhost:3000`, set it to your
-Pulse instance), optional `apiKey`, `optOut`, batching, timeout and
+Velvetrace instance), optional `apiKey`, `optOut`, batching, timeout and
 retry settings. The full table is in `sdks/node/README.md`.
 
 Every capture method from the Node SDK is available on the client this

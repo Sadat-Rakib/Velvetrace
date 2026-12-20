@@ -2,11 +2,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Logo } from "@pulse/ui";
+import { Logo } from "@velvetrace/ui";
 import { api } from "@/lib/api";
 
 // Landing page for single sign-on. The identity provider sends the user
-// here with a signed token; Pulse exchanges it for a session and removes
+// here with a signed token; Velvetrace exchanges it for a session and removes
 // it from the address. When SSO is not configured, this says so plainly.
 export default function SsoPage() {
   const router = useRouter();
@@ -41,7 +41,7 @@ export default function SsoPage() {
       <div className="login-card" style={{ textAlign: "center" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, justifyContent: "center", marginBottom: 24 }}>
           <Logo size={36} />
-          <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: "-.01em" }}>pulse</span>
+          <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: "-.01em" }}>velvetrace</span>
         </div>
         <h1 style={{ fontSize: 24, margin: "0 0 8px" }}>Single sign-on</h1>
         {checking ? (

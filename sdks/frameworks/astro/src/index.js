@@ -1,20 +1,20 @@
-// Pulse for Astro. pulseIntegration returns an Astro integration that
-// injects the tracker script into every page. createPulseClient and
+// Velvetrace for Astro. velvetraceIntegration returns an Astro integration that
+// injects the tracker script into every page. createVelvetraceClient and
 // pageviewFromRequest cover server-side capture from endpoints and
 // middleware. No cookies are read, set, or sent.
 
-import { Pulse } from "@pulse/node";
+import { Velvetrace } from "@velvetrace/node";
 
-export function createPulseClient(config) {
-  return new Pulse({ userAgent: "pulse-astro-sdk/0.1.0", ...config });
+export function createVelvetraceClient(config) {
+  return new Velvetrace({ userAgent: "velvetrace-astro-sdk/0.1.0", ...config });
 }
 
 function attr(value) {
   return String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 }
 
-export function pulseScriptTag(config = {}) {
-  if (!config.websiteId) throw new Error("Pulse: websiteId is required");
+export function velvetraceScriptTag(config = {}) {
+  if (!config.websiteId) throw new Error("Velvetrace: websiteId is required");
   const baseUrl = String(config.baseUrl || "http://localhost:3000").replace(/\/+$/, "");
   const parts = [
     `src="${attr(config.scriptUrl || `${baseUrl}/script.js`)}"`,
@@ -28,10 +28,10 @@ export function pulseScriptTag(config = {}) {
   return `<script ${parts.join(" ")}></script>`;
 }
 
-export function pulseIntegration(config = {}) {
-  const tag = pulseScriptTag(config);
+export function velvetraceIntegration(config = {}) {
+  const tag = velvetraceScriptTag(config);
   return {
-    name: "@pulse/astro",
+    name: "@velvetrace/astro",
     hooks: {
       "astro:config:setup": ({ injectScript }) => {
         injectScript("page-inline", tag);
@@ -40,11 +40,11 @@ export function pulseIntegration(config = {}) {
   };
 }
 
-export function pageviewFromRequest(pulse, request, options = {}) {
+export function pageviewFromRequest(velvetrace, request, options = {}) {
   const headers = request && request.headers;
   const get = (name) => (headers && typeof headers.get === "function"
     ? headers.get(name) || undefined : undefined);
-  return pulse.pageview({
+  return velvetrace.pageview({
     url: options.url || (request && request.url) || "/",
     title: options.title,
     referrer: get("referer"),
@@ -54,5 +54,5 @@ export function pageviewFromRequest(pulse, request, options = {}) {
   });
 }
 
-export { Pulse };
-export default pulseIntegration;
+export { Velvetrace };
+export default velvetraceIntegration;

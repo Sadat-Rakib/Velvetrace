@@ -21,8 +21,8 @@ export default function ApiDocsPage() {
   const shown = useMemo(() => ops.filter((o) => `${o.method} ${o.path} ${o.operationId}`.toLowerCase().includes(query.toLowerCase())), [ops, query]);
   return (
     <main style={{ maxWidth: 960, margin: "0 auto", padding: 24, overflowWrap: "anywhere" }}>
-      <h1>Pulse API</h1>
-      <p>Every REST operation Pulse exposes. The machine readable spec lives at <a href="/api/openapi">/api/openapi</a> and works with Swagger UI or any OpenAPI tool. Use a scoped API key in the x-api-key header.</p>
+      <h1>Velvetrace API</h1>
+      <p>Every REST operation Velvetrace exposes. The machine readable spec lives at <a href="/api/openapi">/api/openapi</a> and works with Swagger UI or any OpenAPI tool. Send a personal API key as a bearer token or in the x-velvetrace-api-key header.</p>
       <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search operations" aria-label="Search operations" style={{ width: "100%", boxSizing: "border-box", padding: 10, margin: "12px 0" }} />
       {error ? <p>{error}</p> : null}
       <p>{shown.length} operations</p>

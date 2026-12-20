@@ -9,7 +9,7 @@ import {
 } from "@/server/google";
 
 // Google sends the browser back here. The state must match the signed
-// cookie Pulse set, the signed-in user must be the one who started the
+// cookie Velvetrace set, the signed-in user must be the one who started the
 // flow, and they must still be able to update the website. Tokens are
 // encrypted at rest in AppSetting JSON; no token reaches the browser.
 export async function GET(req: Request) {
@@ -28,7 +28,7 @@ export async function GET(req: Request) {
     const user = await requireUser(req, { sessionOnly: true });
     if (state.userId !== user.id) {
       throw new ApiError(403, "forbidden",
-        "This Google connection was started by a different account. Start again from Pulse.");
+        "This Google connection was started by a different account. Start again from Velvetrace.");
     }
     const website = await getWebsiteForUser(user, state.websiteId, true);
     if (!website) throw new ApiError(404, "not-found", "Website not found");

@@ -16,7 +16,7 @@ export async function POST(req: Request) {
     const body = (await readJson(req)) as { type?: string; payload?: Record<string, unknown> };
     const payload = body.payload || {};
     const cached = readCache(
-      typeof payload.cache === "string" ? payload.cache : req.headers.get("x-pulse-cache") || undefined,
+      typeof payload.cache === "string" ? payload.cache : req.headers.get("x-velvetrace-cache") || undefined,
     );
     if (!cached) throw new ApiError(401, "unauthorized", "Recording needs a tracker session first");
     const website = await prisma.website.findFirst({

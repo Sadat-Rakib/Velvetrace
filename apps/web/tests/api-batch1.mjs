@@ -1,14 +1,14 @@
-// Batch one API checks against a running Pulse with seeded demo data:
+// Batch one API checks against a running Velvetrace with seeded demo data:
 // alert cooldown, weekly email digest, anomaly note, share expiry,
 // warehouse export to S3 and BigQuery sinks, goal value and revenue.
 // Usage: node tests/api-batch1.mjs
-// Server needs PULSE_ALLOW_LOCAL_SINKS=true, CRON_SECRET set, and
-// PULSE_BIGQUERY_TOKEN_URL / PULSE_BIGQUERY_UPLOAD_BASE /
-// PULSE_BIGQUERY_API_BASE pointing at the sink on port 4010.
+// Server needs VELVETRACE_ALLOW_LOCAL_SINKS=true, CRON_SECRET set, and
+// VELVETRACE_BIGQUERY_TOKEN_URL / VELVETRACE_BIGQUERY_UPLOAD_BASE /
+// VELVETRACE_BIGQUERY_API_BASE pointing at the sink on port 4010.
 import { createHash, createHmac, generateKeyPairSync, verify } from "crypto";
 import { startSinks } from "./sinks.mjs";
 
-const base = process.env.PULSE_BASE || "http://127.0.0.1:3000";
+const base = process.env.VELVETRACE_BASE || "http://127.0.0.1:3000";
 const sink = "http://127.0.0.1:4010/hook";
 const cronSecret = process.env.CRON_SECRET || "pulse-local-cron-secret";
 let passed = 0;
@@ -53,7 +53,7 @@ try {
   const id = store.id;
 
   // 1. Alert cooldown.
-  const rule = await call(`/api/pulse/websites/${id}/alerts`, {
+  const rule = await call(`/api/velvetrace/websites/${id}/alerts`, {
     method: "POST", token: demo,
     body: {
       name: "Batch cooldown probe", metric: "pageviews", condition: "above",
@@ -65,7 +65,7 @@ try {
     JSON.stringify(rule.data));
   const ruleId = rule.data.id;
   const deliveriesBefore = sinks.state.deliveries.length;
-  const cron1 = await call("/api/pulse/cron/alerts", {
+  const cron1 = await call("/api/velvetrace/cron/alerts", {
     method: "POST", headers: { "x-cron-secret": cronSecret },
   });
   const first = cron1.data.results?.find((r) => r.ruleId === ruleId);
@@ -73,7 +73,7 @@ try {
     && first?.delivered === true, JSON.stringify(first));
   const deliveriesAfterFirst = sinks.state.deliveries.length;
   check("delivery reached the sink", deliveriesAfterFirst > deliveriesBefore);
-  const cron2 = await call("/api/pulse/cron/alerts", {
+  const cron2 = await call("/api/velvetrace/cron/alerts", {
     method: "POST", headers: { "x-cron-secret": cronSecret },
   });
   const second = cron2.data.results?.find((r) => r.ruleId === ruleId);
@@ -84,19 +84,19 @@ try {
   check("no second delivery while cooling down",
     sinks.state.deliveries.length === deliveriesAfterFirst,
     `${deliveriesAfterFirst} -> ${sinks.state.deliveries.length}`);
-  const alertsList = await call(`/api/pulse/websites/${id}/alerts`, { token: demo });
+  const alertsList = await call(`/api/velvetrace/websites/${id}/alerts`, { token: demo });
   const listed = alertsList.data.rules.find((r) => r.id === ruleId);
   check("rule shows quiet-until", Boolean(listed?.cooldownUntil));
   check("history logs the held check", alertsList.data.logs.some(
     (log) => log.ruleId === ruleId && log.deliveryStatus === "cooldown"));
-  const badCooldown = await call(`/api/pulse/websites/${id}/alerts`, {
+  const badCooldown = await call(`/api/velvetrace/websites/${id}/alerts`, {
     method: "PUT", token: demo, body: { id: ruleId, cooldownMinutes: 999999 },
   });
   check("oversized cooldown refused", badCooldown.status === 400);
-  const saraAlerts = await call(`/api/pulse/websites/${id}/alerts`, { token: sara });
+  const saraAlerts = await call(`/api/velvetrace/websites/${id}/alerts`, { token: sara });
   check("alerts need update rights", saraAlerts.status === 404);
   // Racing checks: a fresh rule, two cron calls at once, one delivery.
-  const raceRule = await call(`/api/pulse/websites/${id}/alerts`, {
+  const raceRule = await call(`/api/velvetrace/websites/${id}/alerts`, {
     method: "POST", token: demo,
     body: {
       name: "Batch race probe", metric: "pageviews", condition: "above",
@@ -105,17 +105,17 @@ try {
     },
   });
   await Promise.all([
-    call("/api/pulse/cron/alerts", { method: "POST", headers: { "x-cron-secret": cronSecret } }),
-    call("/api/pulse/cron/alerts", { method: "POST", headers: { "x-cron-secret": cronSecret } }),
+    call("/api/velvetrace/cron/alerts", { method: "POST", headers: { "x-cron-secret": cronSecret } }),
+    call("/api/velvetrace/cron/alerts", { method: "POST", headers: { "x-cron-secret": cronSecret } }),
   ]);
   const raceDeliveries = sinks.state.deliveries
     .filter((d) => d.body.includes("Batch race probe")).length;
   check("racing checks send once", raceDeliveries === 1, `got ${raceDeliveries}`);
-  await call(`/api/pulse/websites/${id}/alerts/${ruleId}`, { method: "DELETE", token: demo });
-  await call(`/api/pulse/websites/${id}/alerts/${raceRule.data.id}`, { method: "DELETE", token: demo });
+  await call(`/api/velvetrace/websites/${id}/alerts/${ruleId}`, { method: "DELETE", token: demo });
+  await call(`/api/velvetrace/websites/${id}/alerts/${raceRule.data.id}`, { method: "DELETE", token: demo });
 
   // 2. Weekly email digest per website.
-  const digest = await call(`/api/pulse/websites/${id}/reports`, {
+  const digest = await call(`/api/velvetrace/websites/${id}/reports`, {
     method: "POST", token: demo,
     body: {
       name: "Batch weekly digest", frequency: "weekly",
@@ -132,29 +132,29 @@ try {
   check("next send is Monday 09:00 in its timezone",
     nextWeekday === "Mon" && nextHour === 9, `${nextWeekday} ${nextHour}`);
   const preview = await call(
-    `/api/pulse/websites/${id}/reports/${digest.data.id}/preview`, { token: demo });
+    `/api/velvetrace/websites/${id}/reports/${digest.data.id}/preview`, { token: demo });
   check("digest preview has goals and revenue lines", preview.status === 200
     && preview.data.text.includes("Goals:")
     && preview.data.text.includes("Revenue:")
     && preview.data.text.includes("last 7 days"), preview.data.text || "");
   const previewSara = await call(
-    `/api/pulse/websites/${id}/reports/${digest.data.id}/preview`, { token: sara });
+    `/api/velvetrace/websites/${id}/reports/${digest.data.id}/preview`, { token: sara });
   check("digest preview needs update rights", previewSara.status === 404);
   const emailsBefore = sinks.state.emails.length;
   const sendNow = await call(
-    `/api/pulse/websites/${id}/reports/${digest.data.id}/send`,
+    `/api/velvetrace/websites/${id}/reports/${digest.data.id}/send`,
     { method: "POST", token: demo });
   check("weekly digest sends by email", sendNow.status === 200
     && sendNow.data.delivered === true, JSON.stringify(sendNow.data));
   check("email reached the SMTP sink with the digest subject",
     sinks.state.emails.length === emailsBefore + 1
-    && sinks.state.emails.at(-1).includes("Pulse digest: Batch weekly digest"));
-  const paused = await call(`/api/pulse/websites/${id}/reports`, {
+    && sinks.state.emails.at(-1).includes("Velvetrace digest: Batch weekly digest"));
+  const paused = await call(`/api/velvetrace/websites/${id}/reports`, {
     method: "PUT", token: demo, body: { id: digest.data.id, enabled: false },
   });
   check("digest pauses with no next send", paused.status === 200
     && paused.data.enabled === false && paused.data.nextSendAt === null);
-  const badZone = await call(`/api/pulse/websites/${id}/reports`, {
+  const badZone = await call(`/api/velvetrace/websites/${id}/reports`, {
     method: "POST", token: demo,
     body: {
       name: "Bad zone", frequency: "weekly", timezone: "Mars/Olympus",
@@ -162,13 +162,13 @@ try {
     },
   });
   check("unknown timezone refused", badZone.status === 400);
-  await call(`/api/pulse/websites/${id}/reports`, {
+  await call(`/api/velvetrace/websites/${id}/reports`, {
     method: "DELETE", token: demo, body: { id: digest.data.id },
   });
   // A digest whose slot already passed today does not fire on creation;
   // it waits for next week. Send now is the immediate path.
   const nowUtc = new Date();
-  const pastSlot = await call(`/api/pulse/websites/${id}/reports`, {
+  const pastSlot = await call(`/api/velvetrace/websites/${id}/reports`, {
     method: "POST", token: demo,
     body: {
       name: "Batch past slot digest", frequency: "weekly",
@@ -177,25 +177,25 @@ try {
     },
   });
   const emailsBeforeCron = sinks.state.emails.length;
-  await call("/api/pulse/cron/reports", {
+  await call("/api/velvetrace/cron/reports", {
     method: "POST", headers: { "x-cron-secret": cronSecret },
   });
-  const pastSlotLogs = await call(`/api/pulse/websites/${id}/reports`, { token: demo });
+  const pastSlotLogs = await call(`/api/velvetrace/websites/${id}/reports`, { token: demo });
   check("digest does not fire on creation after its slot",
     !pastSlotLogs.data.logs.some((log) => log.scheduleId === pastSlot.data.id)
     && sinks.state.emails.length === emailsBeforeCron);
-  await call(`/api/pulse/websites/${id}/reports`, {
+  await call(`/api/velvetrace/websites/${id}/reports`, {
     method: "DELETE", token: demo, body: { id: pastSlot.data.id },
   });
 
   // 3. Anomaly note.
-  const anomaly = await call(`/api/pulse/websites/${id}/anomaly`, { token: demo });
+  const anomaly = await call(`/api/velvetrace/websites/${id}/anomaly`, { token: demo });
   check("anomaly note is one plain line", anomaly.status === 200
     && typeof anomaly.data.note === "string"
     && !anomaly.data.note.includes("\n")
     && ["spike", "drop", "normal", "low-data"].includes(anomaly.data.status),
     JSON.stringify(anomaly.data));
-  const anomalyAnon = await call(`/api/pulse/websites/${id}/anomaly`);
+  const anomalyAnon = await call(`/api/velvetrace/websites/${id}/anomaly`);
   check("anomaly needs sign-in or a share link", anomalyAnon.status === 401);
 
   // 4. Public share link with expiry.
@@ -220,12 +220,12 @@ try {
   check("share slug exchanges before expiry", exchange.status === 200
     && Boolean(exchange.data.token));
   const shareHeaders = {
-    "x-pulse-share-token": exchange.data.token,
-    "x-pulse-share-context": shortShare.data.slug,
+    "x-velvetrace-share-token": exchange.data.token,
+    "x-velvetrace-share-context": shortShare.data.slug,
   };
   const shareStats = await call(`/api/websites/${id}/stats`, { headers: shareHeaders });
   check("share token reads stats before expiry", shareStats.status === 200);
-  const shareAnomaly = await call(`/api/pulse/websites/${id}/anomaly`, { headers: shareHeaders });
+  const shareAnomaly = await call(`/api/velvetrace/websites/${id}/anomaly`, { headers: shareHeaders });
   check("share token reads the anomaly note", shareAnomaly.status === 200);
   await sleep(2800);
   const exchangeAfter = await call("/api/share", {
@@ -251,8 +251,8 @@ try {
     method: "POST", body: { slug: liveShare.data.slug },
   });
   const liveHeaders = {
-    "x-pulse-share-token": liveExchange.data.token,
-    "x-pulse-share-context": liveShare.data.slug,
+    "x-velvetrace-share-token": liveExchange.data.token,
+    "x-velvetrace-share-context": liveShare.data.slug,
   };
   const shorten = await call(`/api/share/id/${liveShare.data.id}`, {
     method: "POST", token: demo,
@@ -266,7 +266,7 @@ try {
   await call(`/api/share/id/${liveShare.data.id}`, { method: "DELETE", token: demo });
 
   // 5. Warehouse export.
-  const badS3 = await call(`/api/pulse/websites/${id}/exports`, {
+  const badS3 = await call(`/api/velvetrace/websites/${id}/exports`, {
     method: "POST", token: demo,
     body: {
       name: "Incomplete S3", destination: "s3", format: "ndjson",
@@ -274,7 +274,7 @@ try {
     },
   });
   check("incomplete S3 config refused at save", badS3.status === 400);
-  const s3Job = await call(`/api/pulse/websites/${id}/exports`, {
+  const s3Job = await call(`/api/velvetrace/websites/${id}/exports`, {
     method: "POST", token: demo,
     body: {
       name: "Batch S3 export", destination: "s3", format: "ndjson",
@@ -291,7 +291,7 @@ try {
     && !JSON.stringify(s3Job.data).includes("batch-access-key"),
     JSON.stringify(s3Job.data));
   const s3Run = await call(
-    `/api/pulse/websites/${id}/exports/${s3Job.data.id}/run`,
+    `/api/velvetrace/websites/${id}/exports/${s3Job.data.id}/run`,
     { method: "POST", token: demo });
   check("S3 export uploads", s3Run.status === 200 && s3Run.data.status === "uploaded"
     && s3Run.data.rowsExported > 0
@@ -319,7 +319,7 @@ try {
   const expected = createHmac("sha256", signingKey).update(stringToSign).digest("hex");
   check("S3 upload signature verifies", signature === expected);
   // Editing with the masked secret placeholder keeps the stored secret.
-  const maskedEdit = await call(`/api/pulse/websites/${id}/exports/${s3Job.data.id}`, {
+  const maskedEdit = await call(`/api/velvetrace/websites/${id}/exports/${s3Job.data.id}`, {
     method: "PUT", token: demo,
     body: {
       config: {
@@ -331,19 +331,19 @@ try {
     },
   });
   const s3RunAfterEdit = await call(
-    `/api/pulse/websites/${id}/exports/${s3Job.data.id}/run`,
+    `/api/velvetrace/websites/${id}/exports/${s3Job.data.id}/run`,
     { method: "POST", token: demo });
   check("masked secret edit keeps the stored secret",
     maskedEdit.status === 200 && s3RunAfterEdit.data.status === "uploaded",
     JSON.stringify(s3RunAfterEdit.data));
-  const saraExports = await call(`/api/pulse/websites/${id}/exports`, { token: sara });
+  const saraExports = await call(`/api/velvetrace/websites/${id}/exports`, { token: sara });
   check("exports need update rights", saraExports.status === 404);
-  const shareExports = await call(`/api/pulse/websites/${id}/exports`, { headers: shareHeaders });
+  const shareExports = await call(`/api/velvetrace/websites/${id}/exports`, { headers: shareHeaders });
   check("share token cannot reach exports", shareExports.status === 401
     || shareExports.status === 404, `got ${shareExports.status}`);
 
   const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
-  const bqJob = await call(`/api/pulse/websites/${id}/exports`, {
+  const bqJob = await call(`/api/velvetrace/websites/${id}/exports`, {
     method: "POST", token: demo,
     body: {
       name: "Batch BigQuery export", destination: "bigquery", format: "ndjson",
@@ -359,7 +359,7 @@ try {
     && !JSON.stringify(bqJob.data).includes("PRIVATE KEY"),
     JSON.stringify(bqJob.data).slice(0, 200));
   const bqRun = await call(
-    `/api/pulse/websites/${id}/exports/${bqJob.data.id}/run`,
+    `/api/velvetrace/websites/${id}/exports/${bqJob.data.id}/run`,
     { method: "POST", token: demo });
   check("BigQuery export loads", bqRun.status === 200 && bqRun.data.status === "loaded"
     && bqRun.data.fileName === "sink-project.analytics.pulse_events",
@@ -381,7 +381,7 @@ try {
     && upload.headers.authorization === "Bearer sink-access-token"
     && sinks.state.bigQuery.polls >= 1);
 
-  const localJob = await call(`/api/pulse/websites/${id}/exports`, {
+  const localJob = await call(`/api/velvetrace/websites/${id}/exports`, {
     method: "POST", token: demo,
     body: {
       name: "Batch local export", destination: "local", format: "csv",
@@ -389,29 +389,29 @@ try {
     },
   });
   const localRun = await call(
-    `/api/pulse/websites/${id}/exports/${localJob.data.id}/run`,
+    `/api/velvetrace/websites/${id}/exports/${localJob.data.id}/run`,
     { method: "POST", token: demo });
   check("local export writes", localRun.status === 200
     && localRun.data.status === "written" && localRun.data.rowsExported > 0);
   const download = await fetch(
-    `${base}/api/pulse/websites/${id}/exports/${localJob.data.id}/download`
+    `${base}/api/velvetrace/websites/${id}/exports/${localJob.data.id}/download`
     + `?file=${encodeURIComponent(localRun.data.fileName)}`,
     { headers: { authorization: `Bearer ${demo}` } });
   const downloadText = await download.text();
   check("local export downloads", download.status === 200
     && downloadText.startsWith("created_at,event_type"));
   const traversal = await call(
-    `/api/pulse/websites/${id}/exports/${localJob.data.id}/download?file=${encodeURIComponent("../../.env")}`,
+    `/api/velvetrace/websites/${id}/exports/${localJob.data.id}/download?file=${encodeURIComponent("../../.env")}`,
     { token: demo });
   check("download path traversal refused", traversal.status === 404);
   const viewerDownload = await call(
-    `/api/pulse/websites/${id}/exports/${localJob.data.id}/download`, { token: viewer });
+    `/api/velvetrace/websites/${id}/exports/${localJob.data.id}/download`, { token: viewer });
   check("viewer cannot download exports", viewerDownload.status === 404);
-  const cronExports1 = await call("/api/pulse/cron/exports", {
+  const cronExports1 = await call("/api/velvetrace/cron/exports", {
     method: "POST", headers: { "x-cron-secret": cronSecret },
   });
   check("cron exports runs without error", cronExports1.status === 200);
-  const refuseJob = await call(`/api/pulse/websites/${id}/exports`, {
+  const refuseJob = await call(`/api/velvetrace/websites/${id}/exports`, {
     method: "POST", token: demo,
     body: {
       name: "Batch refused export", destination: "s3", format: "ndjson",
@@ -423,7 +423,7 @@ try {
     },
   });
   const refuseRun = await call(
-    `/api/pulse/websites/${id}/exports/${refuseJob.data.id}/run`,
+    `/api/velvetrace/websites/${id}/exports/${refuseJob.data.id}/run`,
     { method: "POST", token: demo });
   check("refused upload logs a plain error without the secret",
     refuseRun.data.status === "failed"
@@ -431,7 +431,7 @@ try {
     && !refuseRun.data.error.includes("batch-secret-key"),
     JSON.stringify(refuseRun.data));
   for (const job of [s3Job, bqJob, localJob, refuseJob]) {
-    await call(`/api/pulse/websites/${id}/exports/${job.data.id}`,
+    await call(`/api/velvetrace/websites/${id}/exports/${job.data.id}`,
       { method: "DELETE", token: demo });
   }
 

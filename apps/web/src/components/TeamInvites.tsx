@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Mail, RefreshCw, Trash2 } from "lucide-react";
-import { Button, CustomSelect, Logo } from "@pulse/ui";
+import { Button, CustomSelect, Logo } from "@velvetrace/ui";
 import { api } from "@/lib/api";
 
 export type TeamInvite = {
@@ -203,8 +203,8 @@ export function AcceptInvite({ token }: { token: string }) {
           : { token }),
       });
       setDone(result.role === "guest"
-        ? `You can now view ${result.websiteName || "the website"} in Pulse.`
-        : `You have joined ${result.teamName || "the team"} in Pulse.`);
+        ? `You can now view ${result.websiteName || "the website"} in Velvetrace.`
+        : `You have joined ${result.teamName || "the team"} in Velvetrace.`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not accept the invitation");
     } finally {
@@ -219,7 +219,7 @@ export function AcceptInvite({ token }: { token: string }) {
           <Logo size={40} />
           <h1 style={{ fontSize: 22 }}>This invitation link is incomplete</h1>
           <p className="muted">Open the full link from the invitation email, or ask for a new invitation.</p>
-          <Link prefetch={false} className="btn primary" href="/login">Sign in to Pulse</Link>
+          <Link prefetch={false} className="btn primary" href="/login">Sign in to Velvetrace</Link>
         </div>
       </div>
     );
@@ -233,12 +233,12 @@ export function AcceptInvite({ token }: { token: string }) {
         {done ? (
           <>
             <p className="muted" role="status">{done}</p>
-            <Link prefetch={false} className="btn primary" href="/login">Sign in to Pulse</Link>
+            <Link prefetch={false} className="btn primary" href="/login">Sign in to Velvetrace</Link>
           </>
         ) : (
           <>
             <p className="muted">
-              Already have a Pulse account? Sign in first, then open this link
+              Already have a Velvetrace account? Sign in first, then open this link
               again and accept. New here? Pick a username and password.
             </p>
             {error && <p className="error-text" role="alert">{error}</p>}

@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { Flame, MousePointerClick } from "lucide-react";
-import { CustomSelect } from "@pulse/ui";
+import { CustomSelect } from "@velvetrace/ui";
 import { api, formatNumber } from "@/lib/api";
 import { LoadError, ProgressBar, ReportHeader, useReportQuery } from "@/components/Reports";
 import { StatCells } from "@/components/AnalyticsControls";

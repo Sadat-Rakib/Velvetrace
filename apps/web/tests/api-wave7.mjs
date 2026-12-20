@@ -1,11 +1,11 @@
 // Wave 7 API checks: admin, settings and account security, plus the
-// permission matrix around them. Runs against a seeded local Pulse.
+// permission matrix around them. Runs against a seeded local Velvetrace.
 // Usage: node tests/api-wave7.mjs
-// Env: PULSE_BASE (default http://127.0.0.1:3000), SSO_SECRET for the
+// Env: VELVETRACE_BASE (default http://127.0.0.1:3000), SSO_SECRET for the
 // single sign-on exchange check (skipped with a note when unset).
 import { createHmac } from "crypto";
 
-const base = process.env.PULSE_BASE || "http://127.0.0.1:3000";
+const base = process.env.VELVETRACE_BASE || "http://127.0.0.1:3000";
 let passed = 0;
 const failures = [];
 function check(name, condition, detail = "") {
@@ -67,8 +67,8 @@ for (const [name, path] of [
   ["overview stats", `/api/websites/${store.id}/stats?startAt=${Date.now() - 30 * 864e5}&endAt=${Date.now()}`],
   ["teams", "/api/teams"],
   ["boards", "/api/boards"],
-  ["rollup", "/api/pulse/rollup"],
-  ["onboarding", "/api/pulse/onboarding"],
+  ["rollup", "/api/velvetrace/rollup"],
+  ["onboarding", "/api/velvetrace/onboarding"],
 ]) {
   const result = await call(path, { token: demo });
   check(`prior wave: ${name}`, result.status === 200, `got ${result.status}`);
@@ -98,9 +98,9 @@ for (const [name, path, method, body] of [
   ["admin websites list", "/api/admin/websites", "GET"],
   ["create user", "/api/users", "POST", { username: `x${stamp}`, password: "password-123", role: "user" }],
   ["global two-factor policy", "/api/admin/2fa/global", "POST", { required: false }],
-  ["audit log", "/api/pulse/audit", "GET"],
-  ["scheduler", "/api/pulse/scheduler", "GET"],
-  ["mail settings", "/api/pulse/settings", "GET"],
+  ["audit log", "/api/velvetrace/audit", "GET"],
+  ["scheduler", "/api/velvetrace/scheduler", "GET"],
+  ["mail settings", "/api/velvetrace/settings", "GET"],
 ]) {
   const asDemo = await call(path, { method, token: demo, body });
   check(`non-admin refused: ${name}`, asDemo.status === 403, `got ${asDemo.status}`);
@@ -334,7 +334,7 @@ const keyCreated = await call("/api/me/api-keys", {
   method: "POST", token: demo, body: { name: `wave7 check ${stamp}` },
 });
 check("api key created with one-time plain value", keyCreated.status === 201
-  && keyCreated.data.key.startsWith("pulse_"));
+  && keyCreated.data.key.startsWith("velvetrace_"));
 const plainKey = keyCreated.data.key;
 const keyList = await call("/api/me/api-keys", { token: demo });
 check("key list is masked", keyList.data.every((key) => !key.key && key.maskedKey.includes("...")));
@@ -346,9 +346,9 @@ for (const [name, path, method, body] of [
   ["two-factor status", "/api/2fa/status", "GET"],
   ["admin users", "/api/admin/users", "GET"],
   ["user admin", "/api/users", "POST", { username: `key${stamp}`, password: "password-123" }],
-  ["audit log", "/api/pulse/audit", "GET"],
-  ["scheduler", "/api/pulse/scheduler", "GET"],
-  ["mail settings", "/api/pulse/settings", "GET"],
+  ["audit log", "/api/velvetrace/audit", "GET"],
+  ["scheduler", "/api/velvetrace/scheduler", "GET"],
+  ["mail settings", "/api/velvetrace/settings", "GET"],
 ]) {
   const result = await call(path, { method, token: plainKey, body });
   check(`api key blocked: ${name}`, result.status === 403, `got ${result.status}`);
@@ -429,7 +429,7 @@ const telemetry = await fetch(`${base}/api/scripts/telemetry`);
 const telemetryText = await telemetry.text();
 check("telemetry stub is inert", telemetry.status === 200
   && telemetryText.includes("telemetry is off"));
-const auditRows = await call("/api/pulse/audit?limit=80", { token: admin });
+const auditRows = await call("/api/velvetrace/audit?limit=80", { token: admin });
 const actions = new Set((auditRows.data || []).map((row) => row.action));
 check("audit log records security actions",
   actions.has("user.create") && actions.has("api-key.create")

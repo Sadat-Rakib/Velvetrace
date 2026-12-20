@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { LayoutGrid, List, Plus, Search } from "lucide-react";
-import { Button, CustomSelect, Dialog } from "@pulse/ui";
+import { Button, CustomSelect, Dialog } from "@velvetrace/ui";
 import { api, formatNumber, Team, Website } from "@/lib/api";
 import { Sparkline } from "@/components/TrafficChart";
 import { PinnedSitesBar, sortPinnedFirst, usePinnedSites } from "@/components/PinnedSites";

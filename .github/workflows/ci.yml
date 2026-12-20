@@ -16,7 +16,7 @@ jobs:
       matrix:
         node: [20, 22]
     env:
-      DATABASE_URL: postgresql://pulse:pulse@localhost:5432/pulse
+      DATABASE_URL: postgresql://velvetrace:velvetrace@localhost:5432/velvetrace
       APP_SECRET: ci-only-not-a-real-secret
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -29,8 +29,8 @@ jobs:
         run: npx prisma generate --schema apps/web/prisma/schema.prisma
       - name: Package tests
         run: |
-          npm test --workspace=@pulse/api-client
-          npm test --workspace=@pulse/mcp
+          npm test --workspace=@velvetrace/api-client
+          npm test --workspace=@velvetrace/mcp
       - name: Production build
         run: npm run build
       - name: Typecheck

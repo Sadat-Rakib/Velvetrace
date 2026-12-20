@@ -1,4 +1,4 @@
-# Pulse for Astro
+# Velvetrace for Astro
 
 The package lives in this repo under `sdks/frameworks/astro` and
 is not published to npm yet, so install it from a local path or
@@ -10,12 +10,12 @@ Add the integration in `astro.config.mjs`:
 
 ```js
 import { defineConfig } from "astro/config";
-import pulse from "@pulse/astro";
+import velvetrace from "@velvetrace/astro";
 
 export default defineConfig({
-  integrations: [pulse({
+  integrations: [velvetrace({
     websiteId: "your-website-id",
-    baseUrl: "https://pulse.example.com",
+    baseUrl: "https://velvetrace.example.com",
   })],
 });
 ```
@@ -24,26 +24,26 @@ The integration injects the tracker script into every page. For
 server-side capture from an endpoint or middleware:
 
 ```js
-import { createPulseClient, pageviewFromRequest } from "@pulse/astro";
+import { createVelvetraceClient, pageviewFromRequest } from "@velvetrace/astro";
 
-const pulse = createPulseClient({
+const velvetrace = createVelvetraceClient({
   websiteId: "your-website-id",
-  baseUrl: "https://pulse.example.com",
+  baseUrl: "https://velvetrace.example.com",
 });
 
-pageviewFromRequest(pulse, request);
-pulse.track("signup", { plan: "pro" });
-await pulse.flush();
+pageviewFromRequest(velvetrace, request);
+velvetrace.track("signup", { plan: "pro" });
+await velvetrace.flush();
 ```
 
-If you would rather place the tag yourself, `pulseScriptTag(config)`
+If you would rather place the tag yourself, `velvetraceScriptTag(config)`
 returns the script tag as a string.
 
 ## Configuration
 
 The wrapper takes the same options as the Node SDK: `websiteId`
 (required), `baseUrl` (default `http://localhost:3000`, set it to your
-Pulse instance), optional `apiKey`, `optOut`, batching, timeout and
+Velvetrace instance), optional `apiKey`, `optOut`, batching, timeout and
 retry settings. The full table is in `sdks/node/README.md`.
 
 Every capture method from the Node SDK is available on the client this

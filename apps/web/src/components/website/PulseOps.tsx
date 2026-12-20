@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { Activity, BadgeCheck, Copy, Gauge, HeartPulse, RefreshCw, Trash2, Wallet } from "lucide-react";
-import { Button, CustomSelect, Dialog, MetricList } from "@pulse/ui";
+import { Button, CustomSelect, Dialog, MetricList } from "@velvetrace/ui";
 import { api, formatNumber } from "@/lib/api";
 import { BarSeries, StatCells } from "@/components/AnalyticsControls";
 import { formatMoney, LoadError } from "@/components/Reports";
@@ -41,7 +41,7 @@ export function RevenueTrackingView({ websiteId }: { websiteId: string }) {
       const params = new URLSearchParams({ days });
       if (nextCurrency) params.set("currency", nextCurrency);
       const result = await api<NonNullable<typeof data>>(
-        `/api/pulse/websites/${websiteId}/revenue?${params}`);
+        `/api/velvetrace/websites/${websiteId}/revenue?${params}`);
       setData(result);
       setCurrency(result.currency);
       setError("");
@@ -53,7 +53,7 @@ export function RevenueTrackingView({ websiteId }: { websiteId: string }) {
 
   const saveCurrency = async (value: string) => {
     try {
-      await api(`/api/pulse/websites/${websiteId}/revenue`, {
+      await api(`/api/velvetrace/websites/${websiteId}/revenue`, {
         method: "PUT", body: JSON.stringify({ currency: value }),
       });
       setNotice(`Site currency saved as ${value}. New revenue without a currency uses it as the reporting default.`);
@@ -162,7 +162,7 @@ export function UptimeView({ websiteId }: { websiteId: string }) {
 
   const load = useCallback(async () => {
     try {
-      const result = await api<UptimeData>(`/api/pulse/websites/${websiteId}/uptime`);
+      const result = await api<UptimeData>(`/api/velvetrace/websites/${websiteId}/uptime`);
       setData(result);
       if (result.monitor) {
         setForm({
@@ -182,7 +182,7 @@ export function UptimeView({ websiteId }: { websiteId: string }) {
   const save = async (probeNow: boolean) => {
     setBusy(true);
     try {
-      const result = await api<UptimeData>(`/api/pulse/websites/${websiteId}/uptime`, {
+      const result = await api<UptimeData>(`/api/velvetrace/websites/${websiteId}/uptime`, {
         method: "PUT",
         body: JSON.stringify({
           url: form.url, intervalMinutes: Number(form.intervalMinutes) || 5,
@@ -354,7 +354,7 @@ export function VitalsView({ websiteId }: { websiteId: string }) {
   const load = useCallback(async () => {
     try {
       setData(await api(
-        `/api/pulse/websites/${websiteId}/vitals?days=${days}&minSamples=${minSamples}`));
+        `/api/velvetrace/websites/${websiteId}/vitals?days=${days}&minSamples=${minSamples}`));
       setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load web vitals");
@@ -473,7 +473,7 @@ export function VitalsView({ websiteId }: { websiteId: string }) {
             <p className="muted small">Add this after the tracker script on your site.</p>
             <pre className="small" style={{
               background: "var(--sunken)", borderRadius: 12, padding: 12, overflowX: "auto", margin: 0,
-            }}>{`<script defer src="/pulse-vitals.js" data-website-id="${websiteId}"></script>`}</pre>
+            }}>{`<script defer src="/velvetrace-vitals.js" data-website-id="${websiteId}"></script>`}</pre>
           </section>
         </>
       )}
@@ -498,7 +498,7 @@ export function QualityView({ websiteId }: { websiteId: string }) {
   const [error, setError] = useState("");
   const load = useCallback(async () => {
     try {
-      setData(await api(`/api/pulse/websites/${websiteId}/quality?days=${days}`));
+      setData(await api(`/api/velvetrace/websites/${websiteId}/quality?days=${days}`));
       setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load data quality");
@@ -506,12 +506,12 @@ export function QualityView({ websiteId }: { websiteId: string }) {
   }, [websiteId, days]);
   useEffect(() => { load(); }, [load]);
   useEffect(() => {
-    api<NonNullable<typeof bot>>(`/api/pulse/websites/${websiteId}/bot-filter`)
+    api<NonNullable<typeof bot>>(`/api/velvetrace/websites/${websiteId}/bot-filter`)
       .then(setBot).catch(() => setBot(null));
   }, [websiteId]);
   const toggleBots = async (filterBots: boolean) => {
     try {
-      setBot(await api(`/api/pulse/websites/${websiteId}/bot-filter`, {
+      setBot(await api(`/api/velvetrace/websites/${websiteId}/bot-filter`, {
         method: "PUT", body: JSON.stringify({ filterBots }),
       }));
       setBotNotice(filterBots
@@ -654,7 +654,7 @@ export function BadgeWebhooksView({ websiteId }: { websiteId: string }) {
 
   const load = useCallback(async () => {
     try {
-      const result = await api<WebhookData>(`/api/pulse/websites/${websiteId}/webhooks`);
+      const result = await api<WebhookData>(`/api/velvetrace/websites/${websiteId}/webhooks`);
       setData(result);
       if (result.webhook) {
         setForm({
@@ -670,15 +670,15 @@ export function BadgeWebhooksView({ websiteId }: { websiteId: string }) {
   }, [websiteId]);
   useEffect(() => { load(); }, [load]);
   useEffect(() => {
-    api<NonNullable<typeof deploy>>(`/api/pulse/websites/${websiteId}/deploy-token`)
+    api<NonNullable<typeof deploy>>(`/api/velvetrace/websites/${websiteId}/deploy-token`)
       .then(setDeploy).catch(() => setDeploy(null));
-    api<NonNullable<typeof statusPage>>(`/api/pulse/websites/${websiteId}/status-page`)
+    api<NonNullable<typeof statusPage>>(`/api/velvetrace/websites/${websiteId}/status-page`)
       .then(setStatusPage).catch(() => setStatusPage(null));
   }, [websiteId]);
 
   const changeStatusPage = async (action: string, message: string) => {
     try {
-      setStatusPage(await api(`/api/pulse/websites/${websiteId}/status-page`, {
+      setStatusPage(await api(`/api/velvetrace/websites/${websiteId}/status-page`, {
         method: "PUT", body: JSON.stringify({ action }),
       }));
       setNotice(message);
@@ -690,7 +690,7 @@ export function BadgeWebhooksView({ websiteId }: { websiteId: string }) {
 
   const save = async (payload: Record<string, unknown>, message: string) => {
     try {
-      setData(await api(`/api/pulse/websites/${websiteId}/webhooks`, {
+      setData(await api(`/api/velvetrace/websites/${websiteId}/webhooks`, {
         method: "PUT", body: JSON.stringify(payload),
       }));
       setNotice(message);
@@ -713,7 +713,7 @@ export function BadgeWebhooksView({ websiteId }: { websiteId: string }) {
   const [origin, setOrigin] = useState("");
   useEffect(() => { setOrigin(window.location.origin); }, []);
   const badgeUrl = data?.badge.token
-    ? `${origin}/api/pulse/badge/${websiteId}?token=${data.badge.token}` : "";
+    ? `${origin}/api/velvetrace/badge/${websiteId}?token=${data.badge.token}` : "";
   const statusUrl = data?.badge.token
     ? `${origin}/status/${websiteId}?token=${data.badge.token}` : "";
 
@@ -776,7 +776,7 @@ export function BadgeWebhooksView({ websiteId }: { websiteId: string }) {
           <h2 style={{ fontSize: 16, marginTop: 0 }}>Event webhook</h2>
           <p className="muted small">
             Each accepted pageview or event is posted as JSON. With a secret set,
-            deliveries carry an x-pulse-signature header you can verify.
+            deliveries carry an x-velvetrace-signature header you can verify.
           </p>
           <div className="field" style={{ marginBottom: 12 }}>
             <label htmlFor="webhook-url">Endpoint URL</label>
@@ -866,7 +866,7 @@ export function BadgeWebhooksView({ websiteId }: { websiteId: string }) {
       <section className="card" aria-label="Deploy annotations" style={{ marginBottom: 16 }}>
         <h2 style={{ fontSize: 16, marginTop: 0 }}>Deploy annotations</h2>
         <p className="muted small">
-          Your deploy step can post here after a release and Pulse adds a
+          Your deploy step can post here after a release and Velvetrace adds a
           marker to the traffic chart. The token is shown once when issued
           and stored hashed. Send it in the Authorization header, never in
           the address.
@@ -889,7 +889,7 @@ export function BadgeWebhooksView({ websiteId }: { websiteId: string }) {
           background: "var(--sunken)", borderRadius: 12, padding: 12,
           overflowX: "auto", margin: "0 0 12px", whiteSpace: "pre-wrap",
           overflowWrap: "anywhere",
-        }}>{`curl -X POST ${origin}/api/pulse/websites/${websiteId}/deploy-annotation \\
+        }}>{`curl -X POST ${origin}/api/velvetrace/websites/${websiteId}/deploy-annotation \\
   -H "Authorization: Bearer <deploy-token>" \\
   -H "Content-Type: application/json" \\
   -H "Idempotency-Key: <deploy-id>" \\
@@ -897,7 +897,7 @@ export function BadgeWebhooksView({ websiteId }: { websiteId: string }) {
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <Button variant="primary" onClick={async () => {
             try {
-              setDeploy(await api(`/api/pulse/websites/${websiteId}/deploy-token`,
+              setDeploy(await api(`/api/velvetrace/websites/${websiteId}/deploy-token`,
                 { method: "POST" }));
               setNotice("New deploy token issued. Any older token stops working.");
               setError("");
@@ -967,7 +967,7 @@ export function BadgeWebhooksView({ websiteId }: { websiteId: string }) {
             <Button variant="danger" onClick={async () => {
               setConfirmRevoke(false);
               try {
-                setDeploy(await api(`/api/pulse/websites/${websiteId}/deploy-token`,
+                setDeploy(await api(`/api/velvetrace/websites/${websiteId}/deploy-token`,
                   { method: "DELETE" }));
                 setNotice("Deploy token revoked.");
               } catch (err) {
@@ -986,7 +986,7 @@ export function BadgeWebhooksView({ websiteId }: { websiteId: string }) {
             <Button variant="danger" onClick={async () => {
               setConfirmRemove(false);
               try {
-                setData(await api(`/api/pulse/websites/${websiteId}/webhooks`, { method: "DELETE" }));
+                setData(await api(`/api/velvetrace/websites/${websiteId}/webhooks`, { method: "DELETE" }));
                 setForm({ url: "", secret: "", enabled: true, events: "both" });
                 setNotice("Webhook removed.");
               } catch (err) {

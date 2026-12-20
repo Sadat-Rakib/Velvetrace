@@ -1,8 +1,8 @@
 {
-  "name": "@pulse/mcp",
+  "name": "@velvetrace/mcp",
   "version": "0.5.0",
   "license": "MIT",
-  "description": "Read-only Model Context Protocol server for Pulse analytics.",
+  "description": "Read-only Model Context Protocol server for Velvetrace analytics.",
   "type": "module",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
@@ -15,7 +15,7 @@
     }
   },
   "bin": {
-    "pulse-mcp": "./dist/esm/bin.js"
+    "velvetrace-mcp": "./dist/esm/bin.js"
   },
   "files": [
     "dist",
@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.3.1",
-    "@pulse/api-client": "*",
+    "@velvetrace/api-client": "*",
     "zod": "^4.6.6"
   },
   "devDependencies": {

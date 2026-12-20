@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { use, useCallback, useEffect, useState } from "react";
 import { Radio } from "lucide-react";
-import { Button, DateRangePicker, Dialog, MetricList } from "@pulse/ui";
+import { Button, DateRangePicker, Dialog, MetricList } from "@velvetrace/ui";
 import { api, formatDuration, formatNumber, shareBasePath, Website } from "@/lib/api";
 import { filterQuery, rangeQuery } from "@/lib/filters";
 import TrafficChart, { SeriesPoint } from "@/components/TrafficChart";
@@ -102,12 +102,12 @@ export function OverviewView({ websiteId }: { websiteId: string }) {
       setWeekly(weeklyData);
       setAnnotations(annotationData);
       // The anomaly line is a side note: if it fails, the overview stands.
-      api<{ status: string; note: string }>(`/api/pulse/websites/${websiteId}/anomaly`)
+      api<{ status: string; note: string }>(`/api/velvetrace/websites/${websiteId}/anomaly`)
         .then(setAnomaly).catch(() => setAnomaly(null));
       // Down time on the dashboard. Share viewers do not get the monitor
       // details, so a refusal here simply leaves the strip out.
       if (!shareBasePath()) {
-        api<NonNullable<typeof uptime>>(`/api/pulse/websites/${websiteId}/uptime`)
+        api<NonNullable<typeof uptime>>(`/api/velvetrace/websites/${websiteId}/uptime`)
           .then((result) => setUptime(result.monitor ? result : null))
           .catch(() => setUptime(null));
       }

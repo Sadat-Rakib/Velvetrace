@@ -1,10 +1,10 @@
 import { z } from "zod";
-import type { PulseClient } from "@pulse/api-client";
+import type { VelvetraceClient } from "@velvetrace/api-client";
 import type { McpLogger } from "./logger.js";
 import { McpToolError } from "./errors.js";
 
 export interface ToolContext {
-  client: PulseClient;
+  client: VelvetraceClient;
   logger: McpLogger;
   identity?: { userId?: string; clientId?: string; requestId?: string };
 }

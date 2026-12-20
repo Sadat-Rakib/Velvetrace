@@ -10,7 +10,7 @@ import {
 // Email invitations to a team, or as a website guest.
 //
 // Honest scope notes:
-// - Pulse accounts have no email field, so the invite email is only the
+// - Velvetrace accounts have no email field, so the invite email is only the
 //   delivery address. Holding the one-time token is what proves the invite,
 //   and accepting while signed in binds it to that account.
 // - A team role joins through the existing TeamUser table and sees what any
@@ -135,11 +135,11 @@ export async function sendInviteMail(
   const base = (process.env.APP_URL || origin).replace(/\/+$/, "");
   const link = `${base}/invite/accept?token=${encodeURIComponent(token)}`;
   const where = invite.role === "guest"
-    ? `view the ${invite.website?.name || "website"} dashboard in Pulse`
-    : `join the ${invite.team?.name || "team"} team in Pulse`;
+    ? `view the ${invite.website?.name || "website"} dashboard in Velvetrace`
+    : `join the ${invite.team?.name || "team"} team in Velvetrace`;
   return sendLoggedEmail({
     to: invite.email,
-    subject: "You have been invited to Pulse",
+    subject: "You have been invited to Velvetrace",
     kind: "invite",
     text: [
       `You have been invited to ${where}.`,

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button, Logo } from "@pulse/ui";
+import { Button, Logo } from "@velvetrace/ui";
 import { api } from "@/lib/api";
 export default function LoginPage() {
   const router = useRouter();
@@ -10,14 +10,14 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [providers, setProviders] = useState<{
-    google: boolean; oidc: { label: string } | null; saml: { label: string } | null; signup?: boolean;
+    google: boolean; oidc: { label: string } | null; saml: { label: string } | null; signup?: boolean; firstRun?: boolean;
   }>({ google: false, oidc: null, saml: null });
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const fromRedirect = params.get("error");
     if (fromRedirect) setError(fromRedirect);
-    api<{ google: boolean; oidc: { label: string } | null; saml: { label: string } | null; signup?: boolean }>("/api/auth/providers")
-      .then(setProviders).catch(() => undefined);
+    api<{ google: boolean; oidc: { label: string } | null; saml: { label: string } | null; signup?: boolean; firstRun?: boolean }>("/api/auth/providers")
+      .then((p) => { if (p.firstRun) router.replace("/signup"); else setProviders(p); }).catch(() => undefined);
   }, []);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,7 +41,7 @@ export default function LoginPage() {
       <form className="login-card" onSubmit={submit}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 24 }}>
           <Logo size={36} />
-          <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: "-.01em" }}>pulse</span>
+          <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: "-.01em" }}>velvetrace</span>
         </div>
         <h1 style={{ fontSize: 24, margin: "0 0 4px" }}>Welcome back</h1>
         <p className="muted" style={{ marginTop: 0, marginBottom: 24 }}>Sign in to see how your sites are doing.</p>

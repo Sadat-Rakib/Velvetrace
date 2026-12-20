@@ -5,7 +5,7 @@ import { badRequest } from "./errors";
 // Outbound address guard shared by delivery channels, uptime probes and
 // warehouse uploads. Only http and https, no credentials in the URL, and
 // private or reserved addresses are refused unless the operator sets
-// PULSE_ALLOW_LOCAL_SINKS=true for local testing.
+// VELVETRACE_ALLOW_LOCAL_SINKS=true for local testing.
 
 export function assertUrlShape(raw: string) {
   let url: URL;
@@ -54,7 +54,7 @@ function isPrivateIp(ip: string): boolean {
 // redirects are followed manually with the same check each hop.
 export async function assertPublicUrl(raw: string) {
   const url = assertUrlShape(raw);
-  if (process.env.PULSE_ALLOW_LOCAL_SINKS === "true") return url;
+  if (process.env.VELVETRACE_ALLOW_LOCAL_SINKS === "true") return url;
   const host = url.hostname.replace(/^\[|\]$/g, "");
   if (host === "localhost" || host.endsWith(".local") || host.endsWith(".internal")) {
     throw new Error("That address points inside this network and was refused");

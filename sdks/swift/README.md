@@ -1,4 +1,4 @@
-# Pulse Swift SDK
+# Velvetrace Swift SDK
 
 Swift Package Manager package for iOS 15, macOS 12, tvOS 15 and
 watchOS 8 and later. It lives in this repo under `sdks/swift` and is not
@@ -7,23 +7,23 @@ published yet, so add it as a local package dependency.
 ## Usage
 
 ```swift
-import Pulse
+import Velvetrace
 
-var config = PulseConfig(websiteId: "your-website-id")
-config.baseUrl = "https://pulse.example.com"
+var config = VelvetraceConfig(websiteId: "your-website-id")
+config.baseUrl = "https://velvetrace.example.com"
 // config.apiKey = "..." // optional
-let pulse = Pulse(config: config)
+let velvetrace = Velvetrace(config: config)
 
-pulse.screen("Pricing")
-pulse.track("signup", data: ["plan": "pro"])
-pulse.identify("user-123", properties: ["plan": "pro"])
-pulse.group("company", groupId: "acme", properties: ["seats": 12])
-pulse.revenue(49, currency: "USD")
-pulse.aiGeneration(model: "model-name", promptTokens: 120, completionTokens: 40)
+velvetrace.screen("Pricing")
+velvetrace.track("signup", data: ["plan": "pro"])
+velvetrace.identify("user-123", properties: ["plan": "pro"])
+velvetrace.group("company", groupId: "acme", properties: ["seats": 12])
+velvetrace.revenue(49, currency: "USD")
+velvetrace.aiGeneration(model: "model-name", promptTokens: 120, completionTokens: 40)
 
-let variant = await pulse.evaluateFlag("checkout", distinctId: "user-123")
+let variant = await velvetrace.evaluateFlag("checkout", distinctId: "user-123")
 
-await pulse.shutdown() // flushes the queue
+await velvetrace.shutdown() // flushes the queue
 ```
 
 `screen` records a pageview with a screen path, so app screens land in
@@ -34,9 +34,9 @@ background.
 
 | Option | Default | Notes |
 | --- | --- | --- |
-| `websiteId` | required | The website id from your Pulse dashboard. |
-| `baseUrl` | `http://localhost:3000` | Your Pulse instance. Set this to its public address in production. |
-| `apiKey` | none | Optional. Sent as `x-pulse-api-key` and a bearer token when set. Ingestion does not require it; set it only if your instance expects one. |
+| `websiteId` | required | The website id from your Velvetrace dashboard. |
+| `baseUrl` | `http://localhost:3000` | Your Velvetrace instance. Set this to its public address in production. |
+| `apiKey` | none | Optional. Sent as `x-velvetrace-api-key` and a bearer token when set. Ingestion does not require it; set it only if your instance expects one. |
 | `optOut` | `false` | Start opted out. `optOut()` and `optIn()` switch at runtime and drop anything queued. |
 | `flushAt` | `20` | Queue size that triggers a send. |
 | `flushInterval` | 5 seconds | Timer send. Set to zero to send only on `flush()`. |
@@ -62,7 +62,7 @@ Python and Ruby, `websiteId` elsewhere.
   counts, latency and cost. Prompt and response text are not sent unless
   you put them in the data yourself.
 - Flag evaluation: reads the running experiments for the website from
-  `GET /api/pulse/experiments/config`, assigns a variant by a
+  `GET /api/velvetrace/experiments/config`, assigns a variant by a
   deterministic weighted hash of website, key and visitor, and records
   one exposure event. The same visitor keeps the same variant.
 

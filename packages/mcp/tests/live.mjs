@@ -1,17 +1,17 @@
-// Live checks for both packages against a running seeded Pulse.
-// Usage: PULSE_BASE=http://127.0.0.1:3100 node tests/live.mjs
+// Live checks for both packages against a running seeded Velvetrace.
+// Usage: VELVETRACE_BASE=http://127.0.0.1:3100 node tests/live.mjs
 // Signs in as demo, creates an API key through the client, then exercises
 // the client, every MCP tool handler, the HTTP handler and the stdio bin.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { PulseClient, isPulseApiError } from "@pulse/api-client";
+import { VelvetraceClient, isVelvetraceApiError } from "@velvetrace/api-client";
 import {
   allTools,
-  createPulseMcpHttpHandler,
+  createVelvetraceMcpHttpHandler,
   silentLogger,
 } from "../dist/esm/index.js";
 
-const base = process.env.PULSE_BASE || "http://127.0.0.1:3100";
+const base = process.env.VELVETRACE_BASE || "http://127.0.0.1:3100";
 let passed = 0;
 function check(name, condition, detail = "") {
   assert.ok(condition, `${name} ${detail}`);
@@ -20,7 +20,7 @@ function check(name, condition, detail = "") {
 }
 
 // Sign in and mint an API key through the client itself.
-const anonymous = new PulseClient({ baseUrl: `${base}/api` });
+const anonymous = new VelvetraceClient({ baseUrl: `${base}/api` });
 const login = await anonymous.login({
   username: "demo",
   password: "demo-password",
@@ -34,7 +34,7 @@ check("getMe answers for the session token", Boolean(me.username || me.id));
 const created = await session.createMyApiKey({ name: "wave8-live-test" });
 check("createMyApiKey returns the plain key once", typeof created.key === "string");
 
-const client = new PulseClient({ baseUrl: `${base}/api`, apiKey: created.key });
+const client = new VelvetraceClient({ baseUrl: `${base}/api`, apiKey: created.key });
 const websites = await client.listWebsites({ includeTeams: true });
 check("api key lists websites", Array.isArray(websites) && websites.length > 0);
 const site = websites[0];
@@ -53,8 +53,8 @@ try {
   check("unauthenticated call throws", false);
 } catch (error) {
   check(
-    "unauthenticated call throws a PulseApiError 401",
-    isPulseApiError(error) && error.status === 401 && error.isUnauthorized,
+    "unauthenticated call throws a VelvetraceApiError 401",
+    isVelvetraceApiError(error) && error.status === 401 && error.isUnauthorized,
   );
 }
 try {
@@ -63,7 +63,7 @@ try {
 } catch (error) {
   check(
     "unknown website throws 403 or 404",
-    isPulseApiError(error) && [403, 404].includes(error.status),
+    isVelvetraceApiError(error) && [403, 404].includes(error.status),
     `status ${error.status}`,
   );
 }
@@ -142,9 +142,9 @@ const propertyValues = await allTools
 check("event property values answer", propertyValues.values.length > 0);
 
 // HTTP handler: legacy stateless JSON-RPC with verified authInfo.
-const handler = createPulseMcpHttpHandler({
+const handler = createVelvetraceMcpHttpHandler({
   createClient: async (authInfo) =>
-    new PulseClient({ baseUrl: `${base}/api`, apiKey: authInfo.token }),
+    new VelvetraceClient({ baseUrl: `${base}/api`, apiKey: authInfo.token }),
   logger: silentLogger,
 });
 const authInfo = { token: created.key, clientId: "live-test", scopes: [] };
@@ -176,7 +176,7 @@ const initialised = await rpc({
 });
 check(
   "http initialize names the server",
-  initialised.result?.serverInfo?.name === "pulse",
+  initialised.result?.serverInfo?.name === "velvetrace",
   JSON.stringify(initialised).slice(0, 200),
 );
 const listed = await rpc({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} });
@@ -213,8 +213,8 @@ const bin = spawn(process.execPath, ["dist/esm/bin.js"], {
   cwd: new URL("..", import.meta.url).pathname,
   env: {
     ...process.env,
-    PULSE_API_URL: `${base}/api`,
-    PULSE_API_KEY: created.key,
+    VELVETRACE_API_URL: `${base}/api`,
+    VELVETRACE_API_KEY: created.key,
   },
   stdio: ["pipe", "pipe", "pipe"],
 });
@@ -249,8 +249,8 @@ const messages = stdout
   .filter(Boolean)
   .map((line) => JSON.parse(line));
 check(
-  "stdio bin initialises as pulse",
-  messages.some((message) => message.result?.serverInfo?.name === "pulse"),
+  "stdio bin initialises as velvetrace",
+  messages.some((message) => message.result?.serverInfo?.name === "velvetrace"),
   stdout.slice(0, 200),
 );
 check(
@@ -270,14 +270,14 @@ check("stdio logs tool calls to stderr", stderr.includes("tool_call"), stderr.sl
 // Bin without credentials exits 1 with the reason on stderr.
 const bare = spawn(process.execPath, ["dist/esm/bin.js"], {
   cwd: new URL("..", import.meta.url).pathname,
-  env: { ...process.env, PULSE_API_URL: "", PULSE_URL: "", PULSE_API_TOKEN: "", PULSE_API_KEY: "" },
+  env: { ...process.env, VELVETRACE_API_URL: "", VELVETRACE_URL: "", VELVETRACE_API_TOKEN: "", VELVETRACE_API_KEY: "" },
   stdio: ["ignore", "pipe", "pipe"],
 });
 let bareStderr = "";
 bare.stderr.on("data", (chunk) => (bareStderr += chunk));
 const bareCode = await new Promise((resolve) => bare.on("exit", resolve));
 check("bin without credentials exits 1", bareCode === 1);
-check("bin names the credential variables", /PULSE_API_TOKEN/.test(bareStderr));
+check("bin names the credential variables", /VELVETRACE_API_TOKEN/.test(bareStderr));
 
 // Clean up the key the test created.
 await session.deleteMyApiKey({ keyId: created.id });

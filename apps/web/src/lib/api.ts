@@ -5,8 +5,8 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   if (typeof window !== "undefined" && (window.location.pathname.startsWith("/share/") || window.location.pathname.startsWith("/embed/"))) {
     const token = window.sessionStorage.getItem("pulse_share_token");
     const slug = window.sessionStorage.getItem("pulse_share_slug");
-    if (token) shareHeaders["x-pulse-share-token"] = token;
-    if (slug) shareHeaders["x-pulse-share-context"] = slug;
+    if (token) shareHeaders["x-velvetrace-share-token"] = token;
+    if (slug) shareHeaders["x-velvetrace-share-context"] = slug;
   }
   const res = await fetch(path, {
     ...init,

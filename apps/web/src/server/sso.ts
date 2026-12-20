@@ -13,7 +13,7 @@ import { decryptToken, encryptToken, publicOrigin } from "./google";
 // OIDC: a real discovery plus authorization code flow with PKCE, state
 // and nonce. The ID token signature is checked against the provider's
 // published keys (jose is already a dependency), along with issuer,
-// audience and nonce. A verified email is matched to an existing Pulse
+// audience and nonce. A verified email is matched to an existing Velvetrace
 // username. There is no public signup and no account creation here.
 //
 // SAML: configuration, SP metadata, AuthnRequest redirect and an ACS
@@ -300,12 +300,12 @@ export async function userForVerifiedEmail(email: string, allowedDomain: string 
   }
   if (allowedDomain && !email.endsWith(`@${allowedDomain}`)) {
     throw new ApiError(403, "forbidden",
-      "That email domain is not allowed to sign in to this Pulse install.");
+      "That email domain is not allowed to sign in to this Velvetrace install.");
   }
   const user = await prisma.user.findUnique({ where: { username: email } });
   if (!user || user.deletedAt) {
     throw new ApiError(401, "unauthorized",
-      "No Pulse account uses that email address. Ask an admin to create the account first; sign-in does not create accounts.");
+      "No Velvetrace account uses that email address. Ask an admin to create the account first; sign-in does not create accounts.");
   }
   return user;
 }

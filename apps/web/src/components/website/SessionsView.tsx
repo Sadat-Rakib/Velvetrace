@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import { use, useCallback, useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Search } from "lucide-react";
-import { CustomSelect, DateRangePicker } from "@pulse/ui";
+import { CustomSelect, DateRangePicker } from "@velvetrace/ui";
 import { api, formatDuration, formatNumber, sessionHref } from "@/lib/api";
 import { filterQuery, rangeQuery } from "@/lib/filters";
 import {

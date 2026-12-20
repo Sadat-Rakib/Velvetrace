@@ -4,7 +4,7 @@ import {
   Bell, FlaskConical, Lightbulb, Mail, MessageCircleQuestion, Pause, Play,
   Plus, Radio, Send, Trash2,
 } from "lucide-react";
-import { Button, CustomSelect, Dialog, MetricList } from "@pulse/ui";
+import { Button, CustomSelect, Dialog, MetricList } from "@velvetrace/ui";
 import { api, formatNumber } from "@/lib/api";
 import { StatCells } from "@/components/AnalyticsControls";
 import { LoadError } from "@/components/Reports";
@@ -13,7 +13,7 @@ import {
   ChannelFields, ChannelState, channelLabel, fmtDate, Notice, PageHead, PeriodPicker,
 } from "@/components/pulse-shared";
 
-// Insights, Ask Pulse, Alerts, Scheduled Reports, Live Debugger and
+// Insights, Ask Velvetrace, Alerts, Scheduled Reports, Live Debugger and
 // Experiments for one website.
 
 type Totals = {
@@ -29,7 +29,7 @@ export function InsightsView({ websiteId }: { websiteId: string }) {
   const [error, setError] = useState("");
   const load = useCallback(async () => {
     try {
-      setData(await api(`/api/pulse/websites/${websiteId}/insights?days=${days}`));
+      setData(await api(`/api/velvetrace/websites/${websiteId}/insights?days=${days}`));
       setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load insights");
@@ -86,7 +86,7 @@ export function AskView({ websiteId }: { websiteId: string }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   useEffect(() => {
-    api<{ examples: string[]; capabilities: string[] }>(`/api/pulse/websites/${websiteId}/ask`)
+    api<{ examples: string[]; capabilities: string[] }>(`/api/velvetrace/websites/${websiteId}/ask`)
       .then((data) => { setExamples(data.examples); setCapabilities(data.capabilities); })
       .catch(() => undefined);
   }, [websiteId]);
@@ -95,7 +95,7 @@ export function AskView({ websiteId }: { websiteId: string }) {
     if (!trimmed) return;
     setBusy(true); setError("");
     try {
-      setResult(await api(`/api/pulse/websites/${websiteId}/ask`, {
+      setResult(await api(`/api/velvetrace/websites/${websiteId}/ask`, {
         method: "POST", body: JSON.stringify({ question: trimmed }),
       }));
     } catch (err) {
@@ -104,7 +104,7 @@ export function AskView({ websiteId }: { websiteId: string }) {
   };
   return (
     <>
-      <PageHead title="Ask Pulse"
+      <PageHead title="Ask Velvetrace"
         description="Ask about this website in plain words. The plan that ran is shown with the answer, and questions outside the supported shapes are refused rather than guessed." />
       <LoadError error={error} onRetry={() => ask(question)} />
       <section className="card" aria-label="Ask a question" style={{ marginBottom: 16 }}>
@@ -228,7 +228,7 @@ export function AlertsView({ websiteId }: { websiteId: string }) {
   const load = useCallback(async () => {
     try {
       const data = await api<{ rules: AlertRule[]; logs: AlertLog[] }>(
-        `/api/pulse/websites/${websiteId}/alerts`);
+        `/api/velvetrace/websites/${websiteId}/alerts`);
       setRules(data.rules); setLogs(data.logs); setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load alerts");
@@ -238,7 +238,7 @@ export function AlertsView({ websiteId }: { websiteId: string }) {
 
   const create = async () => {
     try {
-      await api(`/api/pulse/websites/${websiteId}/alerts`, {
+      await api(`/api/velvetrace/websites/${websiteId}/alerts`, {
         method: "POST",
         body: JSON.stringify({
           name: form.name, metric: form.metric, condition: form.condition,
@@ -260,7 +260,7 @@ export function AlertsView({ websiteId }: { websiteId: string }) {
 
   const toggle = async (rule: AlertRule, enabled: boolean) => {
     try {
-      await api(`/api/pulse/websites/${websiteId}/alerts`, {
+      await api(`/api/velvetrace/websites/${websiteId}/alerts`, {
         method: "PUT", body: JSON.stringify({ id: rule.id, enabled }),
       });
       setNotice(enabled ? `${rule.name} is on.` : `${rule.name} is off.`);
@@ -273,7 +273,7 @@ export function AlertsView({ websiteId }: { websiteId: string }) {
   const remove = async () => {
     if (!confirmDelete) return;
     try {
-      await api(`/api/pulse/websites/${websiteId}/alerts/${confirmDelete.id}`, { method: "DELETE" });
+      await api(`/api/velvetrace/websites/${websiteId}/alerts/${confirmDelete.id}`, { method: "DELETE" });
       setNotice(`${confirmDelete.name} deleted, with its history.`);
       setConfirmDelete(null);
       load();
@@ -484,7 +484,7 @@ export function ReportsDigestView({ websiteId }: { websiteId: string }) {
   const load = useCallback(async () => {
     try {
       const data = await api<{ schedules: ReportSchedule[]; logs: ReportLog[] }>(
-        `/api/pulse/websites/${websiteId}/reports`);
+        `/api/velvetrace/websites/${websiteId}/reports`);
       setSchedules(data.schedules); setLogs(data.logs); setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load scheduled reports");
@@ -494,7 +494,7 @@ export function ReportsDigestView({ websiteId }: { websiteId: string }) {
 
   const create = async () => {
     try {
-      await api(`/api/pulse/websites/${websiteId}/reports`, {
+      await api(`/api/velvetrace/websites/${websiteId}/reports`, {
         method: "POST",
         body: JSON.stringify({
           ...form,
@@ -522,7 +522,7 @@ export function ReportsDigestView({ websiteId }: { websiteId: string }) {
     setSending(schedule.id);
     try {
       const result = await api<{ delivered: boolean; deliveryStatus: string }>(
-        `/api/pulse/websites/${websiteId}/reports/${schedule.id}/send`, { method: "POST" });
+        `/api/velvetrace/websites/${websiteId}/reports/${schedule.id}/send`, { method: "POST" });
       setNotice(result.delivered
         ? `${schedule.name} sent by ${channelLabel(schedule.channel)}.`
         : `${schedule.name} could not be delivered: ${result.deliveryStatus}. The attempt is in the history below.`);
@@ -534,7 +534,7 @@ export function ReportsDigestView({ websiteId }: { websiteId: string }) {
 
   const toggle = async (schedule: ReportSchedule, enabled: boolean) => {
     try {
-      await api(`/api/pulse/websites/${websiteId}/reports`, {
+      await api(`/api/velvetrace/websites/${websiteId}/reports`, {
         method: "PUT", body: JSON.stringify({ id: schedule.id, enabled }),
       });
       setNotice(enabled ? `${schedule.name} is on.` : `${schedule.name} is paused.`);
@@ -547,7 +547,7 @@ export function ReportsDigestView({ websiteId }: { websiteId: string }) {
   const showPreview = async (schedule: ReportSchedule) => {
     try {
       const data = await api<{ subject: string; text: string; format?: string }>(
-        `/api/pulse/websites/${websiteId}/reports/${schedule.id}/preview`);
+        `/api/velvetrace/websites/${websiteId}/reports/${schedule.id}/preview`);
       setPreview({
         name: schedule.name, subject: data.subject, text: data.text,
         format: data.format,
@@ -560,7 +560,7 @@ export function ReportsDigestView({ websiteId }: { websiteId: string }) {
   const remove = async () => {
     if (!confirmDelete) return;
     try {
-      await api(`/api/pulse/websites/${websiteId}/reports`, {
+      await api(`/api/velvetrace/websites/${websiteId}/reports`, {
         method: "DELETE", body: JSON.stringify({ id: confirmDelete.id }),
       });
       setNotice(`${confirmDelete.name} deleted.`);
@@ -608,7 +608,7 @@ export function ReportsDigestView({ websiteId }: { websiteId: string }) {
                         </Button>
                         {(schedule.frequency === "monthly" || schedule.format === "pdf") && (
                           <a className="btn outline sm"
-                            href={`/api/pulse/websites/${websiteId}/reports/${schedule.id}/pdf`}>
+                            href={`/api/velvetrace/websites/${websiteId}/reports/${schedule.id}/pdf`}>
                             Download PDF
                           </a>
                         )}
@@ -773,7 +773,7 @@ export function DebuggerView({ websiteId }: { websiteId: string }) {
       const params = new URLSearchParams({ limit: "25" });
       if (search.trim()) params.set("search", search.trim());
       if (type !== "all") params.set("type", type);
-      setEvents(await api(`/api/pulse/websites/${websiteId}/events/live?${params}`));
+      setEvents(await api(`/api/velvetrace/websites/${websiteId}/events/live?${params}`));
       setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load live events");
@@ -928,7 +928,7 @@ export function ExperimentsView({ websiteId }: { websiteId: string }) {
 
   const load = useCallback(async () => {
     try {
-      setExperiments(await api(`/api/pulse/websites/${websiteId}/experiments`));
+      setExperiments(await api(`/api/velvetrace/websites/${websiteId}/experiments`));
       setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load experiments");
@@ -938,7 +938,7 @@ export function ExperimentsView({ websiteId }: { websiteId: string }) {
 
   const create = async () => {
     try {
-      await api(`/api/pulse/websites/${websiteId}/experiments`, {
+      await api(`/api/velvetrace/websites/${websiteId}/experiments`, {
         method: "POST",
         body: JSON.stringify({
           name: form.name, key: form.key, conversionEvent: form.conversionEvent,
@@ -959,7 +959,7 @@ export function ExperimentsView({ websiteId }: { websiteId: string }) {
 
   const setStatus = async (experiment: Experiment, status: string) => {
     try {
-      await api(`/api/pulse/websites/${websiteId}/experiments/${experiment.id}`, {
+      await api(`/api/velvetrace/websites/${websiteId}/experiments/${experiment.id}`, {
         method: "PUT", body: JSON.stringify({ status }),
       });
       setNotice(`${experiment.name} is now ${status}.`);
@@ -972,7 +972,7 @@ export function ExperimentsView({ websiteId }: { websiteId: string }) {
   const remove = async () => {
     if (!confirmDelete) return;
     try {
-      await api(`/api/pulse/websites/${websiteId}/experiments/${confirmDelete.id}`,
+      await api(`/api/velvetrace/websites/${websiteId}/experiments/${confirmDelete.id}`,
         { method: "DELETE" });
       setNotice(`${confirmDelete.name} deleted. Exposure events stay in the traffic data.`);
       setConfirmDelete(null);
@@ -1001,7 +1001,7 @@ export function ExperimentsView({ websiteId }: { websiteId: string }) {
         </p>
         <pre className="small" style={{
           background: "var(--sunken)", borderRadius: 12, padding: 12, overflowX: "auto", margin: 0,
-        }}>{`<script defer src="/pulse-ab.js" data-website-id="${websiteId}"></script>`}</pre>
+        }}>{`<script defer src="/velvetrace-ab.js" data-website-id="${websiteId}"></script>`}</pre>
       </section>
       {experiments.length ? experiments.map((experiment) => (
         <section className="card" key={experiment.id} aria-label={experiment.name}

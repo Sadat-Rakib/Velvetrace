@@ -13,7 +13,7 @@ import { buildReportPdf, pdfFileName } from "./pdf";
 
 export { assertPublicUrl, assertUrlShape };
 
-// Pulse operator extras: roll-up, custom dashboards, alerts, digests,
+// Velvetrace operator extras: roll-up, custom dashboards, alerts, digests,
 // experiments, uptime, badge and status, webhooks, the ask assistant,
 // insights, data quality, vitals, revenue tracking, SMTP settings,
 // the scheduler and the audit log.
@@ -21,7 +21,7 @@ export { assertPublicUrl, assertUrlShape };
 // Delivery goes to the channel the operator configured. Outbound URLs are
 // checked before any request is made: only http and https, no credentials
 // in the URL, and private or reserved addresses are refused unless the
-// operator sets PULSE_ALLOW_LOCAL_SINKS=true for local testing.
+// operator sets VELVETRACE_ALLOW_LOCAL_SINKS=true for local testing.
 
 export const CHANNELS = ["webhook", "slack", "discord", "telegram", "email"] as const;
 export type Channel = typeof CHANNELS[number];
@@ -90,7 +90,7 @@ export async function deliver(
       const body = JSON.stringify({ title, text, ...(csv ? { csv } : {}) });
       const headers: Record<string, string> = {};
       if (secret) {
-        headers["x-pulse-signature"] = `sha256=${createHmac("sha256", secret).update(body).digest("hex")}`;
+        headers["x-velvetrace-signature"] = `sha256=${createHmac("sha256", secret).update(body).digest("hex")}`;
       }
       const checked = await assertPublicUrl(target);
       const controller = new AbortController();
@@ -174,8 +174,8 @@ export async function sendEmail(to: string, subject: string, text: string, csv?:
     ];
     if (csv) {
       parts.push(
-        `--${boundary}`, "Content-Type: text/csv; name=\"pulse-digest.csv\"",
-        "Content-Disposition: attachment; filename=\"pulse-digest.csv\"",
+        `--${boundary}`, "Content-Type: text/csv; name=\"velvetrace-digest.csv\"",
+        "Content-Disposition: attachment; filename=\"velvetrace-digest.csv\"",
         "Content-Transfer-Encoding: base64", "",
         Buffer.from(csv).toString("base64").replace(/(.{76})/g, "$1\r\n"),
       );
@@ -781,7 +781,7 @@ export async function evaluateAlertRule(rule: {
   let deliveryStatus = suppressed ? "cooldown" : "not-sent";
   if (fired) {
     const result = await deliver(rule.channel, rule.channelTarget, rule.channelSecret,
-      `Pulse alert: ${rule.name}`, message);
+      `Velvetrace alert: ${rule.name}`, message);
     delivered = result.delivered;
     deliveryStatus = result.status;
   }
@@ -1068,7 +1068,7 @@ export async function sendReportSchedule(schedule: {
   const digest = monthly ? monthly.digest : await buildDigest(schedule.websiteId, days);
   const subject = schedule.frequency === "monthly"
     ? `${monthly?.siteName || "Website"} monthly report`
-    : `Pulse digest: ${schedule.name}`;
+    : `Velvetrace digest: ${schedule.name}`;
   const result = await deliver(schedule.channel, schedule.channelTarget, schedule.channelSecret,
     subject, digest.text, digest.csv,
     monthly && schedule.channel === "email"
@@ -1228,7 +1228,7 @@ export async function experimentResults(experiment: {
   };
 }
 
-// Ask Pulse: a question becomes a structured plan from a fixed allow-list,
+// Ask Velvetrace: a question becomes a structured plan from a fixed allow-list,
 // and only that plan runs. The plan is returned with the answer so the
 // reading can be checked. Questions outside the list are refused with
 // the capability list instead of a guess.
@@ -1863,7 +1863,7 @@ export async function probeMonitor(monitor: {
       try {
         res = await fetch(checked, {
           method: "GET", redirect: "manual", signal: controller.signal,
-          headers: { "user-agent": "Pulse uptime check" },
+          headers: { "user-agent": "Velvetrace uptime check" },
         });
       } finally { clearTimeout(timer); }
       status = res.status;
@@ -1901,7 +1901,7 @@ export async function probeMonitor(monitor: {
     });
     if (monitor.notifyWebhookUrl) {
       const result = await deliver("webhook", monitor.notifyWebhookUrl, null,
-        `Pulse uptime: ${website?.name || "Website"} is down`,
+        `Velvetrace uptime: ${website?.name || "Website"} is down`,
         `${monitor.url} did not answer as expected (${error || `HTTP ${status}`}).`);
       await prisma.pulseUptimeIncident.update({
         where: { id: incident.id }, data: { notified: result.delivered },
@@ -1913,7 +1913,7 @@ export async function probeMonitor(monitor: {
     });
     if (monitor.notifyWebhookUrl) {
       await deliver("webhook", monitor.notifyWebhookUrl, null,
-        `Pulse uptime: ${website?.name || "Website"} is back`,
+        `Velvetrace uptime: ${website?.name || "Website"} is back`,
         `${monitor.url} answered HTTP ${status} in ${responseMs} ms.`);
     }
   }
@@ -1960,7 +1960,7 @@ export async function forwardEvent(input: {
     const checked = await assertPublicUrl(config.url);
     const headers: Record<string, string> = { "content-type": "application/json" };
     if (config.secret) {
-      headers["x-pulse-signature"] = `sha256=${createHmac("sha256", config.secret).update(body).digest("hex")}`;
+      headers["x-velvetrace-signature"] = `sha256=${createHmac("sha256", config.secret).update(body).digest("hex")}`;
     }
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 6000);
@@ -2203,7 +2203,7 @@ export function startSchedulerLoop() {
   globalForScheduler.pulseSchedulerStarted = true;
   const owner = `instance-${randomBytes(4).toString("hex")}`;
   // Serverless hosts freeze the process between requests, so the loop
-  // cannot keep time there. /api/pulse/cron/run does the same work when
+  // cannot keep time there. /api/velvetrace/cron/run does the same work when
   // a scheduler (Vercel cron, GitHub Actions) calls it.
   if (process.env.VERCEL || process.env.DISABLE_SCHEDULER_LOOP) return;
   const tick = async () => {
@@ -2218,7 +2218,7 @@ export function startSchedulerLoop() {
         if (due) await runSchedulerJob(job, owner);
       }
     } catch (error) {
-      console.error("Pulse scheduler tick failed", error);
+      console.error("Velvetrace scheduler tick failed", error);
     }
   };
   setTimeout(tick, 15000);

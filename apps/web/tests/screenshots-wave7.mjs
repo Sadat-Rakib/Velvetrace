@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, writeFileSync } from "fs";
 import os from "os";
 import path from "path";
 
-const base = process.env.PULSE_BASE || "http://127.0.0.1:3000";
+const base = process.env.VELVETRACE_BASE || "http://127.0.0.1:3000";
 const outDir = process.argv[2] || path.resolve("docs/screenshots/wave7");
 const chromeBin = process.env.CHROME_BIN
   || path.join(os.homedir(), ".cache/ms-playwright/chromium-1248/chrome-linux64/chrome");
@@ -37,7 +37,7 @@ if (!adminToken) {
 }
 const sites = (await api("/api/websites", { headers: { authorization: `Bearer ${demoToken}` } })).data;
 const store = sites.find((site) => site.name === "Northwind Store");
-const docs = sites.find((site) => site.name === "Pulse Docs");
+const docs = sites.find((site) => site.name === "Velvetrace Docs");
 
 const chrome = spawn(chromeBin, [
   "--headless=new", "--disable-gpu", "--no-sandbox",

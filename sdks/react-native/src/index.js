@@ -1,17 +1,17 @@
-// Pulse React Native SDK. Wraps the platform-neutral Pulse client and
+// Velvetrace React Native SDK. Wraps the platform-neutral Velvetrace client and
 // adds screen tracking plus opt-out persistence through a storage
 // adapter the app supplies (for example AsyncStorage). No cookies are
 // read, set, or sent, and nothing is stored unless the app passes a
 // storage adapter.
 
-import { Pulse } from "@pulse/node";
+import { Velvetrace } from "@velvetrace/node";
 
-const OPT_OUT_KEY = "pulse-opt-out";
+const OPT_OUT_KEY = "velvetrace-opt-out";
 
-export class PulseReactNative extends Pulse {
+export class VelvetraceReactNative extends Velvetrace {
   constructor(config = {}) {
     super({
-      userAgent: "pulse-react-native-sdk/0.1.0",
+      userAgent: "velvetrace-react-native-sdk/0.1.0",
       flushIntervalMs: 10000,
       ...config,
     });
@@ -49,7 +49,7 @@ export class PulseReactNative extends Pulse {
   // same reports as web pageviews. Repeated views of the screen that
   // is already current are skipped.
   screen(name, properties) {
-    if (!name) throw new Error("Pulse: screen(name) needs a screen name");
+    if (!name) throw new Error("Velvetrace: screen(name) needs a screen name");
     if (name === this.currentScreen) return false;
     this.currentScreen = name;
     const path = name.startsWith("/") ? name : `/${name}`;
@@ -60,7 +60,7 @@ export class PulseReactNative extends Pulse {
   // AppState module; returns an unsubscribe function.
   flushOnBackground(appState) {
     if (!appState || typeof appState.addEventListener !== "function") {
-      throw new Error("Pulse: flushOnBackground(AppState) needs AppState");
+      throw new Error("Velvetrace: flushOnBackground(AppState) needs AppState");
     }
     const subscription = appState.addEventListener("change", (state) => {
       if (state === "background" || state === "inactive") {
@@ -75,8 +75,8 @@ export class PulseReactNative extends Pulse {
   }
 }
 
-export function createPulse(config) {
-  return new PulseReactNative(config);
+export function createVelvetrace(config) {
+  return new VelvetraceReactNative(config);
 }
 
-export default PulseReactNative;
+export default VelvetraceReactNative;

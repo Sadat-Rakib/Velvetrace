@@ -37,7 +37,7 @@ export const GET = websiteRoute(async ({ websiteId, query, user }) => {
       configured: true, connected: true, developerTokenSet: false,
       customers: [], customerId: connection.adsCustomerId || null,
       campaigns: [], totals: null,
-      message: "Google Ads needs a developer token. Create one in a Google Ads manager account under Tools, API Center, set GOOGLE_ADS_DEVELOPER_TOKEN, and restart Pulse.",
+      message: "Google Ads needs a developer token. Create one in a Google Ads manager account under Tools, API Center, set GOOGLE_ADS_DEVELOPER_TOKEN, and restart Velvetrace.",
     };
   }
   const days = Math.min(Math.max(Number(query.get("days")) || 30, 1), 365);

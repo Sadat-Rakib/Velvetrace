@@ -1,4 +1,4 @@
-# Pulse for Remix
+# Velvetrace for Remix
 
 The package lives in this repo under `sdks/frameworks/remix` and
 is not published to npm yet, so install it from a local path or
@@ -11,17 +11,17 @@ Track client transitions from the root route:
 ```jsx
 import { useEffect } from "react";
 import { useLocation } from "@remix-run/react";
-import { createPulseClient, trackLocationChange } from "@pulse/remix";
+import { createVelvetraceClient, trackLocationChange } from "@velvetrace/remix";
 
-const pulse = createPulseClient({
+const velvetrace = createVelvetraceClient({
   websiteId: "your-website-id",
-  baseUrl: "https://pulse.example.com",
+  baseUrl: "https://velvetrace.example.com",
 });
 
 export default function App() {
   const location = useLocation();
   useEffect(() => {
-    trackLocationChange(pulse, location);
+    trackLocationChange(velvetrace, location);
   }, [location]);
   return <Outlet />;
 }
@@ -30,21 +30,21 @@ export default function App() {
 Server-side capture from a loader or action:
 
 ```js
-import { pageviewFromRequest } from "@pulse/remix";
+import { pageviewFromRequest } from "@velvetrace/remix";
 
-pageviewFromRequest(pulse, request);
-pulse.track("signup", { plan: "pro" });
-await pulse.flush();
+pageviewFromRequest(velvetrace, request);
+velvetrace.track("signup", { plan: "pro" });
+await velvetrace.flush();
 ```
 
 To forward tracker payloads from your own domain, add a resource route:
 
 ```js
-import { createPulseResourceRoute } from "@pulse/remix";
+import { createVelvetraceResourceRoute } from "@velvetrace/remix";
 
-export const action = createPulseResourceRoute({
+export const action = createVelvetraceResourceRoute({
   websiteId: "your-website-id",
-  baseUrl: "https://pulse.example.com",
+  baseUrl: "https://velvetrace.example.com",
 });
 ```
 
@@ -52,7 +52,7 @@ export const action = createPulseResourceRoute({
 
 The wrapper takes the same options as the Node SDK: `websiteId`
 (required), `baseUrl` (default `http://localhost:3000`, set it to your
-Pulse instance), optional `apiKey`, `optOut`, batching, timeout and
+Velvetrace instance), optional `apiKey`, `optOut`, batching, timeout and
 retry settings. The full table is in `sdks/node/README.md`.
 
 Every capture method from the Node SDK is available on the client this

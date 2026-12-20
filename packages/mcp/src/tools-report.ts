@@ -695,7 +695,7 @@ const getEngagement: ToolDefinition<
       .describe("Look back this many days. Defaults to 30."),
   }),
   async handler(input, { client }) {
-    const result = await client.getPulseWebsitesWebsiteIdEngagement({
+    const result = await client.getVelvetraceWebsitesWebsiteIdEngagement({
       websiteId: input.websiteId,
       ...(input.days ? { days: input.days } : {}),
     });

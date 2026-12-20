@@ -28,7 +28,7 @@ export {
 export const CORS_HEADERS: Record<string, string> = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "GET, POST, OPTIONS",
-  "access-control-allow-headers": "content-type, x-pulse-cache",
+  "access-control-allow-headers": "content-type, x-velvetrace-cache",
   "access-control-max-age": "86400",
 };
 
@@ -100,7 +100,7 @@ export function geoHeaders(req: Request) {
 
 // ISP, organisation, usage type, connection type and ASN, from the
 // headers a trusted proxy or a paid geo database sets. Header names
-// can be pointed elsewhere with PULSE_ASN_HEADER and friends. When
+// can be pointed elsewhere with VELVETRACE_ASN_HEADER and friends. When
 // proxy headers are not trusted these stay empty, because a caller
 // could otherwise claim any network it likes.
 export function networkHeaders(req: Request): NetworkFields {
@@ -412,7 +412,7 @@ export async function handleSend(req: Request, body: SendBody) {
 
   const distinctId = payload.id ? String(payload.id).slice(0, 255)
     : payload.distinctId ? String(payload.distinctId).slice(0, 255) : null;
-  const cached = readCache(typeof payload.cache === "string" ? payload.cache : req.headers.get("x-pulse-cache") || undefined);
+  const cached = readCache(typeof payload.cache === "string" ? payload.cache : req.headers.get("x-velvetrace-cache") || undefined);
   const now = Date.now();
   const sessionId = cached && cached.websiteId === websiteId
     ? cached.sessionId

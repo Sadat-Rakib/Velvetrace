@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { CheckCircle2, Copy, SearchCheck, TriangleAlert } from "lucide-react";
-import { Button } from "@pulse/ui";
+import { Button } from "@velvetrace/ui";
 import { api } from "@/lib/api";
 
 type VerifyResult = {
@@ -21,9 +21,9 @@ type VerifyResult = {
 const VERDICT_TEXT: Record<string, string> = {
   installed: "The tracker is on the page and events are arriving. You are set.",
   "script-found-no-events": "The tracker tag is on the page, but no events arrived in the last day. Visit the site once, then check again. Ad blockers and consent tools can also hold the tag back.",
-  "wrong-website-id": "A Pulse tag is on the page, but it carries a different website id, so its events land in another website.",
-  "gtm-found-check-tag": "Google Tag Manager is on the page but the Pulse tag was not in the page itself. That is normal when the tag lives inside GTM. Visit the site and watch for events below.",
-  "not-found": "No Pulse tag was found on that page. Add the snippet to the page head, or use the Google Tag Manager tag below.",
+  "wrong-website-id": "A Velvetrace tag is on the page, but it carries a different website id, so its events land in another website.",
+  "gtm-found-check-tag": "Google Tag Manager is on the page but the Velvetrace tag was not in the page itself. That is normal when the tag lives inside GTM. Visit the site and watch for events below.",
+  "not-found": "No Velvetrace tag was found on that page. Add the snippet to the page head, or use the Google Tag Manager tag below.",
   "not-a-web-page": "That address did not return a web page, so there was nothing to inspect.",
   "fetch-failed": "The page could not be fetched from here. Check the address, then try again.",
 };
@@ -57,7 +57,7 @@ export function VerifyInstallPanel({ websiteId, domain }: {
     <section className="card" aria-label="Check installation">
       <h2><SearchCheck size={18} /> Check installation</h2>
       <p>
-        Pulse fetches the page, looks for the tracker tag, and checks
+        Velvetrace fetches the page, looks for the tracker tag, and checks
         whether events have been arriving.
       </p>
       <div className="field" style={{ marginBottom: 12 }}>
@@ -127,7 +127,7 @@ export function GtmInstallPanel({ websiteId }: { websiteId: string }) {
     <section className="card" aria-label="Install with Google Tag Manager">
       <h2>Install with Google Tag Manager</h2>
       <p>
-        If your site already runs Google Tag Manager, add Pulse as a custom
+        If your site already runs Google Tag Manager, add Velvetrace as a custom
         HTML tag instead of editing the page.
       </p>
       <label style={{ display: "flex", gap: 8, alignItems: "center" }}>

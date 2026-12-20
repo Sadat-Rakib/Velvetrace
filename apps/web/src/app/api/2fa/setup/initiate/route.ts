@@ -18,10 +18,10 @@ export async function POST(req: Request) {
       create: { userId: user.id, pendingSecretEncrypted: encryptSecret(secret) },
       update: { pendingSecretEncrypted: encryptSecret(secret) },
     });
-    const label = encodeURIComponent(`Pulse:${user.username}`);
+    const label = encodeURIComponent(`Velvetrace:${user.username}`);
     return NextResponse.json({
       secret,
-      otpauthUrl: `otpauth://totp/${label}?secret=${secret}&issuer=Pulse&digits=6&period=30`,
+      otpauthUrl: `otpauth://totp/${label}?secret=${secret}&issuer=Velvetrace&digits=6&period=30`,
     });
   } catch (error) { return errorResponse(error); }
 }

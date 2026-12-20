@@ -1,10 +1,10 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>com.pulseanalytics</groupId>
-  <artifactId>pulse-analytics</artifactId>
+  <groupId>com.velvetrace</groupId>
+  <artifactId>velvetrace</artifactId>
   <version>0.1.0</version>
-  <name>Pulse Analytics Java SDK</name>
-  <description>Java SDK for Pulse analytics.</description>
+  <name>Velvetrace Java SDK</name>
+  <description>Java SDK for Velvetrace analytics.</description>
   <properties>
     <maven.compiler.source>17</maven.compiler.source>
     <maven.compiler.target>17</maven.compiler.target>

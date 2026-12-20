@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { Bot, Copy, KeyRound, Plus, Trash2 } from "lucide-react";
-import { Button } from "@pulse/ui";
+import { Button } from "@velvetrace/ui";
 import { api, formatNumber } from "@/lib/api";
 import { BarSeries, StatCells } from "@/components/AnalyticsControls";
 import { LoadError } from "@/components/Reports";
@@ -60,7 +60,7 @@ export function AgentsView({ websiteId, shared = false }: { websiteId: string; s
     try {
       const q = new URLSearchParams({ days });
       if (category) q.set("category", category);
-      setData(await api(`/api/pulse/websites/${websiteId}/agents?${q}`));
+      setData(await api(`/api/velvetrace/websites/${websiteId}/agents?${q}`));
       setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load the AI agents report");
@@ -229,9 +229,9 @@ export function AgentsView({ websiteId, shared = false }: { websiteId: string; s
 }
 
 function snippets(origin: string, websiteId: string, key: string | null) {
-  const keyHeader = key ? `, "x-pulse-agent-key": "${key}"` : "";
+  const keyHeader = key ? `, "x-velvetrace-agent-key": "${key}"` : "";
   return {
-    next: `// middleware.ts (Next.js). Reports AI agent requests to Pulse.
+    next: `// middleware.ts (Next.js). Reports AI agent requests to Velvetrace.
 import { NextResponse, type NextRequest, type NextFetchEvent } from "next/server";
 
 const AGENTS = /gptbot|chatgpt-user|oai-searchbot|claude|anthropic|perplexity|gemini|google-extended|googlebot|bingbot|meta-external|ccbot|bytespider|amazonbot|applebot|duckassist|mistral|browser-use|firecrawl|jina/i;
@@ -272,7 +272,7 @@ app.use((req, res, next) => {
   next();
 });`,
     curl: `curl -X POST ${origin}/api/agents/collect \\
-  -H "content-type: application/json"${key ? ` \\\n  -H "x-pulse-agent-key: ${key}"` : ""} \\
+  -H "content-type: application/json"${key ? ` \\\n  -H "x-velvetrace-agent-key: ${key}"` : ""} \\
   -d '{"websiteId":"${websiteId}","hits":[{"path":"/pricing","status":200,"userAgent":"Mozilla/5.0 (compatible; ChatGPT-User/1.0)"}]}'`,
   };
 }
@@ -285,13 +285,13 @@ function AgentSetup({ websiteId, onSaved }: { websiteId: string; onSaved: () => 
   const [origin, setOrigin] = useState("");
   useEffect(() => {
     setOrigin(window.location.origin);
-    api<Settings>(`/api/pulse/websites/${websiteId}/agents/settings`).then((s) => {
+    api<Settings>(`/api/velvetrace/websites/${websiteId}/agents/settings`).then((s) => {
       setSettings(s); setGoals(s.goals);
     }).catch(() => undefined);
   }, [websiteId]);
   const save = async (body: Record<string, unknown>, done: string) => {
     try {
-      const next = await api<Settings>(`/api/pulse/websites/${websiteId}/agents/settings`, {
+      const next = await api<Settings>(`/api/velvetrace/websites/${websiteId}/agents/settings`, {
         method: "PUT", body: JSON.stringify(body),
       });
       setSettings(next); setGoals(next.goals); setNotice(done); onSaved();
@@ -337,7 +337,7 @@ function AgentSetup({ websiteId, onSaved }: { websiteId: string; onSaved: () => 
         <h2 style={{ fontSize: 16, marginTop: 0 }}><Bot size={16} style={{ verticalAlign: "-2px" }} /> Send agent requests from your server</h2>
         <p className="muted small" style={{ marginTop: 0 }}>
           Most AI agents fetch pages without running JavaScript, so the script tag never sees them.
-          Add this to your server and Pulse gets each agent request with its real status code.
+          Add this to your server and Velvetrace gets each agent request with its real status code.
           Requests from people are skipped before they leave your server, and addresses are only used to group a visit, never stored.
         </p>
         <div role="tablist" aria-label="Snippet language" style={{ display: "flex", gap: 8, marginBottom: 10 }}>

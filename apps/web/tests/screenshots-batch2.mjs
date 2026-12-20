@@ -8,9 +8,9 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "fs
 import os from "os";
 import path from "path";
 
-const base = process.env.PULSE_BASE || "http://127.0.0.1:3000";
+const base = process.env.VELVETRACE_BASE || "http://127.0.0.1:3000";
 const outDir = process.argv[2] || path.resolve("docs/screenshots/batch2");
-const serverLog = process.env.PULSE_SERVER_LOG || "/tmp/pulse-batch2-server.log";
+const serverLog = process.env.VELVETRACE_SERVER_LOG || "/tmp/pulse-batch2-server.log";
 const chromeBin = process.env.CHROME_BIN
   || path.join(os.homedir(), ".cache/ms-playwright/chromium-1248/chrome-linux64/chrome");
 mkdirSync(outDir, { recursive: true });

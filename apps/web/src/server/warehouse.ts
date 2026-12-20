@@ -31,7 +31,7 @@ export function exportConfigProblem(destination: string, config: ExportConfig) {
       let url: URL;
       try { url = new URL(endpoint); } catch { return "That endpoint address does not look right"; }
       if (url.username || url.password) return "Endpoint addresses with embedded credentials are not accepted";
-      if (url.protocol !== "https:" && process.env.PULSE_ALLOW_LOCAL_SINKS !== "true") {
+      if (url.protocol !== "https:" && process.env.VELVETRACE_ALLOW_LOCAL_SINKS !== "true") {
         return "The endpoint must use https";
       }
     }
@@ -107,7 +107,7 @@ export async function uploadToS3(
     ? `${endpoint.replace(/\/+$/, "")}/${bucket}/${encodedKey}`
     : `https://${bucket}.s3.${region}.amazonaws.com/${encodedKey}`;
   const checked = await assertPublicUrl(url);
-  if (checked.protocol !== "https:" && process.env.PULSE_ALLOW_LOCAL_SINKS !== "true") {
+  if (checked.protocol !== "https:" && process.env.VELVETRACE_ALLOW_LOCAL_SINKS !== "true") {
     throw new Error("The storage endpoint must use https");
   }
   const now = new Date();
@@ -176,7 +176,7 @@ async function bigQueryAccessToken(config: ExportConfig) {
   const assertion = `${header}.${claims}.${signature}`;
   // Server environment only, for pointing tests at a local sink. Job
   // config can never set these, so a job cannot redirect the credential.
-  const tokenUrl = process.env.PULSE_BIGQUERY_TOKEN_URL
+  const tokenUrl = process.env.VELVETRACE_BIGQUERY_TOKEN_URL
     || "https://oauth2.googleapis.com/token";
   const checked = await assertPublicUrl(tokenUrl);
   const res = await fetchWithTimeout(checked.toString(), {
@@ -223,9 +223,9 @@ export async function loadToBigQuery(
   const { projectId, dataset, table } = bigQueryTarget(config);
   const location = text(config, "location");
   const token = await bigQueryAccessToken(config);
-  const uploadBase = (process.env.PULSE_BIGQUERY_UPLOAD_BASE
+  const uploadBase = (process.env.VELVETRACE_BIGQUERY_UPLOAD_BASE
     || "https://bigquery.googleapis.com").replace(/\/+$/, "");
-  const apiBase = (process.env.PULSE_BIGQUERY_API_BASE
+  const apiBase = (process.env.VELVETRACE_BIGQUERY_API_BASE
     || "https://bigquery.googleapis.com").replace(/\/+$/, "");
   const job = {
     configuration: {

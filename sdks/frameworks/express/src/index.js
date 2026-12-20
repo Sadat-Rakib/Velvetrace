@@ -1,17 +1,17 @@
-// Pulse for Express. pulseMiddleware records a pageview when each
-// response finishes, with status and duration. pulseErrorHandler
+// Velvetrace for Express. velvetraceMiddleware records a pageview when each
+// response finishes, with status and duration. velvetraceErrorHandler
 // records an error event and passes the error on. Both use duck-typed
 // req/res objects, so no express import is needed here. No cookies are
 // read, set, or sent.
 
-import { Pulse } from "@pulse/node";
+import { Velvetrace } from "@velvetrace/node";
 
-export function createPulseClient(config) {
-  return new Pulse({ userAgent: "pulse-express-sdk/0.1.0", ...config });
+export function createVelvetraceClient(config) {
+  return new Velvetrace({ userAgent: "velvetrace-express-sdk/0.1.0", ...config });
 }
 
-export function pulseMiddleware(config = {}) {
-  const pulse = config.pulse || createPulseClient(config);
+export function velvetraceMiddleware(config = {}) {
+  const velvetrace = config.velvetrace || createVelvetraceClient(config);
   const skip = typeof config.skip === "function"
     ? config.skip
     : (req) => req.method !== "GET";
@@ -20,7 +20,7 @@ export function pulseMiddleware(config = {}) {
     res.on("finish", () => {
       if (skip(req, res)) return;
       const host = (req.headers && req.headers.host) || config.hostname;
-      pulse.pageview({
+      velvetrace.pageview({
         url: host ? `https://${host}${req.originalUrl || req.url || "/"}` : (req.originalUrl || req.url || "/"),
         hostname: host ? String(host).split(":")[0] : undefined,
         referrer: req.headers && req.headers.referer,
@@ -32,35 +32,35 @@ export function pulseMiddleware(config = {}) {
     });
     if (typeof next === "function") next();
   };
-  middleware.pulse = pulse;
+  middleware.velvetrace = velvetrace;
   return middleware;
 }
 
-export function pulseErrorHandler(config = {}) {
-  const pulse = config.pulse || createPulseClient(config);
+export function velvetraceErrorHandler(config = {}) {
+  const velvetrace = config.velvetrace || createVelvetraceClient(config);
   const handler = (error, req, res, next) => {
-    pulse.track("server-error", {
+    velvetrace.track("server-error", {
       name: (error && error.name) || "Error",
       message: String((error && error.message) || error).slice(0, 500),
       status: res && res.statusCode,
     }, { url: (req && (req.originalUrl || req.url)) || "/" });
     if (typeof next === "function") next(error);
   };
-  handler.pulse = pulse;
+  handler.velvetrace = velvetrace;
   return handler;
 }
 
 
 // AI agents. Most AI agents fetch pages without running JavaScript, so
-// the browser script never sees them. pulseAgents reports each request
+// the browser script never sees them. velvetraceAgents reports each request
 // whose user agent looks like an AI agent, AI crawler or search engine
 // to /api/agents/collect, with its real status code and duration.
 // Requests from people are skipped here and never leave your server.
-// The address is sent only so Pulse can group one agent's requests into
-// a visit; Pulse hashes it and does not store it.
+// The address is sent only so Velvetrace can group one agent's requests into
+// a visit; Velvetrace hashes it and does not store it.
 export const AGENT_PATTERN = /gptbot|chatgpt-user|oai-searchbot|openai|claude|anthropic|perplexity|gemini|google-extended|google-agent|googlebot|bingbot|duckduckbot|applebot|yandexbot|baiduspider|meta-external|meta-ai|ccbot|bytespider|amazonbot|cohere|duckassist|mistral|browser-use|firecrawl|jina|youbot|kagi|phind/i;
 
-export function pulseAgents(config = {}) {
+export function velvetraceAgents(config = {}) {
   const baseUrl = String(config.baseUrl || "http://localhost:3000").replace(/\/$/, "");
   const websiteId = config.websiteId;
   const pattern = config.pattern || AGENT_PATTERN;
@@ -72,7 +72,7 @@ export function pulseAgents(config = {}) {
     if (!queue.length || !send) return Promise.resolve();
     const hits = queue.splice(0, 100);
     const headers = { "content-type": "application/json" };
-    if (config.agentKey) headers["x-pulse-agent-key"] = config.agentKey;
+    if (config.agentKey) headers["x-velvetrace-agent-key"] = config.agentKey;
     return Promise.resolve(send(`${baseUrl}/api/agents/collect`, {
       method: "POST", headers, body: JSON.stringify({ websiteId, hits }),
     })).catch(() => undefined);
@@ -98,5 +98,5 @@ export function pulseAgents(config = {}) {
   return middleware;
 }
 
-export { Pulse };
-export default pulseMiddleware;
+export { Velvetrace };
+export default velvetraceMiddleware;

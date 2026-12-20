@@ -1,16 +1,16 @@
 export {
-  PulseClient,
+  VelvetraceClient,
   API_VERSION,
   DEFAULT_BASE_URL,
   API_KEY_HEADER,
-  type PulseClientOptions,
+  type VelvetraceClientOptions,
   type RequestOptions,
   type FetchLike,
 } from "./client.js";
 export {
-  PulseApiError,
-  isPulseApiError,
-  type PulseApiErrorBody,
+  VelvetraceApiError,
+  isVelvetraceApiError,
+  type VelvetraceApiErrorBody,
 } from "./errors.js";
 export {
   operations,

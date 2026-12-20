@@ -1,4 +1,4 @@
-# Pulse React Native SDK
+# Velvetrace React Native SDK
 
 The package lives in this repo under `sdks/react-native` and is not
 published to npm yet, so install it from a local path or workspace. It
@@ -9,27 +9,27 @@ builds on the Node package, which is platform neutral.
 ```js
 import { AppState } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { PulseReactNative } from "@pulse/react-native";
+import { VelvetraceReactNative } from "@velvetrace/react-native";
 
-const pulse = new PulseReactNative({
+const velvetrace = new VelvetraceReactNative({
   websiteId: "your-website-id",
-  baseUrl: "https://pulse.example.com",
+  baseUrl: "https://velvetrace.example.com",
   storage: AsyncStorage, // optional, persists the opt-out choice
 });
-await pulse.loadOptOut();
-pulse.flushOnBackground(AppState);
+await velvetrace.loadOptOut();
+velvetrace.flushOnBackground(AppState);
 
-pulse.screen("Pricing");
-pulse.track("signup", { plan: "pro" });
-pulse.identify("user-123", { plan: "pro" });
-pulse.group("company", "acme", { seats: 12 });
-pulse.revenue(49, { currency: "USD" });
-pulse.aiGeneration({ model: "model-name", promptTokens: 120, completionTokens: 40 });
+velvetrace.screen("Pricing");
+velvetrace.track("signup", { plan: "pro" });
+velvetrace.identify("user-123", { plan: "pro" });
+velvetrace.group("company", "acme", { seats: 12 });
+velvetrace.revenue(49, { currency: "USD" });
+velvetrace.aiGeneration({ model: "model-name", promptTokens: 120, completionTokens: 40 });
 
-const variant = await pulse.evaluateFlag("checkout", { distinctId: "user-123" });
+const variant = await velvetrace.evaluateFlag("checkout", { distinctId: "user-123" });
 
 // When the user turns tracking off in settings:
-await pulse.setOptOutPersisted(true);
+await velvetrace.setOptOutPersisted(true);
 ```
 
 `screen` records a pageview with a screen path and skips repeats of the
@@ -40,9 +40,9 @@ storage adapter, and then only the opt-out choice is stored.
 
 | Option | Default | Notes |
 | --- | --- | --- |
-| `websiteId` | required | The website id from your Pulse dashboard. |
-| `baseUrl` | `http://localhost:3000` | Your Pulse instance. Set this to its public address in production. |
-| `apiKey` | none | Optional. Sent as `x-pulse-api-key` and a bearer token when set. Ingestion does not require it; set it only if your instance expects one. |
+| `websiteId` | required | The website id from your Velvetrace dashboard. |
+| `baseUrl` | `http://localhost:3000` | Your Velvetrace instance. Set this to its public address in production. |
+| `apiKey` | none | Optional. Sent as `x-velvetrace-api-key` and a bearer token when set. Ingestion does not require it; set it only if your instance expects one. |
 | `optOut` | `false` | Start opted out. `optOut()` and `optIn()` switch at runtime and drop anything queued. |
 | `flushAt` | `20` | Queue size that triggers a send. |
 | `flushInterval` | 5 seconds | Timer send. Set to zero to send only on `flush()`. |
@@ -68,7 +68,7 @@ Python and Ruby, `websiteId` elsewhere.
   counts, latency and cost. Prompt and response text are not sent unless
   you put them in the data yourself.
 - Flag evaluation: reads the running experiments for the website from
-  `GET /api/pulse/experiments/config`, assigns a variant by a
+  `GET /api/velvetrace/experiments/config`, assigns a variant by a
   deterministic weighted hash of website, key and visitor, and records
   one exposure event. The same visitor keeps the same variant.
 

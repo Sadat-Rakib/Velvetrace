@@ -1,6 +1,6 @@
 "use client";
 import { use, useCallback, useEffect, useState } from "react";
-import { MetricList } from "@pulse/ui";
+import { MetricList } from "@velvetrace/ui";
 import { api } from "@/lib/api";
 import { LoadError, PieChart, ReportHeader, useReportQuery } from "@/components/Reports";
 

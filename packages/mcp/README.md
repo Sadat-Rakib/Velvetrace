@@ -1,27 +1,27 @@
-# Pulse MCP server
+# Velvetrace MCP server
 
-A Model Context Protocol server that answers questions about your Pulse analytics data. Every tool is read-only. Calls go through the Pulse API with your credential, so the same user and team permission checks apply as in the web app, and the server holds no data access of its own.
+A Model Context Protocol server that answers questions about your Velvetrace analytics data. Every tool is read-only. Calls go through the Velvetrace API with your credential, so the same user and team permission checks apply as in the web app, and the server holds no data access of its own.
 
 ## Local setup
 
-You need Node 20 or newer and an API key from Pulse settings. The package is not on npm, so build it from this repo first (`npm run build --workspace=@pulse/mcp`), then point your MCP client at the built file and set two environment variables:
+You need Node 20 or newer and an API key from Velvetrace settings. The package is not on npm, so build it from this repo first (`npm run build --workspace=@velvetrace/mcp`), then point your MCP client at the built file and set two environment variables:
 
 ```json
 {
   "mcpServers": {
-    "pulse": {
+    "velvetrace": {
       "command": "node",
-      "args": ["/path/to/pulse-analytics/packages/mcp/dist/esm/bin.js"],
+      "args": ["/path/to/velvetrace/packages/mcp/dist/esm/bin.js"],
       "env": {
-        "PULSE_URL": "https://analytics.example.com",
-        "PULSE_API_KEY": "your-api-key"
+        "VELVETRACE_URL": "https://analytics.example.com",
+        "VELVETRACE_API_KEY": "your-api-key"
       }
     }
   }
 }
 ```
 
-`PULSE_URL` is the address of your Pulse instance. If the API lives somewhere other than `/api` under that host, set `PULSE_API_URL` to the full API base URL instead; it takes precedence. `PULSE_API_TOKEN` accepts a bearer credential in place of, or alongside, `PULSE_API_KEY`. With a key but no URL, requests go to a local instance at `http://localhost:3000`.
+`VELVETRACE_URL` is the address of your Velvetrace instance. If the API lives somewhere other than `/api` under that host, set `VELVETRACE_API_URL` to the full API base URL instead; it takes precedence. `VELVETRACE_API_TOKEN` accepts a bearer credential in place of, or alongside, `VELVETRACE_API_KEY`. With a key but no URL, requests go to a local instance at `http://localhost:3000`.
 
 The server speaks over stdio and takes no arguments. Tool call logs go to stderr as JSON lines, so stdout stays clean for protocol traffic. If no credential variable is set, it prints what to set and exits.
 
@@ -35,15 +35,15 @@ Errors come back as tool results with a short code, such as `invalid_date`, `acc
 
 ## Embedding in your own server
 
-If you host Pulse yourself, you can mount the same tools over streamable HTTP instead of stdio. Verify the caller's credential first, then hand the handler the result:
+If you host Velvetrace yourself, you can mount the same tools over streamable HTTP instead of stdio. Verify the caller's credential first, then hand the handler the result:
 
 ```ts
-import { PulseClient } from "@pulse/api-client";
-import { createPulseMcpHttpHandler } from "@pulse/mcp";
+import { VelvetraceClient } from "@velvetrace/api-client";
+import { createVelvetraceMcpHttpHandler } from "@velvetrace/mcp";
 
-const handler = createPulseMcpHttpHandler({
+const handler = createVelvetraceMcpHttpHandler({
   createClient: (authInfo) =>
-    new PulseClient({
+    new VelvetraceClient({
       baseUrl: "https://analytics.example.com/api",
       apiKey: authInfo.token,
     }),
@@ -55,4 +55,4 @@ const response = await handler.fetch(request, {
 });
 ```
 
-A request that arrives without `authInfo` fails, because the handler never guesses at credentials. `createPulseMcpServer({ client })` builds the underlying server directly if you want to attach your own transport, and you can pass a custom `tools` array to change what is registered. `resolveClientOptions(env)` turns the environment variables above into client options, which is what the stdio entry uses.
+A request that arrives without `authInfo` fails, because the handler never guesses at credentials. `createVelvetraceMcpServer({ client })` builds the underlying server directly if you want to attach your own transport, and you can pass a custom `tools` array to change what is registered. `resolveClientOptions(env)` turns the environment variables above into client options, which is what the stdio entry uses.

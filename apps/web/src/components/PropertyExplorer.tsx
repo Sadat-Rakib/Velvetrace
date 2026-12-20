@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { CustomSelect, MetricList } from "@pulse/ui";
+import { CustomSelect, MetricList } from "@velvetrace/ui";
 import { api, formatNumber } from "@/lib/api";
 import { BarSeries } from "./AnalyticsControls";
 

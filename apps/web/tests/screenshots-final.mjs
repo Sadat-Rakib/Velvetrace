@@ -7,9 +7,9 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "fs
 import os from "os";
 import path from "path";
 
-const base = process.env.PULSE_BASE || "http://127.0.0.1:3000";
+const base = process.env.VELVETRACE_BASE || "http://127.0.0.1:3000";
 const outDir = process.argv[2] || path.resolve("docs/screenshots/final");
-const serverLog = process.env.PULSE_SERVER_LOG || "/tmp/pulse-server.log";
+const serverLog = process.env.VELVETRACE_SERVER_LOG || "/tmp/pulse-server.log";
 const chromeBin = process.env.CHROME_BIN
   || path.join(os.homedir(), ".cache/ms-playwright/chromium-1248/chrome-linux64/chrome");
 mkdirSync(outDir, { recursive: true });
@@ -54,7 +54,7 @@ const errors = (await api(`/api/websites/${store.id}/errors?${range}`, { headers
 const issueId = (errors.data || errors.issues || [])[0]?.id;
 const shares = (await api(`/api/websites/${store.id}/shares`, { headers: auth })).data;
 const shareSlug = shares[0]?.slug;
-const webhooks = (await api(`/api/pulse/websites/${store.id}/webhooks`, { headers: auth })).data;
+const webhooks = (await api(`/api/velvetrace/websites/${store.id}/webhooks`, { headers: auth })).data;
 const adminUsers = (await api("/api/admin/users", {
   headers: { authorization: `Bearer ${adminToken}` },
 })).data.data;

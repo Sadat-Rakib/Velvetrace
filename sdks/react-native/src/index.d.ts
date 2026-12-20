@@ -1,21 +1,21 @@
-import { Pulse, PulseConfig } from "@pulse/node";
+import { Velvetrace, VelvetraceConfig } from "@velvetrace/node";
 
-export interface PulseStorage {
+export interface VelvetraceStorage {
   getItem(key: string): Promise<string | null>;
   setItem(key: string, value: string): Promise<void>;
 }
 
-export interface PulseReactNativeConfig extends PulseConfig {
-  storage?: PulseStorage;
+export interface VelvetraceReactNativeConfig extends VelvetraceConfig {
+  storage?: VelvetraceStorage;
 }
 
-export declare class PulseReactNative extends Pulse {
-  constructor(config: PulseReactNativeConfig);
+export declare class VelvetraceReactNative extends Velvetrace {
+  constructor(config: VelvetraceReactNativeConfig);
   loadOptOut(): Promise<boolean>;
   setOptOutPersisted(value: boolean): Promise<boolean>;
   screen(name: string, properties?: Record<string, unknown>): boolean;
   flushOnBackground(appState: unknown): () => void;
 }
 
-export declare function createPulse(config: PulseReactNativeConfig): PulseReactNative;
-export default PulseReactNative;
+export declare function createVelvetrace(config: VelvetraceReactNativeConfig): VelvetraceReactNative;
+export default VelvetraceReactNative;

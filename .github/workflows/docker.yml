@@ -25,7 +25,7 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/sadat-rakib/pulse-analytics:latest
-            ghcr.io/sadat-rakib/pulse-analytics:${{ github.sha }}
+            ghcr.io/sadat-rakib/velvetrace:latest
+            ghcr.io/sadat-rakib/velvetrace:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max

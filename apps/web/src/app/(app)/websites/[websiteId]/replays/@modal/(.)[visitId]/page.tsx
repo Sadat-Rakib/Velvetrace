@@ -1,7 +1,7 @@
 "use client";
 import { use } from "react";
 import { useRouter } from "next/navigation";
-import { Dialog } from "@pulse/ui";
+import { Dialog } from "@velvetrace/ui";
 import { ReplayPlayerView } from "@/components/website/ReplaysView";
 
 // Opening a replay from the list plays it over the list. Loading the

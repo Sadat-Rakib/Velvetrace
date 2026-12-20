@@ -9,7 +9,7 @@ import {
 } from "@/server/sso";
 
 // Google sign-in callback. The verified email must match an existing
-// Pulse username; no account is created and there is no public signup.
+// Velvetrace username; no account is created and there is no public signup.
 // Failures land back on the login screen with the reason.
 export async function GET(req: Request) {
   try {
@@ -34,7 +34,7 @@ export async function GET(req: Request) {
     const identity = await verifyGoogleIdToken(tokens.idToken, config.clientId, state.nonce);
     if (!identity.emailVerified) {
       throw new ApiError(401, "unauthorized",
-        "Google has not verified that email address, so it cannot sign in to Pulse.");
+        "Google has not verified that email address, so it cannot sign in to Velvetrace.");
     }
     if (config.signinAllowedDomain
       && identity.hostedDomain !== config.signinAllowedDomain

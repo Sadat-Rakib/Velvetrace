@@ -42,7 +42,7 @@ export function SsoSettings() {
 
   const load = useCallback(async () => {
     try {
-      const next = await api<PublicConfig>("/api/pulse/settings/sso");
+      const next = await api<PublicConfig>("/api/velvetrace/settings/sso");
       setConfig(next);
       setError("");
       if (next.stored.oidc) {
@@ -90,7 +90,7 @@ export function SsoSettings() {
             label: saml.label || undefined,
           },
         };
-      setConfig(await api<PublicConfig>("/api/pulse/settings/sso", {
+      setConfig(await api<PublicConfig>("/api/velvetrace/settings/sso", {
         method: "PUT", body: JSON.stringify(body),
       }));
       setNotice(section === "oidc"
@@ -104,7 +104,7 @@ export function SsoSettings() {
   const clear = async (section: "oidc" | "saml") => {
     setBusy(section); setError(""); setNotice("");
     try {
-      setConfig(await api<PublicConfig>("/api/pulse/settings/sso", {
+      setConfig(await api<PublicConfig>("/api/velvetrace/settings/sso", {
         method: "PUT", body: JSON.stringify({ [section]: null }),
       }));
       setNotice("Stored settings removed. Environment variables, if set, still apply.");
@@ -134,7 +134,7 @@ export function SsoSettings() {
           <h1>Single sign-on</h1>
           <p>
             Sign-in through your identity provider. A verified email must
-            match an existing Pulse username; sign-in never creates
+            match an existing Velvetrace username; sign-in never creates
             accounts.
           </p>
         </div>
@@ -198,7 +198,7 @@ export function SsoSettings() {
             <p className="muted small">
               Assertions must be signed with the certificate below.
               Sign-in starts at /api/auth/saml/login and the email
-              NameID must match an existing Pulse account.
+              NameID must match an existing Velvetrace account.
             </p>
             <p className="muted small">
               Service provider metadata:{" "}

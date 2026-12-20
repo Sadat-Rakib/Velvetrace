@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Check, Copy, KeyRound, Plus, ShieldCheck, Trash2 } from "lucide-react";
-import { Button, CustomSelect, Dialog } from "@pulse/ui";
+import { Button, CustomSelect, Dialog } from "@velvetrace/ui";
 import { api, Me, Website } from "@/lib/api";
 import { PageHead, Notice, fmtDate } from "./pulse-shared";
 import { LoadError } from "./Reports";
@@ -91,7 +91,7 @@ export function PreferencesView() {
   return (
     <>
       <PageHead title="Preferences"
-        description="How Pulse looks and reads in this browser. These choices are stored on this device, not on the server." />
+        description="How Velvetrace looks and reads in this browser. These choices are stored on this device, not on the server." />
       <Notice text={notice} />
       <section className="card" aria-label="Preferences">
         <PreferenceRow label="Default date range"
@@ -113,7 +113,7 @@ export function PreferencesView() {
           onChange={(value) => save("pulse_timezone", value, setTimezone, "Timezone")}
           onReset={() => save("pulse_timezone", "local", setTimezone, "Timezone")} />
         <PreferenceRow label="Time format"
-          hint="How clock times are written where Pulse shows them."
+          hint="How clock times are written where Velvetrace shows them."
           value={timeFormat}
           options={[
             { value: "language", label: "Follow language" },
@@ -146,7 +146,7 @@ export function PreferencesView() {
           options={APPEARANCE_OPTIONS.map(({ value, label }) => ({ value, label }))}
           onChange={(value) => save("pulse_appearance", value, setAppearance, "Accent colour")}
           onReset={() => save("pulse_appearance", "midnight", setAppearance, "Accent colour")} />
-        <p className="muted small" style={{ marginBottom: 0 }}>Pulse version 0.1.0</p>
+        <p className="muted small" style={{ marginBottom: 0 }}>Velvetrace version 0.1.0</p>
       </section>
     </>
   );
@@ -163,7 +163,7 @@ export function ProfileView() {
     : me?.role === "view-only" ? "View only" : "User";
   return (
     <>
-      <PageHead title="Profile" description="Your account on this Pulse install." />
+      <PageHead title="Profile" description="Your account on this Velvetrace install." />
       <LoadError error={error} onRetry={() => window.location.reload()} />
       <section className="card" aria-label="Profile" style={{ maxWidth: 640 }}>
         {me ? (
@@ -385,7 +385,7 @@ export function SecurityView() {
             {status.required && (
               <p className="small" role="status">
                 Two-factor sign-in is required by {status.requiredBy.join(", ")}.
-                {status.enabled ? " It cannot be turned off while that requirement stands." : " Set it up to keep using Pulse."}
+                {status.enabled ? " It cannot be turned off while that requirement stands." : " Set it up to keep using Velvetrace."}
               </p>
             )}
             {status.enabled ? (
@@ -603,7 +603,7 @@ export function ApiKeysView() {
                   options={API_KEY_SCOPE_OPTIONS} onChange={setScope} />
                 <p className="muted small">
                   {scope === "read"
-                    ? "Reads analytics and answers Ask Pulse. It cannot change data, export files, or open privacy, import, webhook and share surfaces."
+                    ? "Reads analytics and answers Ask Velvetrace. It cannot change data, export files, or open privacy, import, webhook and share surfaces."
                     : "Reads and changes data with your rights. It still cannot manage keys, change passwords, or open admin areas."}
                 </p>
               </div>
@@ -839,7 +839,7 @@ export function WebsiteSettingsView({ websiteId, adminContext = false }: {
         <h2 style={{ fontSize: 16, marginTop: 0 }}>Replay and heatmap recording</h2>
         <p className="muted small">
           Field values are never recorded. Mark anything sensitive with
-          data-pulse-mask, or use strict masking to hide all recorded text.
+          data-velvetrace-mask, or use strict masking to hide all recorded text.
         </p>
         <div style={{ display: "flex", gap: 20, flexWrap: "wrap", alignItems: "flex-end", marginBottom: 12 }}>
           <Toggle label="Recording on" checked={recorder.enabled}
@@ -936,7 +936,7 @@ export function WebsiteSettingsView({ websiteId, adminContext = false }: {
         </div>
         <p className="muted small">
           Reset marks a fresh start for reporting. Delete removes the website
-          from Pulse for everyone who could see it.
+          from Velvetrace for everyone who could see it.
         </p>
       </section>
 

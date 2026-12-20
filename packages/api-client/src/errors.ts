@@ -1,4 +1,4 @@
-export interface PulseApiErrorBody {
+export interface VelvetraceApiErrorBody {
   error?: {
     message?: string;
     code?: string;
@@ -8,7 +8,7 @@ export interface PulseApiErrorBody {
   [key: string]: unknown;
 }
 
-export interface PulseApiErrorOptions {
+export interface VelvetraceApiErrorOptions {
   status: number;
   code?: string;
   message?: string;
@@ -45,20 +45,20 @@ function defaultMessage(status: number): string {
   }
 }
 
-export class PulseApiError extends Error {
+export class VelvetraceApiError extends Error {
   readonly status: number;
   readonly code: string;
   readonly method: string;
   readonly url: string;
   readonly body: unknown;
 
-  constructor(options: PulseApiErrorOptions) {
-    const payload = (options.body ?? undefined) as PulseApiErrorBody | undefined;
+  constructor(options: VelvetraceApiErrorOptions) {
+    const payload = (options.body ?? undefined) as VelvetraceApiErrorBody | undefined;
     const code = options.code ?? payload?.error?.code ?? defaultCode(options.status);
     const message =
       options.message ?? payload?.error?.message ?? defaultMessage(options.status);
     super(message);
-    this.name = "PulseApiError";
+    this.name = "VelvetraceApiError";
     this.status = options.status;
     this.code = code;
     this.method = options.method;
@@ -87,11 +87,11 @@ export class PulseApiError extends Error {
   }
 }
 
-export function isPulseApiError(error: unknown): error is PulseApiError {
-  if (error instanceof PulseApiError) return true;
+export function isVelvetraceApiError(error: unknown): error is VelvetraceApiError {
+  if (error instanceof VelvetraceApiError) return true;
   return (
     typeof error === "object" &&
     error !== null &&
-    (error as { name?: unknown }).name === "PulseApiError"
+    (error as { name?: unknown }).name === "VelvetraceApiError"
   );
 }

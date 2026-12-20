@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Download, FileUp, Play, Plus, Search, ShieldCheck, Trash2 } from "lucide-react";
-import { Button, CustomSelect, Dialog } from "@pulse/ui";
+import { Button, CustomSelect, Dialog } from "@velvetrace/ui";
 import { api, formatNumber } from "@/lib/api";
 import { StatCells } from "@/components/AnalyticsControls";
 import { LoadError } from "@/components/Reports";
@@ -54,8 +54,8 @@ export function PrivacyView({ websiteId }: { websiteId: string }) {
   const load = useCallback(async () => {
     try {
       const [settings, rows] = await Promise.all([
-        api<PrivacyData>(`/api/pulse/websites/${websiteId}/privacy`),
-        api<AuditRow[]>(`/api/pulse/websites/${websiteId}/privacy/audit`),
+        api<PrivacyData>(`/api/velvetrace/websites/${websiteId}/privacy`),
+        api<AuditRow[]>(`/api/velvetrace/websites/${websiteId}/privacy/audit`),
       ]);
       setData(settings); setAuditRows(rows); setError("");
     } catch (err) {
@@ -68,7 +68,7 @@ export function PrivacyView({ websiteId }: { websiteId: string }) {
   const saveRetention = async (value: string, autoDelete?: boolean) => {
     const nextAuto = autoDelete ?? data?.retentionAutoDelete ?? true;
     try {
-      const settings = await api<PrivacyData>(`/api/pulse/websites/${websiteId}/privacy`, {
+      const settings = await api<PrivacyData>(`/api/velvetrace/websites/${websiteId}/privacy`, {
         method: "PUT",
         body: JSON.stringify({
           retentionDays: Number(value), retentionAutoDelete: nextAuto,
@@ -90,7 +90,7 @@ export function PrivacyView({ websiteId }: { websiteId: string }) {
     setBusy(true); setConfirmCleanup(false);
     try {
       const result = await api<{ deleted: Record<string, number> }>(
-        `/api/pulse/websites/${websiteId}/privacy/cleanup`, { method: "POST" });
+        `/api/velvetrace/websites/${websiteId}/privacy/cleanup`, { method: "POST" });
       const total = Object.values(result.deleted).reduce((a, b) => a + b, 0);
       setNotice(total
         ? `Cleanup done. Removed ${formatNumber(total)} old records.`
@@ -114,14 +114,14 @@ export function PrivacyView({ websiteId }: { websiteId: string }) {
       }
       const blob = await res.blob();
       const disposition = res.headers.get("content-disposition") || "";
-      const name = disposition.match(/filename="([^"]+)"/)?.[1] || `pulse-export.${format}`;
+      const name = disposition.match(/filename="([^"]+)"/)?.[1] || `velvetrace-export.${format}`;
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url; link.download = name; link.click();
       URL.revokeObjectURL(url);
-      const truncated = res.headers.get("x-pulse-export-truncated") === "true";
-      const rowsExported = res.headers.get("x-pulse-export-rows");
-      const total = res.headers.get("x-pulse-export-total");
+      const truncated = res.headers.get("x-velvetrace-export-truncated") === "true";
+      const rowsExported = res.headers.get("x-velvetrace-export-rows");
+      const total = res.headers.get("x-velvetrace-export-total");
       setNotice(truncated
         ? `Export downloaded as ${name}. It is truncated: ${rowsExported} of ${total} events in range. Export a shorter date range for the rest.`
         : `Export downloaded as ${name}.`);
@@ -136,7 +136,7 @@ export function PrivacyView({ websiteId }: { websiteId: string }) {
     try {
       const isUuid = /^[0-9a-f-]{36}$/i.test(visitorId.trim());
       const result = await api<VisitorResult>(
-        `/api/pulse/websites/${websiteId}/privacy/visitor`, {
+        `/api/velvetrace/websites/${websiteId}/privacy/visitor`, {
           method: "POST",
           body: JSON.stringify(isUuid
             ? { sessionId: visitorId.trim() } : { distinctId: visitorId.trim() }),
@@ -152,7 +152,7 @@ export function PrivacyView({ websiteId }: { websiteId: string }) {
     try {
       const isUuid = /^[0-9a-f-]{36}$/i.test(visitorId.trim());
       const result = await api<{ deleted: Record<string, number> }>(
-        `/api/pulse/websites/${websiteId}/privacy/visitor/erase`, {
+        `/api/velvetrace/websites/${websiteId}/privacy/visitor/erase`, {
           method: "POST",
           body: JSON.stringify(isUuid
             ? { sessionId: visitorId.trim() } : { distinctId: visitorId.trim() }),
@@ -399,7 +399,7 @@ export function ImportView({ websiteId }: { websiteId: string }) {
 
   const load = useCallback(async () => {
     try {
-      setData(await api<ImportData>(`/api/pulse/websites/${websiteId}/import`));
+      setData(await api<ImportData>(`/api/velvetrace/websites/${websiteId}/import`));
       setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load import history");
@@ -420,7 +420,7 @@ export function ImportView({ websiteId }: { websiteId: string }) {
     setBusy(true); setResultErrors([]);
     try {
       const result = await api<NonNullable<typeof preview>>(
-        `/api/pulse/websites/${websiteId}/import`, {
+        `/api/velvetrace/websites/${websiteId}/import`, {
           method: "POST",
           body: JSON.stringify({ source: preset, csv, mode: "preview" }),
         });
@@ -442,7 +442,7 @@ export function ImportView({ websiteId }: { websiteId: string }) {
         rowsImported: number; rowsSkipped: number; duplicates: number;
         alreadyImportedFile: boolean;
         errors: { row: number; reason: string }[];
-      }>(`/api/pulse/websites/${websiteId}/import`, {
+      }>(`/api/velvetrace/websites/${websiteId}/import`, {
         method: "POST", body: JSON.stringify({ source: preset, csv, mode: "import" }),
       });
       setPreview(null);
@@ -474,7 +474,7 @@ export function ImportView({ websiteId }: { websiteId: string }) {
             <CustomSelect label="Import preset" value={preset}
               onChange={(value) => { setPreset(value); setPreview(null); }}
               options={(data?.presets || [
-                { value: "pulse", label: "Pulse export" },
+                { value: "pulse", label: "Velvetrace export" },
                 { value: "spreadsheet", label: "Spreadsheet" },
                 { value: "serverlog", label: "Server log summary" },
               ]).map((p) => ({ value: p.value, label: p.label }))} />
@@ -636,7 +636,7 @@ export function ExportsView({ websiteId }: { websiteId: string }) {
   const load = useCallback(async () => {
     try {
       const data = await api<{ jobs: ExportJob[]; logs: ExportLog[] }>(
-        `/api/pulse/websites/${websiteId}/exports`);
+        `/api/velvetrace/websites/${websiteId}/exports`);
       setJobs(data.jobs); setLogs(data.logs); setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not load export jobs");
@@ -697,7 +697,7 @@ export function ExportsView({ websiteId }: { websiteId: string }) {
     if (form.prefix.trim()) config.prefix = form.prefix.trim();
     try {
       if (editing) {
-        await api(`/api/pulse/websites/${websiteId}/exports/${editing.id}`, {
+        await api(`/api/velvetrace/websites/${websiteId}/exports/${editing.id}`, {
           method: "PUT",
           body: JSON.stringify({
             name: form.name, destination: form.destination,
@@ -706,7 +706,7 @@ export function ExportsView({ websiteId }: { websiteId: string }) {
         });
         setNotice("Export job saved.");
       } else {
-        await api(`/api/pulse/websites/${websiteId}/exports`, {
+        await api(`/api/velvetrace/websites/${websiteId}/exports`, {
           method: "POST",
           body: JSON.stringify({
             name: form.name, destination: form.destination,
@@ -726,7 +726,7 @@ export function ExportsView({ websiteId }: { websiteId: string }) {
     setRunning(job.id);
     try {
       const log = await api<ExportLog>(
-        `/api/pulse/websites/${websiteId}/exports/${job.id}/run`, { method: "POST" });
+        `/api/velvetrace/websites/${websiteId}/exports/${job.id}/run`, { method: "POST" });
       setNotice(log.status === "failed"
         ? `Export failed: ${log.error || "unknown error"}`
         : `${log.status === "uploaded" ? "Uploaded" : log.status === "loaded" ? "Loaded" : "Wrote"} ${log.fileName} with ${formatNumber(log.rowsExported)} rows (${formatNumber(log.bytes)} bytes).`);
@@ -738,7 +738,7 @@ export function ExportsView({ websiteId }: { websiteId: string }) {
 
   const toggle = async (job: ExportJob, enabled: boolean) => {
     try {
-      await api(`/api/pulse/websites/${websiteId}/exports/${job.id}`, {
+      await api(`/api/velvetrace/websites/${websiteId}/exports/${job.id}`, {
         method: "PUT", body: JSON.stringify({ enabled }),
       });
       load();
@@ -749,7 +749,7 @@ export function ExportsView({ websiteId }: { websiteId: string }) {
 
   const remove = async (job: ExportJob) => {
     try {
-      await api(`/api/pulse/websites/${websiteId}/exports/${job.id}`, { method: "DELETE" });
+      await api(`/api/velvetrace/websites/${websiteId}/exports/${job.id}`, { method: "DELETE" });
       setNotice(`Deleted ${job.name}. Files already written stay where they are.`);
       load();
     } catch (err) {
@@ -867,7 +867,7 @@ export function ExportsView({ websiteId }: { websiteId: string }) {
                         <>
                           {" "}
                           <a className="btn quiet sm"
-                            href={`/api/pulse/websites/${websiteId}/exports/${log.jobId}/download?file=${encodeURIComponent(log.fileName)}`}>
+                            href={`/api/velvetrace/websites/${websiteId}/exports/${log.jobId}/download?file=${encodeURIComponent(log.fileName)}`}>
                             Download
                           </a>
                         </>

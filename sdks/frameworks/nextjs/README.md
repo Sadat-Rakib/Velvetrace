@@ -1,4 +1,4 @@
-# Pulse for Next.js
+# Velvetrace for Next.js
 
 The package lives in this repo under `sdks/frameworks/nextjs` and
 is not published to npm yet, so install it from a local path or
@@ -9,16 +9,16 @@ workspace. It builds on the Node SDK in `sdks/node`.
 Add the tracker to your root layout:
 
 ```jsx
-import { pulseScriptProps } from "@pulse/nextjs";
+import { velvetraceScriptProps } from "@velvetrace/nextjs";
 
 export default function RootLayout({ children }) {
   return (
     <html>
       <body>
         {children}
-        <script {...pulseScriptProps({
+        <script {...velvetraceScriptProps({
           websiteId: "your-website-id",
-          baseUrl: "https://pulse.example.com",
+          baseUrl: "https://velvetrace.example.com",
         })} />
       </body>
     </html>
@@ -29,27 +29,27 @@ export default function RootLayout({ children }) {
 Server-side capture from a route handler, server action or middleware:
 
 ```js
-import { createPulseClient, pageviewFromRequest } from "@pulse/nextjs";
+import { createVelvetraceClient, pageviewFromRequest } from "@velvetrace/nextjs";
 
-const pulse = createPulseClient({
+const velvetrace = createVelvetraceClient({
   websiteId: "your-website-id",
-  baseUrl: "https://pulse.example.com",
+  baseUrl: "https://velvetrace.example.com",
 });
 
-pageviewFromRequest(pulse, request);
-pulse.track("signup", { plan: "pro" });
-await pulse.flush();
+pageviewFromRequest(velvetrace, request);
+velvetrace.track("signup", { plan: "pro" });
+await velvetrace.flush();
 ```
 
 To serve the tracker from your own domain, add a proxy route at
-`app/api/pulse/route.js` and point the script host at your site:
+`app/api/velvetrace/route.js` and point the script host at your site:
 
 ```js
-import { createPulseProxyHandler } from "@pulse/nextjs";
+import { createVelvetraceProxyHandler } from "@velvetrace/nextjs";
 
-export const POST = createPulseProxyHandler({
+export const POST = createVelvetraceProxyHandler({
   websiteId: "your-website-id",
-  baseUrl: "https://pulse.example.com",
+  baseUrl: "https://velvetrace.example.com",
 });
 ```
 
@@ -57,7 +57,7 @@ export const POST = createPulseProxyHandler({
 
 The wrapper takes the same options as the Node SDK: `websiteId`
 (required), `baseUrl` (default `http://localhost:3000`, set it to your
-Pulse instance), optional `apiKey`, `optOut`, batching, timeout and
+Velvetrace instance), optional `apiKey`, `optOut`, batching, timeout and
 retry settings. The full table is in `sdks/node/README.md`.
 
 Every capture method from the Node SDK is available on the client this

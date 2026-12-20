@@ -31,9 +31,9 @@ export async function GET(req: Request, ctx: { params: Promise<{ websiteId: stri
     const fileName = exportFileName(website.name, start, end, rows.length, total, format);
     const headers = {
       "content-disposition": `attachment; filename="${fileName}"`,
-      "x-pulse-export-rows": String(meta.rowsExported),
-      "x-pulse-export-total": String(meta.total),
-      "x-pulse-export-truncated": String(meta.truncated),
+      "x-velvetrace-export-rows": String(meta.rowsExported),
+      "x-velvetrace-export-total": String(meta.total),
+      "x-velvetrace-export-truncated": String(meta.truncated),
     };
     if (format === "json") {
       return new NextResponse(JSON.stringify({

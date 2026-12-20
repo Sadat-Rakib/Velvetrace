@@ -1,5 +1,5 @@
 "use client";
-import { CustomSelect } from "@pulse/ui";
+import { CustomSelect } from "@velvetrace/ui";
 
 export function PageHead({ title, description, actions }: {
   title: string; description: string; actions?: React.ReactNode;
@@ -82,7 +82,7 @@ export function ChannelFields({ value, onChange, idPrefix }: {
           <p className="muted small" style={{ marginBottom: 0 }}>
             {value.channel === "telegram"
               ? "Stored on the server and never shown again."
-              : "Deliveries carry an x-pulse-signature header when a secret is set."}
+              : "Deliveries carry an x-velvetrace-signature header when a secret is set."}
           </p>
         </div>
       )}

@@ -1,13 +1,13 @@
 export {
-  createPulseMcpServer,
-  createPulseMcpHttpHandler,
-  servePulseStdio,
+  createVelvetraceMcpServer,
+  createVelvetraceMcpHttpHandler,
+  serveVelvetraceStdio,
   allTools,
   SERVER_NAME,
   SERVER_VERSION,
   SERVER_INSTRUCTIONS,
-  type CreatePulseMcpServerOptions,
-  type CreatePulseMcpHttpHandlerOptions,
+  type CreateVelvetraceMcpServerOptions,
+  type CreateVelvetraceMcpHttpHandlerOptions,
 } from "./server.js";
 export { coreTools } from "./tools-core.js";
 export { reportTools } from "./tools-report.js";

@@ -1,4 +1,4 @@
-# Pulse Ruby SDK
+# Velvetrace Ruby SDK
 
 Ruby 3.0 and later, standard library only. The gem lives in this repo
 under `sdks/ruby` and is not published to RubyGems yet, so use it from a
@@ -6,30 +6,30 @@ local path:
 
 ```ruby
 # Gemfile
-gem "pulse-analytics", path: "sdks/ruby"
+gem "velvetrace", path: "sdks/ruby"
 ```
 
 ## Usage
 
 ```ruby
-require "pulse"
+require "velvetrace"
 
-pulse = Pulse::Client.new(
+velvetrace = Velvetrace::Client.new(
   website_id: "your-website-id",
-  base_url: "https://pulse.example.com"
-  # api_key: ENV["PULSE_API_KEY"], # optional
+  base_url: "https://velvetrace.example.com"
+  # api_key: ENV["VELVETRACE_API_KEY"], # optional
 )
 
-pulse.pageview(url: "https://shop.example.com/pricing", title: "Pricing")
-pulse.track("signup", { "plan" => "pro" })
-pulse.identify("user-123", { "plan" => "pro" })
-pulse.group("company", "acme", { "seats" => 12 })
-pulse.revenue(49, currency: "USD")
-pulse.ai_generation(model: "model-name", prompt_tokens: 120, completion_tokens: 40)
+velvetrace.pageview(url: "https://shop.example.com/pricing", title: "Pricing")
+velvetrace.track("signup", { "plan" => "pro" })
+velvetrace.identify("user-123", { "plan" => "pro" })
+velvetrace.group("company", "acme", { "seats" => 12 })
+velvetrace.revenue(49, currency: "USD")
+velvetrace.ai_generation(model: "model-name", prompt_tokens: 120, completion_tokens: 40)
 
-variant = pulse.evaluate_flag("checkout", distinct_id: "user-123")
+variant = velvetrace.evaluate_flag("checkout", distinct_id: "user-123")
 
-pulse.shutdown # flushes the queue
+velvetrace.shutdown # flushes the queue
 ```
 
 Forward the visitor's user agent and language with the `user_agent:` and
@@ -39,9 +39,9 @@ Forward the visitor's user agent and language with the `user_agent:` and
 
 | Option | Default | Notes |
 | --- | --- | --- |
-| `websiteId` | required | The website id from your Pulse dashboard. |
-| `baseUrl` | `http://localhost:3000` | Your Pulse instance. Set this to its public address in production. |
-| `apiKey` | none | Optional. Sent as `x-pulse-api-key` and a bearer token when set. Ingestion does not require it; set it only if your instance expects one. |
+| `websiteId` | required | The website id from your Velvetrace dashboard. |
+| `baseUrl` | `http://localhost:3000` | Your Velvetrace instance. Set this to its public address in production. |
+| `apiKey` | none | Optional. Sent as `x-velvetrace-api-key` and a bearer token when set. Ingestion does not require it; set it only if your instance expects one. |
 | `optOut` | `false` | Start opted out. `optOut()` and `optIn()` switch at runtime and drop anything queued. |
 | `flushAt` | `20` | Queue size that triggers a send. |
 | `flushInterval` | 5 seconds | Timer send. Set to zero to send only on `flush()`. |
@@ -67,7 +67,7 @@ Python and Ruby, `websiteId` elsewhere.
   counts, latency and cost. Prompt and response text are not sent unless
   you put them in the data yourself.
 - Flag evaluation: reads the running experiments for the website from
-  `GET /api/pulse/experiments/config`, assigns a variant by a
+  `GET /api/velvetrace/experiments/config`, assigns a variant by a
   deterministic weighted hash of website, key and visitor, and records
   one exposure event. The same visitor keeps the same variant.
 

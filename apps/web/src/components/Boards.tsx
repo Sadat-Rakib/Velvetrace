@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, GripVertical, Pencil, Plus, Trash2 } from "lucide-react";
-import { Button, CustomSelect, DateRange, Dialog, MetricList } from "@pulse/ui";
+import { Button, CustomSelect, DateRange, Dialog, MetricList } from "@velvetrace/ui";
 import { api, BoardLayout, BoardWidget, formatNumber } from "@/lib/api";
 import { rangeQuery } from "@/lib/filters";
 import TrafficChart, { SeriesPoint } from "@/components/TrafficChart";
@@ -75,7 +75,7 @@ export function WidgetView({ widget, range, shareToken }: {
   const [data, setData] = useState<unknown>(null);
   const [error, setError] = useState("");
   const query = rangeQuery(range);
-  const headers = shareToken ? { "x-pulse-share-token": shareToken } : undefined;
+  const headers = shareToken ? { "x-velvetrace-share-token": shareToken } : undefined;
 
   const load = useCallback(async () => {
     const id = widget.entityId;

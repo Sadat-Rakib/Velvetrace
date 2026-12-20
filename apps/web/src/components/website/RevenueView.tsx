@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { use, useCallback, useEffect, useState } from "react";
-import { CustomSelect, MetricList } from "@pulse/ui";
+import { CustomSelect, MetricList } from "@velvetrace/ui";
 import { api, formatNumber, sessionHref } from "@/lib/api";
 import { BarSeries, Pagination, StatCells } from "@/components/AnalyticsControls";
 import { formatMoney, LoadError, ReportHeader, useReportQuery } from "@/components/Reports";

@@ -1,4 +1,4 @@
-import { isPulseApiError, type PulseApiError } from "@pulse/api-client";
+import { isVelvetraceApiError, type VelvetraceApiError } from "@velvetrace/api-client";
 
 export type McpToolErrorCode =
   | "invalid_input"
@@ -35,7 +35,7 @@ export interface DescribeErrorContext {
   resource?: string;
 }
 
-function sanitisedDetails(error: PulseApiError): Record<string, unknown> | undefined {
+function sanitisedDetails(error: VelvetraceApiError): Record<string, unknown> | undefined {
   const body = error.body;
   if (typeof body !== "object" || body === null) return undefined;
   const payload = (body as { error?: unknown }).error;
@@ -59,7 +59,7 @@ export function describeError(
     return { code: error.code, message: error.message };
   }
 
-  if (isPulseApiError(error)) {
+  if (isVelvetraceApiError(error)) {
     const status = error.status;
     switch (status) {
       case 400: {
@@ -116,8 +116,8 @@ export function describeError(
           code: "api_error",
           message:
             status >= 500
-              ? "The Pulse server returned an error. Try again in a moment."
-              : `The Pulse API refused the request with status ${status}.`,
+              ? "The Velvetrace server returned an error. Try again in a moment."
+              : `The Velvetrace API refused the request with status ${status}.`,
           status,
         };
     }
@@ -132,7 +132,7 @@ export function describeError(
       return {
         code: "network_error",
         message:
-          "Could not reach the Pulse server. Check the configured URL and that the server is running.",
+          "Could not reach the Velvetrace server. Check the configured URL and that the server is running.",
       };
     }
   }

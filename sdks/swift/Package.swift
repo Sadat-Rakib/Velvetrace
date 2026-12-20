@@ -2,8 +2,8 @@
 import PackageDescription
 
 let package = Package(
-    name: "Pulse",
+    name: "Velvetrace",
     platforms: [.iOS(.v15), .macOS(.v12), .tvOS(.v15), .watchOS(.v8)],
-    products: [.library(name: "Pulse", targets: ["Pulse"])],
-    targets: [.target(name: "Pulse")]
+    products: [.library(name: "Velvetrace", targets: ["Velvetrace"])],
+    targets: [.target(name: "Velvetrace")]
 )

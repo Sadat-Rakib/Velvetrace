@@ -101,7 +101,7 @@ function tokenFromRequest(req: Request) {
   if (auth.toLowerCase().startsWith("bearer ")) return auth.slice(7).trim();
   // A personal API key may arrive on its own in its dedicated header,
   // with no bearer <redacted> at all.
-  const apiKey = req.headers.get("x-pulse-api-key");
+  const apiKey = req.headers.get("x-velvetrace-api-key");
   if (apiKey) return apiKey.trim();
   const cookie = req.headers.get("cookie") || "";
   for (const part of cookie.split(";")) {
@@ -115,7 +115,7 @@ export async function getAuthUser(req: Request) {
   const token = tokenFromRequest(req);
   if (!token) return null;
   // Personal API keys carry a recognisable prefix and are stored hashed.
-  if (token.startsWith("pulse_")) {
+  if (token.startsWith("velvetrace_")) {
     const keyHash = createHash("sha256").update(token).digest("hex");
     const apiKey = await prisma.apiKey.findUnique({ where: { keyHash }, include: { user: true } });
     if (!apiKey || apiKey.user.deletedAt) return null;
@@ -149,14 +149,14 @@ export type AuthUser = NonNullable<Awaited<ReturnType<typeof getAuthUser>>>;
 
 // A read-only key may use safe methods on analytics surfaces. Operator
 // surfaces stay closed even on GET: they carry tokens, delivery targets,
-// share slugs, exports or visitor-level privacy data. Ask Pulse is the one
+// share slugs, exports or visitor-level privacy data. Ask Velvetrace is the one
 // query that arrives as POST, so it is allowed by name. A write key keeps
 // the older data rights, but session-only and admin surfaces still refuse
 // every API key.
 const READ_KEY_CLOSED = [
   /\/api\/admin(\/|$)/,
-  /\/api\/pulse\/(settings|scheduler|audit)(\/|$)/,
-  /\/api\/pulse\/websites\/[^/]+\/(privacy|import|exports|webhooks|deploy-token|alerts|reports|status-page)(\/|$)/,
+  /\/api\/velvetrace\/(settings|scheduler|audit)(\/|$)/,
+  /\/api\/velvetrace\/websites\/[^/]+\/(privacy|import|exports|webhooks|deploy-token|alerts|reports|status-page)(\/|$)/,
   /\/api\/websites\/[^/]+\/(export|shares|shields)(\/|$)/,
   /\/(links|pixels|boards)\/[^/]+\/shares(\/|$)/,
   /\/api\/users(\/|$)/,
@@ -171,7 +171,7 @@ export function assertApiKeyScope(req: Request, user: {
     throw forbidden("This read-only API key cannot open operator surfaces. Use a read and write key, or sign in.");
   }
   if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return;
-  if (req.method === "POST" && /\/api\/pulse\/websites\/[^/]+\/ask$/.test(pathname)) return;
+  if (req.method === "POST" && /\/api\/velvetrace\/websites\/[^/]+\/ask$/.test(pathname)) return;
   throw forbidden("This API key is read-only. Create a read and write key for changes.");
 }
 
@@ -295,8 +295,8 @@ export async function getWebsiteForUser(user: { id: string; role: string }, webs
 // The stored share row is re-checked on every request, so deleting the
 // share revokes access at once. Share callers are read-only.
 export const SHARE_TYPES = { website: 1, link: 2, pixel: 3, board: 4 } as const;
-export const SHARE_TOKEN_HEADER = "x-pulse-share-token";
-export const SHARE_CONTEXT_HEADER = "x-pulse-share-context";
+export const SHARE_TOKEN_HEADER = "x-velvetrace-share-token";
+export const SHARE_CONTEXT_HEADER = "x-velvetrace-share-context";
 
 export type ShareRecord = {
   id: string; entityId: string; name: string; shareType: number; slug: string;

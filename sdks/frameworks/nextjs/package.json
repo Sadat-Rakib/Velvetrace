@@ -1,8 +1,8 @@
 {
-  "name": "@pulse/nextjs",
+  "name": "@velvetrace/nextjs",
   "version": "0.1.0",
   "license": "MIT",
-  "description": "Next.js wrapper for Pulse analytics.",
+  "description": "Next.js wrapper for Velvetrace analytics.",
   "type": "module",
   "main": "./src/index.js",
   "types": "./src/index.d.ts",
@@ -18,7 +18,7 @@
     "README.md"
   ],
   "dependencies": {
-    "@pulse/node": "^0.1.0"
+    "@velvetrace/node": "^0.1.0"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs"

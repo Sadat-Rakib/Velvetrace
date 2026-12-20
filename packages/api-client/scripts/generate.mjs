@@ -1,5 +1,5 @@
 // Regenerates src/operations.ts and src/methods.ts from operations.json,
-// the operation table for the Pulse API. Run with: npm run generate
+// the operation table for the Velvetrace API. Run with: npm run generate
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,9 +11,9 @@ const operations = JSON.parse(readFileSync(join(root, "operations.json"), "utf8"
 // itself may be omitted.
 const OPTIONAL_INPUT = new Set([
   "cancelTwoFactorSetup", "getBoards", "getLinks", "getMe", "getMyApiKeys",
-  "getMyTeams", "getMyWebsites", "getPixels", "getPulseAudit",
-  "getPulseDashboards", "getPulseExperimentsConfig", "getPulseOnboarding",
-  "getPulseRollup", "getPulseScheduler", "getPulseSettings",
+  "getMyTeams", "getMyWebsites", "getPixels", "getVelvetraceAudit",
+  "getVelvetraceDashboards", "getVelvetraceExperimentsConfig", "getVelvetraceOnboarding",
+  "getVelvetraceRollup", "getVelvetraceScheduler", "getVelvetraceSettings",
   "getSubscription", "getTeams", "getTwoFactorStatus",
   "initiateTwoFactorSetup", "listWebsites", "logout", "sso", "verify",
 ]);
@@ -178,7 +178,7 @@ const methodsTs = `${header}
 import type { OperationInput, OperationOutput } from './operations.js';
 import type { RequestOptions } from './client.js';
 
-export interface PulseOperationMethods {
+export interface VelvetraceOperationMethods {
 ${methodSignatures()}
 }
 `;

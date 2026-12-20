@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Trash2 } from "lucide-react";
-import { Button, Dialog } from "@pulse/ui";
+import { Button, Dialog } from "@velvetrace/ui";
 import { api, formatDuration, formatNumber } from "@/lib/api";
 import { Pagination, StatCells } from "./AnalyticsControls";
 

@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, Bug, Check, EyeOff, RotateCcw, Search } from "lucide-react";
-import { Button, CustomSelect } from "@pulse/ui";
-import { MetricList } from "@pulse/ui";
+import { Button, CustomSelect } from "@velvetrace/ui";
+import { MetricList } from "@velvetrace/ui";
 import { api, formatNumber } from "@/lib/api";
 import { BarSeries, Pagination, StatCells } from "@/components/AnalyticsControls";
 import { LoadError, ReportHeader, useReportQuery } from "@/components/Reports";
@@ -114,7 +114,7 @@ export function ErrorsView({ websiteId }: { websiteId: string }) {
             <p className="small">
               {search || status
                 ? "Nothing matches those filters. Try clearing the search or status."
-                : "The tracker reports uncaught errors automatically. Call pulse.captureError for handled ones."}
+                : "The tracker reports uncaught errors automatically. Call velvetrace.captureError for handled ones."}
             </p>
           </div>
         ) : (

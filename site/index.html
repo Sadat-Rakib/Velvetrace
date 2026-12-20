@@ -214,7 +214,8 @@ html.anim .card.in{visibility:visible}
 .term-bar{display:flex;align-items:center;gap:calc(8*var(--u));padding:calc(14*var(--u)) calc(18*var(--u));border-bottom:1px solid rgba(255,255,255,.12)}
 .term-bar i{width:calc(11*var(--u));height:calc(11*var(--u));border-radius:50%;background:rgba(255,255,255,.22)}
 .term-bar span{margin-left:auto;font-size:calc(14*var(--u));color:var(--soft)}
-.term pre{margin:0;padding:calc(22*var(--u)) calc(22*var(--u)) calc(10*var(--u));font:calc(13.5*var(--u))/1.8 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#eceaf4;white-space:pre;overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.term pre{margin:0;padding:calc(22*var(--u)) calc(18*var(--u)) calc(10*var(--u));font:calc(13.5*var(--u))/1.8 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#eceaf4;white-space:pre;overflow-x:auto;scrollbar-width:none}
+.term pre::-webkit-scrollbar{display:none}
 .term pre b{color:var(--lilac);font-weight:400}
 .term-foot{display:flex;justify-content:flex-end;padding:0 calc(16*var(--u)) calc(4*var(--u));border-bottom:1px solid rgba(255,255,255,.12)}
 .term pre + .term-foot + pre{padding-bottom:calc(22*var(--u))}

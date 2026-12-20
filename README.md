@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://SITE_URL">Website</a> ·
+  <a href="https://pulse-analytics-one-puce.vercel.app">Website</a> ·
   <a href="#use-it">Setup guide</a> ·
   <a href="#track-ai-agents">AI agents</a>
 </p>

@@ -24,13 +24,12 @@
   "name": "@pulse/web",
   "private": true,
   "scripts": {
-    "build": "node scripts/build-landing.mjs && prisma generate && next build",
+    "build": "prisma generate && next build",
     "db:deploy": "prisma migrate deploy",
     "db:migrate": "prisma migrate dev",
     "dev": "node scripts/run.mjs dev",
     "seed": "tsx prisma/seed.ts",
-    "start": "node scripts/run.mjs start",
-    "landing": "node scripts/build-landing.mjs"
+    "start": "node scripts/run.mjs start"
   },
   "version": "0.1.0"
 }

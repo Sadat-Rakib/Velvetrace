@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://pulse-analytics-app.vercel.app">Website</a> ·
-  <a href="https://pulse-analytics-app.vercel.app/demo">Live demo</a> ·
-  <a href="https://pulse-analytics-app.vercel.app/signup">Free account</a>
+  <a href="https://SITE_URL">Website</a> ·
+  <a href="#use-it">Setup guide</a> ·
+  <a href="#track-ai-agents">AI agents</a>
 </p>
 
 ---
@@ -72,12 +72,6 @@ one thing most tools don't have: a report on the AI agents that visit.
   that kills the tab outright can lose the last few seconds.
 
 ## Use it
-
-### Hosted
-
-Make a free account at
-[pulse-analytics-app.vercel.app](https://pulse-analytics-app.vercel.app/signup),
-add your site and paste the script tag it gives you.
 
 ### Self-host with Docker
 
@@ -154,20 +148,20 @@ Each hit takes `path`, `status`, `userAgent`, and optionally `method`,
 an AI agent, AI crawler or search engine are ignored. You can make the
 collector require a per-site key from the same screen.
 
-## Deploy on Vercel
+## Run the app on Vercel
 
-1. Import this repo in Vercel. The root `vercel.json` builds `apps/web`.
+1. Import this repo in Vercel with `apps/web` as the root directory.
+   `apps/web/vercel.json` installs and builds from the repo root.
 2. Add a PostgreSQL database (Neon works well) and set `DATABASE_URL`.
 3. Set `APP_SECRET` to a long random value and `CRON_SECRET` to another.
-4. Optional: `SIGNUP_ENABLED=1` to let anyone make an account,
-   `LANDING_WEBSITE_ID` to have the landing page track itself,
-   `DEMO_WEBSITE_IDS` and `DEMO_SHARE_SLUG` for a public demo.
+4. Optional: `SIGNUP_ENABLED=1` to let anyone make an account, and
+   `DEMO_WEBSITE_IDS` to keep sample sites current for a public demo.
 5. Run `npx prisma migrate deploy` against the database once.
 
 Vercel runs `/api/pulse/cron/run` once a day on the free plan. For
 alerts and uptime checks more often than that, the included GitHub
-Actions workflow can call it every 10 minutes: add `PULSE_URL` and
-`CRON_SECRET` as repository secrets.
+Actions workflow can call it every 10 minutes: add `PULSE_URL` as a
+repository variable and `CRON_SECRET` as a repository secret.
 
 ## Settings
 
@@ -177,17 +171,17 @@ Actions workflow can call it every 10 minutes: add `PULSE_URL` and
 | `APP_SECRET` | Signs sign-in tokens and salts visitor IDs. Required, 32+ characters. |
 | `SIGNUP_ENABLED` | `1` lets anyone create an account. Off by default. |
 | `CRON_SECRET` | Lets a scheduler call `/api/pulse/cron/run`. |
-| `LANDING_WEBSITE_ID` | A site on this server that the landing page reports to. |
 | `DEMO_WEBSITE_IDS` | Sites whose dates move forward daily so the demo stays current. |
-| `DEMO_SHARE_SLUG` | The share link `/demo` opens. Defaults to `live-demo`. |
-| `SEED_LOCK_ACCOUNTS` | When seeding a public server, gives the sample accounts random passwords. |
+| `SEED_LOCK_ACCOUNTS` | When seeding a public server, gives the sample accounts random passwords. The sample data stays visible at `/share/live-demo`. |
 | `TRUSTED_PROXIES` | `true` behind a proxy that sets forwarded address and country headers. |
 | `MCP_ENABLED` | `1` serves the MCP tools at `/mcp`. |
 
 ## How it is put together
 
-- `apps/web`: the Next.js app, API routes, tracker scripts, database
-  schema and the landing page (sources in `apps/web/landing`)
+- `apps/web`: the Next.js app, API routes, tracker scripts and database
+  schema
+- `site/`: the static landing page (`node site/build.mjs` rebuilds
+  `site/index.html` from `site/src`)
 - `packages/ui`: design tokens and shared components
 - `packages/api-client`: typed API client
 - `packages/mcp`: read-only MCP tools
